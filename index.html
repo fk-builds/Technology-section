@@ -1,0 +1,2044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Shehzad Auto Tuning | Precision Engine Technology</title>
+    <meta name="description" content="Explore Shehzad Auto Tuning Workshop's Injector & Spark Plug Cleaning Machine and Professional Automotive Diagnostic Scanner in interactive HD 3D.">
+    <meta property="og:title" content="Shehzad Auto Tuning | Precision Engine Technology">
+    <meta property="og:description" content="Explore Shehzad Auto Tuning Workshop's Injector & Spark Plug Cleaning Machine and Professional Automotive Diagnostic Scanner in interactive HD 3D.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preload" as="image" href="/src/assets/images/inj_spin_7.webp?v=2">
+    <link rel="preload" as="image" href="/src/assets/images/scan_spin_7.webp?v=2">
+    <link rel="preload" as="image" href="/src/assets/images/fuel_injector_cutout.webp?v=2">
+    <link rel="preload" as="image" href="/src/assets/images/spark_plug_cutout.webp?v=2">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        :root {
+            --bg-inner: #ffffff;
+            --bg-mid: #fcfaf6;
+            --bg-outer: #f2ece2;
+
+            --ink: #171412;
+            --ink-soft: rgba(23, 20, 18, 0.72);
+            --ink-muted: rgba(23, 20, 18, 0.56);
+            --hairline: rgba(23, 20, 18, 0.085);
+            --accent-line: #171412;
+            --accent-subtle: #c86492;
+
+            /* Pure Architectural Crystal Glass Tokens */
+            --glass-bg: rgba(255, 255, 255, 0.52);
+            --glass-bg-hover: rgba(255, 255, 255, 0.74);
+            --glass-border: rgba(255, 255, 255, 0.92);
+            --glass-stroke: rgba(23, 20, 18, 0.075);
+            --glass-blur: blur(28px) saturate(165%);
+            --glass-shadow:
+                0 26px 64px -22px rgba(23, 20, 18, 0.12),
+                0 6px 18px -8px rgba(23, 20, 18, 0.05),
+                inset 0 1px 1px rgba(255, 255, 255, 0.98),
+                inset 0 -1px 1px rgba(23, 20, 18, 0.035);
+
+            --btn-glass-bg: rgba(255, 255, 255, 0.66);
+            --btn-glass-shadow:
+                0 6px 18px -6px rgba(23, 20, 18, 0.14),
+                inset 0 1px 0 rgba(255, 255, 255, 1);
+
+            --font-display: 'Bricolage Grotesque', sans-serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overscroll-behavior: none;
+        }
+
+        body {
+            background: radial-gradient(circle at 50% 22%, var(--bg-inner) 0%, var(--bg-mid) 54%, var(--bg-outer) 100%);
+            color: var(--ink);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            min-height: 100dvh;
+            -webkit-font-smoothing: antialiased;
+            position: relative;
+        }
+
+        /* Quiet Pearl & Champagne Light Orbs (for real optical glass refraction — no rainbow!) */
+        .ambient-mesh {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .refract-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(92px);
+            will-change: transform;
+        }
+
+        .orb-1 {
+            width: 50vw; height: 50vw; max-width: 700px; max-height: 700px;
+            top: -12vw; left: -10vw;
+            background: radial-gradient(circle, rgba(236, 224, 210, 0.72) 0%, rgba(255, 255, 255, 0) 72%);
+            animation: orbDriftA 19s ease-in-out infinite alternate;
+        }
+
+        .orb-2 {
+            width: 46vw; height: 46vw; max-width: 660px; max-height: 660px;
+            top: 24vh; right: -12vw;
+            background: radial-gradient(circle, rgba(214, 224, 232, 0.62) 0%, rgba(255, 255, 255, 0) 72%);
+            animation: orbDriftB 24s ease-in-out infinite alternate;
+        }
+
+        .orb-3 {
+            width: 48vw; height: 48vw; max-width: 680px; max-height: 680px;
+            bottom: -14vw; left: 22vw;
+            background: radial-gradient(circle, rgba(242, 226, 232, 0.56) 0%, rgba(255, 255, 255, 0) 72%);
+            animation: orbDriftC 21s ease-in-out infinite alternate;
+        }
+
+        .orb-4 {
+            width: 40vw; height: 40vw; max-width: 540px; max-height: 540px;
+            top: 56vh; left: -8vw;
+            background: radial-gradient(circle, rgba(226, 232, 228, 0.58) 0%, rgba(255, 255, 255, 0) 72%);
+            animation: orbDriftA 27s ease-in-out infinite alternate-reverse;
+        }
+
+        @keyframes orbDriftA {
+            0% { transform: translate3d(0, 0, 0) scale(1); }
+            100% { transform: translate3d(7vw, 6vh, 0) scale(1.1); }
+        }
+        @keyframes orbDriftB {
+            0% { transform: translate3d(0, 0, 0) scale(1.05); }
+            100% { transform: translate3d(-8vw, 8vh, 0) scale(0.95); }
+        }
+        @keyframes orbDriftC {
+            0% { transform: translate3d(0, 0, 0) scale(0.96); }
+            100% { transform: translate3d(9vw, -7vh, 0) scale(1.12); }
+        }
+
+        .ambient-mesh::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            opacity: 0.032;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        /* Crisp Hairline Ink Scroll Progress Bar */
+        .scroll-progress {
+            position: fixed;
+            top: 0; left: 0;
+            height: 2.5px; width: 0%;
+            z-index: 250;
+            background: #171412;
+            pointer-events: none;
+        }
+
+        /* =========================================================
+           ARCHITECTURAL OPTICAL GLASS PANELS (Cursor Specular Light)
+        ========================================================= */
+        .glass-panel {
+            position: relative;
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            outline: 1px solid var(--glass-stroke);
+            box-shadow: var(--glass-shadow);
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        .glass-panel::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                520px circle at var(--mx, 50%) var(--my, 15%),
+                rgba(255, 255, 255, 0.85) 0%,
+                rgba(255, 255, 255, 0.14) 28%,
+                rgba(255, 255, 255, 0) 64%
+            );
+            opacity: var(--glint, 0.35);
+            transition: opacity 0.32s ease;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .glass-panel::after {
+            content: '';
+            position: absolute;
+            inset: -40%;
+            background: linear-gradient(
+                116deg,
+                transparent 40%,
+                rgba(255, 255, 255, 0.5) 50%,
+                transparent 60%
+            );
+            transform: translateX(-70%) rotate(12deg);
+            transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .glass-panel:hover::after { transform: translateX(70%) rotate(12deg); }
+        .glass-panel > * { position: relative; z-index: 1; }
+
+        /* =========================================================
+           ARCHITECTURAL FROSTED & SMOKED GLASS BUTTONS (Clean & Crisp)
+        ========================================================= */
+        .g-btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.58rem;
+            font-family: var(--font-body);
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: var(--ink);
+            text-decoration: none;
+            background: var(--btn-glass-bg);
+            backdrop-filter: blur(22px) saturate(165%);
+            -webkit-backdrop-filter: blur(22px) saturate(165%);
+            border: 1px solid rgba(23, 20, 18, 0.14);
+            box-shadow: var(--btn-glass-shadow);
+            border-radius: 12px;
+            cursor: pointer;
+            overflow: hidden;
+            white-space: nowrap;
+            transition:
+                transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                background 0.22s ease,
+                border-color 0.22s ease,
+                box-shadow 0.24s ease;
+        }
+
+        .g-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.45) 50%, transparent 75%);
+            transform: translateX(-115%);
+            transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .g-btn:hover::before { transform: translateX(115%); }
+
+        .g-btn:hover {
+            background: rgba(255, 255, 255, 0.9);
+            border-color: rgba(23, 20, 18, 0.24);
+            transform: translateY(-2px);
+            box-shadow:
+                0 12px 26px -10px rgba(23, 20, 18, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 1);
+        }
+
+        .g-btn:active {
+            transform: translateY(0) scale(0.975);
+            box-shadow: 0 3px 10px -4px rgba(23, 20, 18, 0.16);
+        }
+
+        .g-btn:focus-visible {
+            outline: 2px solid rgba(23, 20, 18, 0.55);
+            outline-offset: 2px;
+        }
+
+        .g-btn > span,
+        .g-btn > svg {
+            position: relative;
+            z-index: 1;
+            transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .g-btn:hover .btn-arrow-up { transform: translate(2px, -2px); }
+        .g-btn:hover .btn-arrow-down { transform: translateY(2px); }
+
+        /* Smoked Obsidian Glass Primary Actions */
+        .contact-btn,
+        .tech-action-btn {
+            background: rgba(23, 20, 18, 0.88);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow:
+                0 12px 28px -10px rgba(23, 20, 18, 0.42),
+                inset 0 1px 0 rgba(255, 255, 255, 0.24);
+        }
+
+        .contact-btn::before,
+        .tech-action-btn::before {
+            background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.18) 50%, transparent 75%);
+        }
+
+        .contact-btn:hover,
+        .tech-action-btn:hover {
+            background: rgba(23, 20, 18, 0.96);
+            border-color: rgba(255, 255, 255, 0.28);
+            box-shadow:
+                0 16px 34px -10px rgba(23, 20, 18, 0.48),
+                inset 0 1px 0 rgba(255, 255, 255, 0.34);
+        }
+
+        /* Active dark-smoked glass pill for segmented controls */
+        .mode-btn.active {
+            background: rgba(23, 20, 18, 0.86);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow: 0 6px 16px -4px rgba(23, 20, 18, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        }
+
+        /* =========================================================
+           UNIQUE NON-GRADIENT KINETIC TEXT MOTIONS
+        ========================================================= */
+
+        /* 1. Architectural 3D Letter/Word Slot Reveal (Solid Crisp Ink!) */
+        .split-heading {
+            position: relative;
+            perspective: 1000px;
+            color: var(--ink);
+            text-wrap: balance;
+        }
+
+        .word-clip {
+            display: inline-block;
+            overflow: hidden;
+            vertical-align: bottom;
+            padding: 0.04em 0.04em 0.1em;
+            margin: -0.04em 0.16em -0.1em -0.04em;
+        }
+
+        .word-clip:last-child { margin-right: 0; }
+
+        .word-inner {
+            display: inline-block;
+            transform-origin: 50% 100%;
+            transform: translate3d(0, 118%, 0) rotateX(68deg);
+            opacity: 0;
+            transition:
+                transform 0.82s cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+                letter-spacing 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+                color 0.25s ease;
+            will-change: transform, opacity;
+        }
+
+        .split-heading.in-view .word-inner {
+            transform: translate3d(0, 0, 0) rotateX(0deg);
+            opacity: 1;
+        }
+
+        /* 2. Interactive Elastic Word Wave on Hover (no gradient!) */
+        .split-heading.in-view .word-inner:hover {
+            transform: translate3d(0, -6px, 0) rotateZ(-1.5deg);
+            color: var(--accent-subtle);
+        }
+
+        /* Crisp Staggered Motion-Lift Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translate3d(0, 24px, 0);
+            transition:
+                opacity 0.68s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.74s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.reveal-left { transform: translate3d(-30px, 0, 0); }
+        .reveal.reveal-right { transform: translate3d(30px, 0, 0); }
+
+        .reveal.in-view {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+
+        .reveal-delay-1 { transition-delay: 0.06s; }
+        .reveal-delay-2 { transition-delay: 0.12s; }
+        .reveal-delay-3 { transition-delay: 0.18s; }
+        .reveal-delay-4 { transition-delay: 0.24s; }
+        .reveal-delay-5 { transition-delay: 0.3s; }
+
+        /* =========================================================
+           FLOATING CRYSTAL GLASS HEADER (3-Zone Clean Contract)
+        ========================================================= */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1.2rem 4%;
+            position: fixed;
+            top: 0; width: 100%;
+            z-index: 160;
+            pointer-events: none;
+            transition: padding 0.32s ease;
+        }
+
+        .header.scrolled { padding: 0.78rem 4%; }
+        .header > * { pointer-events: auto; }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 800;
+            font-size: 1.12rem;
+            letter-spacing: -0.03em;
+            font-family: var(--font-display);
+            color: var(--ink);
+            text-decoration: none;
+            white-space: nowrap;
+            flex-shrink: 0;
+            padding: 0.42rem 0.95rem;
+            border-radius: 100px;
+            background: rgba(255, 255, 255, 0.54);
+            backdrop-filter: blur(22px) saturate(165%);
+            -webkit-backdrop-filter: blur(22px) saturate(165%);
+            border: 1px solid rgba(255, 255, 255, 0.92);
+            outline: 1px solid rgba(23, 20, 18, 0.06);
+            box-shadow: 0 8px 24px -10px rgba(23, 20, 18, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.98);
+            transition: transform 0.22s ease;
+        }
+
+        .logo:hover { transform: translateY(-1px); }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 0.22rem;
+            background: rgba(255, 255, 255, 0.54);
+            padding: 0.34rem 0.42rem;
+            border-radius: 100px;
+            border: 1px solid rgba(255, 255, 255, 0.94);
+            outline: 1px solid rgba(23, 20, 18, 0.065);
+            box-shadow: 0 12px 34px -12px rgba(23, 20, 18, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(26px) saturate(180%);
+            -webkit-backdrop-filter: blur(26px) saturate(180%);
+        }
+
+        .nav-item {
+            position: relative;
+            font-family: var(--font-body);
+            color: var(--ink-muted);
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 0.46rem 1rem;
+            border-radius: 100px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: color 0.22s ease, background 0.25s ease, transform 0.22s ease;
+        }
+
+        .nav-item:hover {
+            color: var(--ink);
+            background: rgba(255, 255, 255, 0.72);
+            transform: translateY(-1px);
+        }
+
+        .nav-item.active {
+            color: #ffffff;
+            background: rgba(23, 20, 18, 0.86);
+            box-shadow: 0 5px 14px -4px rgba(23, 20, 18, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        }
+
+        .contact-btn {
+            padding: 0.65rem 1.4rem;
+            font-size: 0.8rem;
+        }
+
+        /* =========================================================
+           HERO 3D STAGE (Pure, frameless, unobstructed!)
+        ========================================================= */
+        .hero-section {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: 100vh; height: 100svh; height: 100dvh;
+            overflow: hidden;
+        }
+
+        #bubbles-container {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .bubble-img {
+            position: absolute;
+            pointer-events: none;
+            border-radius: 50%;
+            background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, 0.96) 0%, rgba(242, 236, 226, 0.22) 48%, rgba(255, 255, 255, 0.04) 76%, rgba(255, 255, 255, 0) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.88);
+            box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.95), 0 4px 12px rgba(23, 20, 18, 0.04);
+        }
+
+        @keyframes floatUpImg {
+            0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.55; }
+            90% { opacity: 0.48; }
+            100% { transform: translateY(-108vh) translateX(28px) rotate(360deg); opacity: 0; }
+        }
+
+        .floating-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+        .layer-deep { z-index: 4; }
+        .layer-back { z-index: 14; }
+        .layer-front { z-index: 32; }
+        .layer-held { z-index: 55; }
+
+        .float-part {
+            position: absolute;
+            left: 50%; top: 50%;
+            width: 112px; height: auto;
+            transform-origin: center center;
+            will-change: transform, filter;
+            user-select: none; -webkit-user-select: none; -webkit-user-drag: none;
+            image-rendering: -webkit-optimize-contrast;
+            pointer-events: auto;
+            cursor: grab;
+            touch-action: none;
+            transition: filter 0.18s ease;
+        }
+
+        .float-part:active, .float-part.is-grabbed { cursor: grabbing; }
+        .float-part.fg { filter: drop-shadow(0 16px 22px rgba(23, 20, 18, 0.22)); }
+        .float-part.bg { opacity: 0.84; filter: drop-shadow(0 12px 18px rgba(23, 20, 18, 0.14)); }
+        .float-part.is-grabbed { opacity: 1 !important; filter: drop-shadow(0 30px 38px rgba(23, 20, 18, 0.34)) !important; }
+        .float-part.deep { opacity: 0.14; filter: blur(3px) saturate(0.65); pointer-events: none; cursor: default; }
+
+        .hero-stage {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 22;
+            pointer-events: none;
+            perspective: 1200px;
+            opacity: 0;
+            animation: fadeIn 0.85s ease-out 0.08s forwards;
+            padding-bottom: 4.5rem;
+        }
+
+        .hero-drag-unit {
+            position: relative;
+            width: min(56vw, 680px);
+            aspect-ratio: 1200 / 920;
+            pointer-events: auto;
+            cursor: grab;
+            touch-action: none;
+            user-select: none; -webkit-user-select: none;
+            transform-style: preserve-3d;
+            will-change: transform, filter;
+        }
+
+        .hero-drag-unit:active, .hero-drag-unit.is-grabbed { cursor: grabbing; }
+
+        .hero-floor-shadow {
+            position: absolute;
+            left: 16%; right: 16%; bottom: 2%;
+            height: 12%;
+            border-radius: 50%;
+            background: radial-gradient(ellipse at center, rgba(23, 20, 18, 0.24) 0%, rgba(23, 20, 18, 0.08) 48%, transparent 76%);
+            filter: blur(18px);
+            pointer-events: none;
+            transform: translateZ(-60px);
+            will-change: transform, opacity;
+        }
+
+        #hero-main-img {
+            display: block;
+            width: 100%; height: 100%;
+            object-fit: contain;
+            user-select: none; -webkit-user-drag: none;
+            pointer-events: none;
+            image-rendering: -webkit-optimize-contrast;
+            transform: translateZ(20px);
+            filter: drop-shadow(0 28px 40px rgba(23, 20, 18, 0.22));
+            will-change: transform, filter;
+            transition: filter 0.22s ease;
+        }
+
+        .hero-drag-unit.is-grabbed #hero-main-img { filter: drop-shadow(0 44px 58px rgba(23, 20, 18, 0.3)); }
+        @keyframes fadeIn { to { opacity: 1; } }
+
+        /* Right-Side Glass 2-Card Switcher */
+        .hero-switcher {
+            position: absolute;
+            right: 4%; top: 50%;
+            transform: translateY(-50%);
+            z-index: 42;
+            display: flex;
+            flex-direction: column;
+            gap: 1.55rem;
+            align-items: flex-end;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.56);
+            border: 1px solid rgba(255, 255, 255, 0.94);
+            outline: 1px solid rgba(23, 20, 18, 0.07);
+            padding: 0.72rem 0.78rem 0.85rem;
+            padding-top: 3.15rem;
+            border-radius: 26px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.45rem;
+            cursor: pointer;
+            transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease, box-shadow 0.35s ease, outline-color 0.3s ease;
+            width: 136px;
+            position: relative;
+            backdrop-filter: blur(26px) saturate(180%);
+            -webkit-backdrop-filter: blur(26px) saturate(180%);
+            text-align: center;
+            box-shadow: 0 18px 38px -14px rgba(23, 20, 18, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.98);
+        }
+
+        .card:hover { background: rgba(255, 255, 255, 0.78); transform: translateX(-5px) translateY(-2px); }
+
+        .card.active {
+            outline-color: rgba(23, 20, 18, 0.28);
+            background: rgba(255, 255, 255, 0.84);
+            box-shadow: 0 24px 44px -14px rgba(23, 20, 18, 0.18), inset 0 1px 1px rgba(255, 255, 255, 1);
+        }
+
+        .card-img {
+            width: 110px; height: 88px;
+            object-fit: contain;
+            margin-top: -5.45rem;
+            filter: drop-shadow(0 16px 20px rgba(23, 20, 18, 0.22));
+            transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+            pointer-events: none;
+            user-select: none; -webkit-user-drag: none;
+        }
+
+        .card:hover .card-img { transform: translateY(-14px) rotate(-6deg) scale(1.1); }
+        .card-info { display: flex; flex-direction: column; gap: 0.14rem; font-size: 0.71rem; width: 100%; }
+        .card-info span:first-child { font-weight: 700; color: var(--ink); line-height: 1.2; }
+        .card-info span:last-child { color: var(--ink-muted); font-size: 0.65rem; }
+
+        /* Hero Bottom Bar: Frosted Crystal Dock + Magnetic Glass Scroll Cue */
+        .hero-bottom-bar {
+            position: absolute;
+            left: 0; right: 0;
+            bottom: max(1.15rem, env(safe-area-inset-bottom, 0px));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.72rem;
+            z-index: 44;
+            pointer-events: none;
+        }
+
+        .hero-bottom-bar > * { pointer-events: auto; }
+
+        .studio-dock {
+            display: flex;
+            align-items: center;
+            gap: 0.34rem;
+            padding: 0.34rem 0.44rem;
+            border-radius: 100px;
+            background: rgba(255, 255, 255, 0.58);
+            border: 1px solid rgba(255, 255, 255, 0.94);
+            outline: 1px solid rgba(23, 20, 18, 0.075);
+            backdrop-filter: blur(28px) saturate(185%);
+            -webkit-backdrop-filter: blur(28px) saturate(185%);
+            box-shadow: 0 14px 36px -10px rgba(23, 20, 18, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.98);
+            font-family: var(--font-body);
+            white-space: nowrap;
+        }
+
+        .mode-toggle {
+            display: flex;
+            background: rgba(23, 20, 18, 0.055);
+            padding: 0.18rem;
+            border-radius: 100px;
+            gap: 0.14rem;
+        }
+
+        .mode-btn {
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--ink-soft);
+            font-family: var(--font-body);
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 0.34rem 0.82rem;
+            border-radius: 100px;
+            cursor: pointer;
+            transition: background 0.22s ease, color 0.22s ease, transform 0.18s ease, box-shadow 0.22s ease;
+        }
+
+        .mode-btn:hover:not(.active) { background: rgba(255, 255, 255, 0.72); color: var(--ink); }
+        .mode-btn:active { transform: scale(0.94); }
+
+        .dock-divider { width: 1px; height: 18px; background: rgba(23, 20, 18, 0.11); margin: 0 0.1rem; }
+
+        .orbit-btn {
+            width: 30px; height: 30px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            background: rgba(255, 255, 255, 0.45);
+            color: var(--ink);
+            font-size: 1rem; line-height: 1;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+        }
+
+        .orbit-btn:hover { background: rgba(255, 255, 255, 0.9); transform: scale(1.08); box-shadow: 0 4px 12px rgba(23, 20, 18, 0.1); }
+        .orbit-btn:active { transform: scale(0.88); }
+
+        .orbit-angle { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 2.55rem; text-align: center; color: var(--ink); }
+
+        .dock-reset {
+            padding: 0.34rem 0.78rem;
+            font-size: 0.72rem;
+            border-radius: 999px;
+        }
+
+        .scroll-cue {
+            padding: 0.44rem 1.1rem;
+            font-size: 0.74rem;
+            letter-spacing: 0.01em;
+            border-radius: 999px;
+        }
+
+        /* =========================================================
+           MAIN GLASSMORPHISM DETAILS ARCHITECTURE
+        ========================================================= */
+        .details-wrapper {
+            position: relative;
+            z-index: 6;
+            width: 100%;
+            max-width: 1260px;
+            margin: 0 auto;
+            padding: 2rem 4% 4rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2.8rem;
+        }
+
+        .intro-glass {
+            border-radius: 40px;
+            padding: clamp(3.2rem, 6vw, 5.2rem) clamp(1.75rem, 5vw, 4rem);
+            text-align: center;
+        }
+
+        .intro-heading {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 5.8vw, 4.8rem);
+            font-weight: 800;
+            line-height: 1.05;
+            letter-spacing: -0.032em;
+            margin-bottom: 0.5rem;
+        }
+
+        .intro-sub {
+            max-width: 640px;
+            margin: 1.4rem auto 0;
+            font-size: 1.04rem;
+            line-height: 1.7;
+            color: var(--ink-soft);
+        }
+
+        /* Scroll-Velocity Reactive Dual Marquee (Crisp Solid Ink + Hollow Stroke — NO gradients!) */
+        .marquee-glass {
+            border-radius: 28px;
+            padding: 1.25rem 0;
+            background: rgba(255, 255, 255, 0.46);
+            backdrop-filter: blur(24px) saturate(165%);
+            -webkit-backdrop-filter: blur(24px) saturate(165%);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            outline: 1px solid rgba(23, 20, 18, 0.06);
+            box-shadow: 0 18px 42px -20px rgba(23, 20, 18, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+            overflow: hidden;
+            mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        .marquee-skew-wrap {
+            will-change: transform;
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            gap: 2.8rem;
+            align-items: center;
+            animation: marqueeLeft 28s linear infinite;
+        }
+
+        .marquee-track.reverse { animation: marqueeRight 34s linear infinite; }
+        .marquee-glass:hover .marquee-track { animation-play-state: paused; }
+
+        @keyframes marqueeLeft { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        @keyframes marqueeRight { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+
+        .m-word {
+            font-family: var(--font-display);
+            font-size: clamp(1.2rem, 2.3vw, 1.65rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            white-space: nowrap;
+            color: var(--ink);
+            transition: letter-spacing 0.3s ease, color 0.25s ease;
+        }
+
+        .m-word.hollow {
+            color: transparent;
+            -webkit-text-stroke: 1.1px rgba(23, 20, 18, 0.45);
+            font-weight: 600;
+            letter-spacing: 0.01em;
+        }
+
+        .m-word:hover { letter-spacing: 0.02em; color: var(--ink); -webkit-text-stroke: 0; }
+        .m-sep { color: var(--ink-muted); font-size: 0.9rem; opacity: 0.6; }
+
+        /* Technology Crystal Glass Sheets */
+        .tech-glass {
+            border-radius: 40px;
+            padding: clamp(2rem, 4.5vw, 3.8rem);
+            display: grid;
+            grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.12fr);
+            gap: clamp(2.2rem, 4.5vw, 4.5rem);
+            align-items: center;
+        }
+
+        .tech-glass.reverse .tech-visual { order: 2; }
+        .tech-glass.reverse .tech-copy { order: 1; }
+
+        .tech-visual {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem 0;
+            perspective: 1100px;
+        }
+
+        .tech-halo {
+            position: absolute;
+            width: 80%; aspect-ratio: 1;
+            border-radius: 50%;
+            filter: blur(60px);
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(230, 224, 214, 0.62) 60%, transparent 100%);
+            z-index: 0;
+            pointer-events: none;
+            animation: haloBreathe 7s ease-in-out infinite;
+        }
+
+        @keyframes haloBreathe {
+            0%, 100% { transform: scale(0.95); opacity: 0.72; }
+            50% { transform: scale(1.06); opacity: 0.95; }
+        }
+
+        .tech-img {
+            position: relative; z-index: 1;
+            width: min(100%, 470px); height: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 30px 44px rgba(23, 20, 18, 0.22));
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.45s ease;
+            user-select: none; -webkit-user-drag: none;
+        }
+
+        .tech-visual:hover .tech-img {
+            transform: translateY(-10px) rotateY(-8deg) rotateX(4deg) scale(1.03);
+            filter: drop-shadow(0 40px 58px rgba(23, 20, 18, 0.28));
+        }
+
+        .tech-name {
+            font-family: var(--font-display);
+            font-size: clamp(1.95rem, 3.6vw, 3.15rem);
+            font-weight: 800;
+            line-height: 1.07;
+            letter-spacing: -0.028em;
+        }
+
+        .tech-lead {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--ink-soft);
+            margin: 1.45rem 0 1.9rem;
+            max-width: 560px;
+        }
+
+        /* Crisp Feature List with Sliding Glass Hover Indicator */
+        .feature-list {
+            display: flex;
+            flex-direction: column;
+            border-top: 1px solid var(--hairline);
+            margin-bottom: 2.1rem;
+        }
+
+        .feature-row {
+            position: relative;
+            padding: 1rem 0.7rem;
+            margin: 0 -0.7rem;
+            border-radius: 16px;
+            border-bottom: 1px solid var(--hairline);
+            display: grid;
+            grid-template-columns: 34px 1fr;
+            gap: 0.85rem;
+            align-items: start;
+            transition: background 0.26s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .feature-row:hover {
+            background: rgba(255, 255, 255, 0.62);
+            transform: translateX(8px);
+        }
+
+        .feature-num {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            color: var(--ink-muted);
+            padding-top: 0.24rem;
+            transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), color 0.22s ease;
+        }
+
+        .feature-row:hover .feature-num { transform: translateX(3px); color: var(--ink); }
+
+        .feature-title {
+            font-family: var(--font-display);
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 0.2rem;
+            transition: letter-spacing 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .feature-row:hover .feature-title { letter-spacing: 0.015em; }
+        .feature-desc { font-size: 0.9rem; line-height: 1.56; color: var(--ink-soft); }
+
+        .tech-action-btn {
+            padding: 0.88rem 1.75rem;
+            font-size: 0.84rem;
+        }
+
+        /* Comparison Glass Panel */
+        .compare-glass {
+            border-radius: 40px;
+            padding: clamp(2.4rem, 5vw, 4rem);
+        }
+
+        .compare-header { text-align: center; margin-bottom: 2.6rem; }
+
+        .compare-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.9rem, 3.6vw, 3rem);
+            font-weight: 800;
+            letter-spacing: -0.025em;
+        }
+
+        .compare-sub {
+            color: var(--ink-soft);
+            font-size: 0.98rem;
+            max-width: 560px;
+            margin: 1.15rem auto 0;
+            line-height: 1.62;
+        }
+
+        .compare-table { border-top: 1px solid rgba(23, 20, 18, 0.14); }
+
+        .compare-row {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr 1fr;
+            gap: 1.2rem;
+            padding: 1.2rem 0.8rem;
+            margin: 0 -0.8rem;
+            border-radius: 16px;
+            border-bottom: 1px solid var(--hairline);
+            align-items: center;
+            transition: background 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .compare-row:not(.compare-head):hover { background: rgba(255, 255, 255, 0.66); transform: translateX(6px); }
+
+        .compare-head { font-family: var(--font-body); font-size: 0.76rem; font-weight: 800; letter-spacing: 0.08em; color: var(--ink-muted); }
+        .compare-task { font-family: var(--font-display); font-weight: 700; font-size: 1rem; color: var(--ink); }
+        .compare-cell { font-size: 0.9rem; color: var(--ink-muted); font-weight: 500; }
+        .compare-cell.primary { color: var(--ink); font-weight: 700; }
+
+        /* Glass Footer Bar */
+        .footer-glass {
+            border-radius: 28px;
+            padding: 1.8rem 2.2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-brand { font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; letter-spacing: -0.025em; color: var(--ink); }
+        .footer-note { font-size: 0.84rem; color: var(--ink-muted); margin-top: 0.15rem; }
+        .back-top { padding: 0.62rem 1.3rem; font-size: 0.8rem; }
+
+        /* Crystal Glass Workshop Info Modal */
+        .info-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(252, 250, 246, 0.42);
+            backdrop-filter: blur(18px) saturate(165%);
+            -webkit-backdrop-filter: blur(18px) saturate(165%);
+            z-index: 260;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .info-modal-backdrop.open { display: flex; }
+
+        .info-modal {
+            width: 100%; max-width: 500px;
+            border-radius: 32px;
+            padding: 2.2rem;
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(32px) saturate(190%);
+            -webkit-backdrop-filter: blur(32px) saturate(190%);
+            border: 1px solid rgba(255, 255, 255, 0.98);
+            outline: 1px solid rgba(23, 20, 18, 0.08);
+            box-shadow: 0 32px 72px -18px rgba(23, 20, 18, 0.2), inset 0 1px 1px rgba(255, 255, 255, 1);
+            color: var(--ink);
+            transform: scale(0.95) translateY(12px);
+            opacity: 0;
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease;
+        }
+
+        .info-modal-backdrop.open .info-modal { transform: scale(1) translateY(0); opacity: 1; }
+
+        .modal-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1rem; }
+        .modal-title { font-family: var(--font-display); font-size: 1.48rem; font-weight: 700; line-height: 1.18; }
+
+        .modal-close { width: 38px; height: 38px; padding: 0; font-size: 1.2rem; flex-shrink: 0; }
+        .modal-body { font-size: 0.92rem; line-height: 1.64; color: var(--ink-soft); margin-bottom: 1.15rem; }
+
+        .modal-list { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; border-top: 1px solid var(--hairline); padding-top: 1rem; }
+        .modal-list li { font-size: 0.86rem; color: var(--ink-soft); display: flex; gap: 0.65rem; }
+        .modal-list li::before { content: '+'; color: var(--ink); font-weight: 800; }
+
+        /* Responsive */
+        @media (max-width: 1020px) {
+            .nav { display: none; }
+            .hero-drag-unit { width: min(68vw, 540px); }
+            .hero-switcher { right: 3%; gap: 1.15rem; }
+            .card { width: 114px; padding-top: 2.75rem; }
+            .card-img { width: 92px; height: 74px; margin-top: -4.75rem; }
+            .tech-glass { grid-template-columns: 1fr; gap: 2rem; }
+            .tech-glass.reverse .tech-visual { order: 0; }
+            .tech-glass.reverse .tech-copy { order: 1; }
+        }
+
+        @media (max-width: 720px) {
+            .header { padding: 0.95rem 4%; }
+            .contact-btn { padding: 0.56rem 1.05rem; font-size: 0.75rem; }
+            .hero-stage { padding-bottom: 10.4rem; }
+            .hero-drag-unit { width: min(88vw, 370px); }
+            .hero-switcher { top: auto; right: 50%; bottom: 6.1rem; transform: translateX(50%); flex-direction: row; gap: 0.85rem; }
+            .card { width: 132px; padding: 0.55rem 0.6rem 0.65rem; padding-top: 2.35rem; border-radius: 22px; }
+            .card-img { width: 88px; height: 68px; margin-top: -4.2rem; }
+            .studio-dock { gap: 0.24rem; padding: 0.28rem 0.34rem; max-width: 96vw; }
+            .mode-btn { font-size: 0.68rem; padding: 0.3rem 0.62rem; }
+            .orbit-btn { width: 26px; height: 26px; font-size: 0.92rem; }
+            .orbit-angle { font-size: 0.68rem; min-width: 2.1rem; }
+            .dock-reset { font-size: 0.68rem; padding: 0.3rem 0.64rem; }
+            .details-wrapper { gap: 1.8rem; padding: 1.2rem 3.5% 3rem; }
+            .intro-glass, .tech-glass, .compare-glass { border-radius: 28px; }
+            .compare-row { grid-template-columns: 1fr; gap: 0.35rem; padding: 1rem 0.4rem; }
+            .compare-head { display: none; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .refract-orb, .marquee-track, .tech-halo { animation: none; }
+            .word-inner, .reveal { opacity: 1; transform: none; transition: none; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Quiet Pearl & Champagne Optical Refraction Mesh -->
+    <div class="ambient-mesh" aria-hidden="true">
+        <div class="refract-orb orb-1"></div>
+        <div class="refract-orb orb-2"></div>
+        <div class="refract-orb orb-3"></div>
+        <div class="refract-orb orb-4"></div>
+    </div>
+
+    <div class="scroll-progress" id="scroll-progress"></div>
+
+    <!-- Crystal Glass Header -->
+    <header class="header" id="site-header">
+        <a href="#top" class="logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.8" />
+                <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8" />
+                <path d="M12 2.5V6M12 18V21.5M2.5 12H6M18 12H21.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+            <span>Shehzad</span>
+        </a>
+        <nav class="nav" aria-label="Primary navigation">
+            <a href="#top" class="nav-item active" data-nav="top">3D Stage</a>
+            <a href="#injector-details" class="nav-item" data-nav="injector">Injector Machine</a>
+            <a href="#scanner-details" class="nav-item" data-nav="scanner">Diagnostic Scanner</a>
+            <a href="#compare" class="nav-item" data-nav="compare">Compare</a>
+        </nav>
+        <button class="g-btn contact-btn magnetic" id="open-workshop-btn" type="button">
+            <span>Workshop Info</span>
+        </button>
+    </header>
+
+    <!-- HERO 3D STAGE (Pure, frameless, unobstructed!) -->
+    <section class="hero-section" id="top" aria-label="Interactive 3D Technology Showcase">
+        <div id="bubbles-container"></div>
+        <div class="floating-layer layer-deep" id="layer-deep"></div>
+        <div class="floating-layer layer-back" id="layer-back"></div>
+
+        <div class="hero-stage">
+            <div class="hero-drag-unit" id="hero-drag-unit" aria-label="Drag to move or spin machine">
+                <div class="hero-floor-shadow" id="hero-floor-shadow"></div>
+                <img
+                    id="hero-main-img"
+                    src="/src/assets/images/inj_spin_7.webp?v=2"
+                    alt="Injector and Spark Plug Cleaning and Testing Machine"
+                    draggable="false"
+                >
+            </div>
+        </div>
+
+        <div class="floating-layer layer-front" id="layer-front"></div>
+        <div class="floating-layer layer-held" id="layer-held"></div>
+
+        <div class="hero-switcher" role="group" aria-label="Select technology">
+            <div class="card active" data-flavor="injector">
+                <img class="card-img" src="/src/assets/images/inj_spin_7.webp?v=2" alt="Injector and Spark Plug Cleaning Machine" draggable="false">
+                <div class="card-info">
+                    <span>Injector Machine</span>
+                    <span>Clean &amp; Test</span>
+                </div>
+            </div>
+            <div class="card" data-flavor="scanner">
+                <img class="card-img" src="/src/assets/images/scan_spin_7.webp?v=2" alt="Automotive Diagnostic Scanner" draggable="false">
+                <div class="card-info">
+                    <span>Diag Scanner</span>
+                    <span>System Scan</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-bottom-bar">
+            <div class="studio-dock" id="studio-dock">
+                <div class="mode-toggle" role="group" aria-label="Interaction mode">
+                    <button class="mode-btn active" id="mode-move-btn" type="button">Move</button>
+                    <button class="mode-btn" id="mode-spin-btn" type="button">360°</button>
+                </div>
+                <div class="dock-divider"></div>
+                <button class="orbit-btn" id="orbit-left-btn" type="button" aria-label="Rotate left">‹</button>
+                <span class="orbit-angle" id="orbit-angle">315°</span>
+                <button class="orbit-btn" id="orbit-right-btn" type="button" aria-label="Rotate right">›</button>
+                <div class="dock-divider"></div>
+                <button class="g-btn dock-reset magnetic" id="dock-reset-btn" type="button">
+                    <span>Reset</span>
+                </button>
+            </div>
+            <a href="#details" class="g-btn scroll-cue magnetic">
+                <span>Scroll for Technology Details</span>
+                <svg class="btn-arrow-down" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 5v14M5 12l7 7 7-7"/>
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- DETAILS (Architectural Glassmorphism + Unique Non-Gradient Text Motions) -->
+    <main class="details-wrapper" id="details">
+        <section class="intro-glass glass-panel">
+            <h1 class="intro-heading split-heading" data-split>
+                Shehzad Auto Tuning
+            </h1>
+            <p class="intro-sub reveal reveal-delay-2">
+                Two machines we use every day for fuel injector cleaning, spark plug checks, and computerized vehicle diagnostics.
+            </p>
+        </section>
+
+        <!-- Velocity-Skewed Kinetic Typography Ribbon (Solid Ink + Crisp Hollow Stroke) -->
+        <div class="marquee-glass" aria-hidden="true">
+            <div class="marquee-skew-wrap" id="marquee-skew">
+                <div class="marquee-track">
+                    <span class="m-word">Ultrasonic Injector Cleaning</span>
+                    <span class="m-sep">/</span>
+                    <span class="m-word hollow">Live Sensor Waveforms</span>
+                    <span class="m-sep">/</span>
+                    <span class="m-word">Spray Pattern Testing</span>
+                    <span class="m-sep">/</span>
+                    <span class="m-word hollow">Fault Code Diagnostics</span>
+                    <span class="m-sep">/</span>
+                    <span class="m-word">Spark Plug Servicing</span>
+                    <span class="m-sep">/</span>
+                    <span class="m-word">Ultrasonic Injector Cleaning</span>
+                    <span class="m-sep">/</span>
+                    <span class="m-word hollow">Live Sensor Waveforms</span>
+                    <span class="m-sep">/</span>
+                    <span class="m-word">Spray Pattern Testing</span>
+                    <span class="m-sep">/</span>
+                    <span class="m-word hollow">Fault Code Diagnostics</span>
+                    <span class="m-sep">/</span>
+                    <span class="m-word">Spark Plug Servicing</span>
+                    <span class="m-sep">/</span>
+                </div>
+                <div class="marquee-track reverse">
+                    <span class="m-word hollow">Benchtop Pressure Check</span>
+                    <span class="m-sep">·</span>
+                    <span class="m-word">Control Module Scanning</span>
+                    <span class="m-sep">·</span>
+                    <span class="m-word hollow">Four Glass Test Cylinders</span>
+                    <span class="m-sep">·</span>
+                    <span class="m-word">Pre &amp; Post Repair Verification</span>
+                    <span class="m-sep">·</span>
+                    <span class="m-word hollow">Benchtop Pressure Check</span>
+                    <span class="m-sep">·</span>
+                    <span class="m-word">Control Module Scanning</span>
+                    <span class="m-sep">·</span>
+                    <span class="m-word hollow">Four Glass Test Cylinders</span>
+                    <span class="m-sep">·</span>
+                    <span class="m-word">Pre &amp; Post Repair Verification</span>
+                    <span class="m-sep">·</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Technology 01 Crystal Glass Sheet -->
+        <article class="tech-glass glass-panel" id="injector-details">
+            <div class="tech-visual reveal reveal-left">
+                <div class="tech-halo"></div>
+                <img class="tech-img" src="/src/assets/images/inj_spin_7.webp?v=2" alt="Injector and Spark Plug Cleaning and Testing Machine" loading="lazy">
+            </div>
+            <div class="tech-copy">
+                <h2 class="tech-name split-heading" data-split>
+                    Injector &amp; Spark Plug Cleaning and Testing Machine
+                </h2>
+                <p class="tech-lead reveal reveal-delay-2">
+                    A benchtop cleaning and inspection station used at Shehzad Auto Tuning Workshop to service fuel injectors and check spark plugs with clear visual testing.
+                </p>
+                <div class="feature-list">
+                    <div class="feature-row reveal reveal-delay-1">
+                        <span class="feature-num">01</span>
+                        <div>
+                            <div class="feature-title">Ultrasonic Cleaning Basin</div>
+                            <p class="feature-desc">Helps loosen internal carbon buildup and fuel varnish deposits from removed fuel injectors.</p>
+                        </div>
+                    </div>
+                    <div class="feature-row reveal reveal-delay-2">
+                        <span class="feature-num">02</span>
+                        <div>
+                            <div class="feature-title">Four Graduated Glass Test Cylinders</div>
+                            <p class="feature-desc">Enables side-by-side visual comparison of spray pattern distribution and flow consistency.</p>
+                        </div>
+                    </div>
+                    <div class="feature-row reveal reveal-delay-3">
+                        <span class="feature-num">03</span>
+                        <div>
+                            <div class="feature-title">Benchtop Pressure &amp; Leak Check</div>
+                            <p class="feature-desc">Equipped with an analog pressure gauge to inspect for leaking or dripping injector tips under pressure.</p>
+                        </div>
+                    </div>
+                    <div class="feature-row reveal reveal-delay-4">
+                        <span class="feature-num">04</span>
+                        <div>
+                            <div class="feature-title">Dedicated Spark Plug Bay</div>
+                            <p class="feature-desc">Built-in right-side servicing compartment behind a protective acrylic shield for spark plug cleaning and ignition checks.</p>
+                        </div>
+                    </div>
+                    <div class="feature-row reveal reveal-delay-5">
+                        <span class="feature-num">05</span>
+                        <div>
+                            <div class="feature-title">Workshop-Ready Hardware</div>
+                            <p class="feature-desc">Front control panel, rear cooling fan, and dedicated fluid drain valve built for continuous daily tuning work.</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="g-btn tech-action-btn magnetic reveal" type="button" data-focus-machine="injector">
+                    <span>Inspect in 3D Stage</span>
+                    <svg class="btn-arrow-up" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M7 17L17 7M7 7h10v10"/>
+                    </svg>
+                </button>
+            </div>
+        </article>
+
+        <!-- Technology 02 Crystal Glass Sheet -->
+        <article class="tech-glass glass-panel reverse" id="scanner-details">
+            <div class="tech-visual reveal reveal-right">
+                <div class="tech-halo"></div>
+                <img class="tech-img" src="/src/assets/images/scan_spin_7.webp?v=2" alt="Professional Automotive Diagnostic Scanner" loading="lazy">
+            </div>
+            <div class="tech-copy">
+                <h2 class="tech-name split-heading" data-split>
+                    Professional Automotive Diagnostic Scanner
+                </h2>
+                <p class="tech-lead reveal reveal-delay-2">
+                    A ruggedized tablet diagnostic system that connects to the vehicle port to trace electronic faults, watch live sensor behavior, and verify repairs after service.
+                </p>
+                <div class="feature-list">
+                    <div class="feature-row reveal reveal-delay-1">
+                        <span class="feature-num">01</span>
+                        <div>
+                            <div class="feature-title">Electronic System Scanning</div>
+                            <p class="feature-desc">Communicates with accessible engine and vehicle control modules for structured diagnostic inspection.</p>
+                        </div>
+                    </div>
+                    <div class="feature-row reveal reveal-delay-2">
+                        <span class="feature-num">02</span>
+                        <div>
+                            <div class="feature-title">Fault Code Reading &amp; Clearing</div>
+                            <p class="feature-desc">Identifies stored diagnostic trouble codes during intake and clears resolved codes once repairs are complete.</p>
+                        </div>
+                    </div>
+                    <div class="feature-row reveal reveal-delay-3">
+                        <span class="feature-num">03</span>
+                        <div>
+                            <div class="feature-title">Live Sensor Waveform Observation</div>
+                            <p class="feature-desc">Displays real-time sensor traces and operating parameters to help diagnose drivability issues accurately.</p>
+                        </div>
+                    </div>
+                    <div class="feature-row reveal reveal-delay-4">
+                        <span class="feature-num">04</span>
+                        <div>
+                            <div class="feature-title">Pre &amp; Post Service Verification</div>
+                            <p class="feature-desc">Pairs directly with injector and spark plug bench servicing to confirm issues before work and verify smooth results after.</p>
+                        </div>
+                    </div>
+                    <div class="feature-row reveal reveal-delay-5">
+                        <span class="feature-num">05</span>
+                        <div>
+                            <div class="feature-title">Rugged Workshop Enclosure</div>
+                            <p class="feature-desc">Protective armor shell with covered HDMI, USB, DC IN, SD CARD, SIM, and audio ports plus an integrated rear kickstand.</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="g-btn tech-action-btn magnetic reveal" type="button" data-focus-machine="scanner">
+                    <span>Inspect in 3D Stage</span>
+                    <svg class="btn-arrow-up" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M7 17L17 7M7 7h10v10"/>
+                    </svg>
+                </button>
+            </div>
+        </article>
+
+        <!-- Comparison Glass Panel -->
+        <section class="compare-glass glass-panel" id="compare">
+            <div class="compare-header">
+                <h2 class="compare-title split-heading" data-split>How Both Systems Work Together</h2>
+                <p class="compare-sub reveal reveal-delay-1">Electronic scanning finds where a fault lives. Benchtop cleaning and testing restores the physical hardware.</p>
+            </div>
+            <div class="compare-table reveal reveal-delay-2">
+                <div class="compare-row compare-head">
+                    <span>Workshop Task</span>
+                    <span>Injector Cleaning Machine</span>
+                    <span>Diagnostic Scanner</span>
+                </div>
+                <div class="compare-row">
+                    <span class="compare-task">Computerized Vehicle Diagnostics</span>
+                    <span class="compare-cell">—</span>
+                    <span class="compare-cell primary">Primary System</span>
+                </div>
+                <div class="compare-row">
+                    <span class="compare-task">Fuel Injector Cleaning &amp; Spray Test</span>
+                    <span class="compare-cell primary">Primary System</span>
+                    <span class="compare-cell">—</span>
+                </div>
+                <div class="compare-row">
+                    <span class="compare-task">Spark Plug Cleaning &amp; Spark Check</span>
+                    <span class="compare-cell primary">Primary System</span>
+                    <span class="compare-cell">—</span>
+                </div>
+                <div class="compare-row">
+                    <span class="compare-task">Fault Verification &amp; Post-Service Check</span>
+                    <span class="compare-cell">Hardware Check</span>
+                    <span class="compare-cell primary">Live Electronic Check</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Glass Footer -->
+        <footer class="footer-glass glass-panel">
+            <div>
+                <div class="footer-brand">Shehzad Auto Tuning</div>
+                <div class="footer-note">Injector &amp; Spark Plug Cleaning Machine · Automotive Diagnostic Scanner</div>
+            </div>
+            <a href="#top" class="g-btn back-top magnetic">
+                <span>Back to 3D Stage</span>
+                <svg class="btn-arrow-up" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 19V5M5 12l7-7 7 7"/>
+                </svg>
+            </a>
+        </footer>
+    </main>
+
+    <!-- Crystal Glass Modal -->
+    <div class="info-modal-backdrop" id="info-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="info-modal">
+            <div class="modal-header">
+                <div>
+                    <h3 class="modal-title" id="modal-title">Interactive 3D Equipment Guide</h3>
+                </div>
+                <button class="g-btn modal-close magnetic" id="modal-close-btn" type="button" aria-label="Close modal">
+                    <span>×</span>
+                </button>
+            </div>
+            <p class="modal-body">
+                This showcase features the two real technologies used at Shehzad Auto Tuning Workshop: our benchtop Injector &amp; Spark Plug Cleaning and Testing Machine and our professional tablet Automotive Diagnostic Scanner.
+            </p>
+            <ul class="modal-list">
+                <li>Drag, throw, and drop the machine, scanner, or any floating fuel injector and spark plug anywhere on the 3D stage.</li>
+                <li>Switch between Move and 360° mode in the bottom bar (or tap ‹ / › anytime) to view every angle.</li>
+                <li>Pinch or Ctrl+scroll zooms in on real hardware details; double-tap or tap Reset to recenter.</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // ---------- High-Resolution 360° Studio Angles + Floating Parts ----------
+        const FRAME_COUNT = 8;
+        const ASSETS = {
+            injector: {
+                frames: Array.from({ length: FRAME_COUNT }, (_, i) => `/src/assets/images/inj_spin_${i}.webp?v=2`),
+                heroAlt: 'Injector and Spark Plug Cleaning and Testing Machine',
+                part: '/src/assets/images/fuel_injector_cutout.webp?v=2',
+                partAlt: 'Fuel Injector',
+                altPart: '/src/assets/images/spark_plug_cutout.webp?v=2',
+                defaultIndex: 7
+            },
+            scanner: {
+                frames: Array.from({ length: FRAME_COUNT }, (_, i) => `/src/assets/images/scan_spin_${i}.webp?v=2`),
+                heroAlt: 'Professional Automotive Diagnostic Scanner',
+                part: '/src/assets/images/spark_plug_cutout.webp?v=2',
+                partAlt: 'Spark Plug',
+                altPart: '/src/assets/images/fuel_injector_cutout.webp?v=2',
+                defaultIndex: 7
+            }
+        };
+
+        [...ASSETS.injector.frames, ...ASSETS.scanner.frames, ASSETS.injector.part, ASSETS.scanner.part].forEach((src) => {
+            const img = new Image();
+            img.decoding = 'async';
+            img.src = src;
+        });
+
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // ---------- 1. Split Headings into 3D Perspective Slot-Flip Words (Solid Ink!) ----------
+        document.querySelectorAll('[data-split]').forEach((heading) => {
+            const rawText = heading.textContent.trim().replace(/\s+/g, ' ');
+            heading.setAttribute('aria-label', rawText);
+            const words = rawText.split(' ');
+            heading.innerHTML = words.map((word, idx) =>
+                `<span class="word-clip" aria-hidden="true"><span class="word-inner" style="transition-delay:${(idx * 0.065).toFixed(3)}s">${word}</span></span>`
+            ).join('');
+        });
+
+        // ---------- 2. Cursor-Tracking Specular Glass Lighting on Panels ----------
+        document.querySelectorAll('.glass-panel').forEach((panel) => {
+            panel.addEventListener('pointermove', (e) => {
+                const rect = panel.getBoundingClientRect();
+                const x = ((e.clientX - rect.left) / rect.width) * 100;
+                const y = ((e.clientY - rect.top) / rect.height) * 100;
+                panel.style.setProperty('--mx', `${x.toFixed(1)}%`);
+                panel.style.setProperty('--my', `${y.toFixed(1)}%`);
+                panel.style.setProperty('--glint', '0.94');
+            }, { passive: true });
+            panel.addEventListener('pointerleave', () => panel.style.setProperty('--glint', '0.35'), { passive: true });
+        });
+
+        // (Buttons now use crisp GPU hover lift + light glint sweep without wobbly magnetic pull or ripples)
+
+        // ---------- 3. Scroll Reveal Observer (Split 3D Words + Reveal Blocks) ----------
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in-view');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.14, rootMargin: '0px 0px -36px 0px' });
+
+        document.querySelectorAll('.reveal, .split-heading').forEach((el) => {
+            if (prefersReduced) el.classList.add('in-view');
+            else revealObserver.observe(el);
+        });
+
+        // ---------- 6. Scroll Progress, Header Frost & Velocity-Skewed Marquee ----------
+        const siteHeader = document.getElementById('site-header');
+        const scrollProgress = document.getElementById('scroll-progress');
+        const marqueeSkew = document.getElementById('marquee-skew');
+        let lastScrollY = window.scrollY;
+        let skewResetTimer = null;
+
+        function updateScrollUI() {
+            const scrollTop = window.scrollY;
+            const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+            scrollProgress.style.width = `${Math.min(100, (scrollTop / docHeight) * 100).toFixed(2)}%`;
+            siteHeader.classList.toggle('scrolled', scrollTop > 40);
+
+            // Dynamic scroll velocity skew on typography marquee
+            if (!prefersReduced && marqueeSkew) {
+                const vel = scrollTop - lastScrollY;
+                const skewDeg = Math.max(-7, Math.min(7, vel * 0.16));
+                marqueeSkew.style.transform = `skewX(${skewDeg.toFixed(2)}deg)`;
+                clearTimeout(skewResetTimer);
+                skewResetTimer = setTimeout(() => { marqueeSkew.style.transform = 'skewX(0deg)'; }, 120);
+            }
+            lastScrollY = scrollTop;
+
+            const navLinks = document.querySelectorAll('.nav-item');
+            const injTop = document.getElementById('injector-details').offsetTop - 240;
+            const scanTop = document.getElementById('scanner-details').offsetTop - 240;
+            const cmpTop = document.getElementById('compare').offsetTop - 280;
+
+            let active = 'top';
+            if (scrollTop >= cmpTop) active = 'compare';
+            else if (scrollTop >= scanTop) active = 'scanner';
+            else if (scrollTop >= injTop) active = 'injector';
+
+            navLinks.forEach((a) => a.classList.toggle('active', a.dataset.nav === active));
+        }
+        window.addEventListener('scroll', updateScrollUI, { passive: true });
+        updateScrollUI();
+
+        // ---------- Hero Interactive 3D Stage State ----------
+        const heroSection = document.getElementById('top');
+        const heroUnit = document.getElementById('hero-drag-unit');
+        const heroMainImg = document.getElementById('hero-main-img');
+        const heroShadow = document.getElementById('hero-floor-shadow');
+        const orbitAngleEl = document.getElementById('orbit-angle');
+        const modeMoveBtn = document.getElementById('mode-move-btn');
+        const modeSpinBtn = document.getElementById('mode-spin-btn');
+        const layerDeep = document.getElementById('layer-deep');
+        const layerBack = document.getElementById('layer-back');
+        const layerFront = document.getElementById('layer-front');
+        const layerHeld = document.getElementById('layer-held');
+        const cards = document.querySelectorAll('.card');
+
+        let currentFlavor = 'injector';
+        let isSwitching = false;
+        let switchSpinDeg = 0;
+        let heroMode = 'move';
+
+        function setMode(mode) {
+            heroMode = mode;
+            modeMoveBtn.classList.toggle('active', mode === 'move');
+            modeSpinBtn.classList.toggle('active', mode === 'spin');
+        }
+        modeMoveBtn.addEventListener('click', () => setMode('move'));
+        modeSpinBtn.addEventListener('click', () => setMode('spin'));
+
+        const hero = {
+            x: 0, y: 0, vx: 0, vy: 0,
+            lift: 0, liftTarget: 0,
+            leanX: 0, leanY: 0, leanZ: 0,
+            zoom: 1, zoomTarget: 1,
+            orbitPos: ASSETS.injector.defaultIndex,
+            orbitTarget: ASSETS.injector.defaultIndex,
+            orbitVel: 0, lastFrameIdx: -1, snapSway: 0,
+            tiltXDrag: 0, tiltXTarget: 0,
+            dragging: false,
+            activePointers: new Map(),
+            pinchStartDist: null, pinchStartZoom: 1,
+            lastX: 0, lastY: 0, lastT: 0
+        };
+
+        function wrapIndex(n) { return ((n % FRAME_COUNT) + FRAME_COUNT) % FRAME_COUNT; }
+
+        function setHeroFrame(index, direction = 0) {
+            const idx = wrapIndex(Math.round(index));
+            if (idx !== hero.lastFrameIdx) {
+                heroMainImg.src = ASSETS[currentFlavor].frames[idx];
+                heroMainImg.alt = ASSETS[currentFlavor].heroAlt;
+                hero.lastFrameIdx = idx;
+                if (direction !== 0) hero.snapSway = Math.max(-7, Math.min(7, direction * 5.2));
+            }
+            orbitAngleEl.textContent = `${(idx * 45) % 360}°`;
+        }
+
+        function getStageSize() { return { w: heroSection.clientWidth || window.innerWidth, h: heroSection.clientHeight || window.innerHeight }; }
+
+        function clampHeroBounds() {
+            const { w, h } = getStageSize();
+            const maxX = Math.max(80, w * 0.42);
+            const maxY = Math.max(80, h * 0.34);
+            if (hero.x > maxX) { hero.x = maxX; hero.vx *= -0.35; }
+            if (hero.x < -maxX) { hero.x = -maxX; hero.vx *= -0.35; }
+            if (hero.y > maxY) { hero.y = maxY; hero.vy *= -0.35; }
+            if (hero.y < -maxY) { hero.y = -maxY; hero.vy *= -0.35; }
+        }
+
+        heroUnit.addEventListener('pointerdown', (e) => {
+            if (isSwitching) return;
+            e.stopPropagation();
+            heroUnit.setPointerCapture(e.pointerId);
+            hero.activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+            if (hero.activePointers.size === 1) {
+                hero.dragging = true;
+                heroUnit.classList.add('is-grabbed');
+                hero.lastX = e.clientX; hero.lastY = e.clientY; hero.lastT = performance.now();
+                hero.vx = 0; hero.vy = 0; hero.orbitVel = 0;
+                if (heroMode === 'move') hero.liftTarget = 1;
+            } else if (hero.activePointers.size === 2) {
+                const pts = Array.from(hero.activePointers.values());
+                hero.pinchStartDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
+                hero.pinchStartZoom = hero.zoomTarget;
+            }
+        });
+
+        heroUnit.addEventListener('pointermove', (e) => {
+            if (!hero.activePointers.has(e.pointerId)) return;
+            hero.activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+            if (hero.activePointers.size === 2 && hero.pinchStartDist) {
+                const pts = Array.from(hero.activePointers.values());
+                const d = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+                hero.zoomTarget = Math.max(0.65, Math.min(1.5, hero.pinchStartZoom * (d / hero.pinchStartDist)));
+                return;
+            }
+
+            if (!hero.dragging || isSwitching) return;
+            const now = performance.now();
+            const dx = e.clientX - hero.lastX;
+            const dy = e.clientY - hero.lastY;
+            const dt = Math.max(8, now - hero.lastT);
+
+            if (heroMode === 'move') {
+                hero.x += dx; hero.y += dy;
+                hero.vx = (dx / dt) * 16.6; hero.vy = (dy / dt) * 16.6;
+                clampHeroBounds();
+            } else {
+                const sens = Math.max(60, heroUnit.clientWidth * 0.13);
+                const dFrame = -dx / sens;
+                hero.orbitTarget += dFrame; hero.orbitPos = hero.orbitTarget;
+                hero.orbitVel = (dFrame / dt) * 16.6;
+                hero.tiltXTarget = Math.max(-16, Math.min(16, hero.tiltXTarget - dy * 0.12));
+            }
+            hero.lastX = e.clientX; hero.lastY = e.clientY; hero.lastT = now;
+        });
+
+        function releaseHero(e) {
+            hero.activePointers.delete(e.pointerId);
+            if (hero.activePointers.size < 2) hero.pinchStartDist = null;
+            if (hero.activePointers.size === 0) {
+                hero.dragging = false;
+                heroUnit.classList.remove('is-grabbed');
+                hero.liftTarget = 0;
+            }
+        }
+        heroUnit.addEventListener('pointerup', releaseHero);
+        heroUnit.addEventListener('pointercancel', releaseHero);
+
+        heroUnit.addEventListener('wheel', (e) => {
+            if (e.ctrlKey || hero.dragging) {
+                e.preventDefault();
+                hero.zoomTarget = Math.max(0.65, Math.min(1.5, hero.zoomTarget - e.deltaY * 0.002));
+            }
+        }, { passive: false });
+
+        heroUnit.addEventListener('dblclick', () => resetEverything());
+
+        function stepOrbit(delta) {
+            hero.orbitVel = 0;
+            hero.orbitTarget = Math.round(hero.orbitTarget) + delta;
+            setHeroFrame(hero.orbitTarget, delta);
+        }
+        document.getElementById('orbit-left-btn').addEventListener('click', () => stepOrbit(-1));
+        document.getElementById('orbit-right-btn').addEventListener('click', () => stepOrbit(1));
+
+        // ---------- 9 Freely Draggable Fuel Injectors ↔ Spark Plugs ----------
+        const partSpecs = [
+            { xFrac: -0.28, yFrac: -0.22, size: 112, fg: true,  rot: -18, dur: 5.4 },
+            { xFrac: -0.17, yFrac:  0.24, size: 82,  fg: true,  rot:  32, dur: 7.0 },
+            { xFrac:  0.24, yFrac:  0.19, size: 114, fg: true,  rot: -36, dur: 6.1 },
+            { xFrac:  0.04, yFrac: -0.34, size: 80,  fg: true,  rot:  22, dur: 7.8 },
+            { xFrac: -0.39, yFrac:  0.12, size: 84,  fg: true,  rot:  48, dur: 5.8 },
+            { xFrac:  0.30, yFrac: -0.22, size: 84,  fg: true,  rot: -44, dur: 6.6 },
+            { xFrac: -0.20, yFrac: -0.32, size: 74,  fg: false, rot:  54, dur: 9.0 },
+            { xFrac:  0.18, yFrac:  0.04, size: 74,  fg: false, rot: -26, dur: 11.0 },
+            { xFrac: -0.26, yFrac:  0.29, size: 74,  fg: false, rot:  16, dur: 10.0 }
+        ];
+
+        const initStage = getStageSize();
+        const floatingParts = partSpecs.map((spec, i) => {
+            const el = document.createElement('img');
+            el.src = ASSETS.injector.part;
+            el.alt = ASSETS.injector.partAlt;
+            el.draggable = false;
+            el.className = `float-part ${spec.fg ? 'fg' : 'bg'}`;
+            el.style.width = `${spec.size}px`;
+            const homeLayer = spec.fg ? layerFront : layerBack;
+            homeLayer.appendChild(el);
+
+            const part = {
+                el, spec, homeLayer,
+                x: spec.xFrac * initStage.w, y: spec.yFrac * initStage.h,
+                vx: 0, vy: 0, rx: 0, ry: 0,
+                rot: spec.rot, rotVel: 0, spinDir: i % 2 === 0 ? 1 : -1,
+                scale: 1, scaleTarget: 1, opacity: spec.fg ? 1 : 0.84,
+                grabbed: false, placed: false, switchingPart: false,
+                lastX: 0, lastY: 0, lastT: 0
+            };
+
+            el.addEventListener('pointerdown', (e) => {
+                if (isSwitching) return;
+                e.stopPropagation();
+                el.setPointerCapture(e.pointerId);
+                part.grabbed = true; part.placed = true;
+                part.vx = 0; part.vy = 0; part.rx = 0; part.ry = 0;
+                part.scaleTarget = 1.22;
+                part.lastX = e.clientX; part.lastY = e.clientY; part.lastT = performance.now();
+                el.classList.add('is-grabbed');
+                layerHeld.appendChild(el);
+            });
+
+            el.addEventListener('pointermove', (e) => {
+                if (!part.grabbed) return;
+                const now = performance.now();
+                const dx = e.clientX - part.lastX;
+                const dy = e.clientY - part.lastY;
+                const dt = Math.max(8, now - part.lastT);
+                part.x += dx; part.y += dy;
+                part.vx = (dx / dt) * 16.6; part.vy = (dy / dt) * 16.6;
+                part.rotVel = Math.max(-6, Math.min(6, dx * 0.28));
+                part.lastX = e.clientX; part.lastY = e.clientY; part.lastT = now;
+            });
+
+            function releasePart() {
+                if (!part.grabbed) return;
+                part.grabbed = false; part.scaleTarget = 1;
+                el.classList.remove('is-grabbed');
+                part.homeLayer.appendChild(el);
+            }
+            el.addEventListener('pointerup', releasePart);
+            el.addEventListener('pointercancel', releasePart);
+
+            el.addEventListener('dblclick', (e) => {
+                e.stopPropagation();
+                const { w, h } = getStageSize();
+                part.placed = false; part.vx = 0; part.vy = 0;
+                gsap.to(part, { x: spec.xFrac * w, y: spec.yFrac * h, duration: 0.75, ease: 'power3.out' });
+            });
+
+            return part;
+        });
+
+        const deepSpecs = [
+            { xFrac: -0.43, yFrac: -0.30, size: 64, rot: -25, dur: 11 },
+            { xFrac:  0.41, yFrac:  0.10, size: 84, rot:  38, dur: 13 },
+            { xFrac:  0.34, yFrac:  0.34, size: 60, rot: -48, dur: 12 },
+            { xFrac: -0.36, yFrac:  0.34, size: 74, rot:  28, dur: 14 }
+        ];
+
+        const deepParts = deepSpecs.map((spec) => {
+            const el = document.createElement('img');
+            el.src = ASSETS.injector.altPart;
+            el.alt = '';
+            el.draggable = false;
+            el.setAttribute('aria-hidden', 'true');
+            el.className = 'float-part deep';
+            el.style.width = `${spec.size}px`;
+            layerDeep.appendChild(el);
+            return { el, spec, rot: spec.rot };
+        });
+
+        function applyResponsiveSizes() {
+            const { w, h } = getStageSize();
+            const factor = w < 720 ? 0.56 : w < 1020 ? 0.8 : 1.0;
+            floatingParts.forEach((p) => {
+                p.el.style.width = `${Math.round(p.spec.size * factor)}px`;
+                if (!p.placed && !p.grabbed) { p.x = p.spec.xFrac * w; p.y = p.spec.yFrac * h; }
+            });
+            deepParts.forEach((d) => { d.el.style.width = `${Math.round(d.spec.size * factor)}px`; });
+            clampHeroBounds();
+        }
+        applyResponsiveSizes();
+        window.addEventListener('resize', applyResponsiveSizes);
+
+        function resetEverything() {
+            hero.vx = 0; hero.vy = 0; hero.orbitVel = 0;
+            const { w, h } = getStageSize();
+            gsap.to(hero, { x: 0, y: 0, zoomTarget: 1, tiltXTarget: 0, duration: 0.75, ease: 'power3.out' });
+            const def = ASSETS[currentFlavor].defaultIndex;
+            const cur = wrapIndex(hero.orbitPos);
+            let diff = def - cur;
+            if (diff > FRAME_COUNT / 2) diff -= FRAME_COUNT;
+            if (diff < -FRAME_COUNT / 2) diff += FRAME_COUNT;
+            hero.orbitTarget = hero.orbitPos + diff;
+
+            floatingParts.forEach((p) => {
+                p.placed = false; p.vx = 0; p.vy = 0; p.rx = 0; p.ry = 0; p.scaleTarget = 1;
+                gsap.to(p, { x: p.spec.xFrac * w, y: p.spec.yFrac * h, duration: 0.8, ease: 'back.out(1.25)' });
+            });
+        }
+        document.getElementById('dock-reset-btn').addEventListener('click', resetEverything);
+
+        const mouse = { x: 0, y: 0, px: initStage.w / 2, py: initStage.h / 2 };
+        const smoothMouse = { x: 0, y: 0 };
+
+        heroSection.addEventListener('mousemove', (e) => {
+            const rect = heroSection.getBoundingClientRect();
+            mouse.x = ((e.clientX - rect.left) / rect.width) - 0.5;
+            mouse.y = ((e.clientY - rect.top) / rect.height) - 0.5;
+            mouse.px = e.clientX - rect.left;
+            mouse.py = e.clientY - rect.top;
+        }, { passive: true });
+
+        function switchFlavor(flavor) {
+            if (isSwitching || flavor === currentFlavor) return;
+            isSwitching = true;
+            currentFlavor = flavor;
+            hero.vx = 0; hero.vy = 0; hero.orbitVel = 0;
+
+            cards.forEach((c) => c.classList.toggle('active', c.dataset.flavor === flavor));
+            gsap.to(hero, { x: 0, y: 0, zoomTarget: 1, tiltXTarget: 0, duration: 0.6, ease: 'power2.out' });
+
+            const spinObj = { deg: 0, blur: 0 };
+            gsap.to(spinObj, {
+                deg: 360, blur: 14, duration: 0.56, ease: 'power2.in',
+                onUpdate: () => {
+                    switchSpinDeg = spinObj.deg;
+                    heroUnit.style.filter = `blur(${spinObj.blur.toFixed(1)}px)`;
+                },
+                onComplete: () => {
+                    hero.orbitPos = ASSETS[flavor].defaultIndex;
+                    hero.orbitTarget = ASSETS[flavor].defaultIndex;
+                    hero.lastFrameIdx = -1;
+                    setHeroFrame(ASSETS[flavor].defaultIndex, 0);
+                    deepParts.forEach((d) => { d.el.src = ASSETS[flavor].altPart; });
+
+                    gsap.to(spinObj, {
+                        deg: 720, blur: 0, duration: 1.25, ease: 'back.out(0.75)',
+                        onUpdate: () => {
+                            switchSpinDeg = spinObj.deg;
+                            heroUnit.style.filter = `blur(${spinObj.blur.toFixed(1)}px)`;
+                        },
+                        onComplete: () => { switchSpinDeg = 0; heroUnit.style.filter = 'none'; }
+                    });
+                }
+            });
+
+            let completed = 0;
+            const { w, h } = getStageSize();
+            floatingParts.forEach((p) => {
+                p.switchingPart = true; p.placed = false;
+                p.vx = 0; p.vy = 0; p.rx = 0; p.ry = 0;
+                const nextX = p.spec.xFrac * w + (Math.random() - 0.5) * (w * 0.1);
+                const nextY = p.spec.yFrac * h + (Math.random() - 0.5) * (h * 0.08);
+
+                gsap.timeline()
+                    .to(p, { x: 0, y: 0, scale: 0.08, opacity: 0, duration: 0.48, ease: 'power2.in' })
+                    .add(() => { p.el.src = ASSETS[flavor].part; p.el.alt = ASSETS[flavor].partAlt; })
+                    .to({}, { duration: 0.24 })
+                    .to(p, {
+                        x: nextX, y: nextY, scale: 1, opacity: p.spec.fg ? 1 : 0.84,
+                        duration: 0.85, ease: 'back.out(1.4)',
+                        onComplete: () => {
+                            p.switchingPart = false; p.scaleTarget = 1; completed++;
+                            if (completed === floatingParts.length) isSwitching = false;
+                        }
+                    });
+            });
+        }
+
+        cards.forEach((card) => card.addEventListener('click', () => switchFlavor(card.dataset.flavor)));
+
+        document.querySelectorAll('[data-focus-machine]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const target = btn.dataset.focusMachine;
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                setTimeout(() => switchFlavor(target), 280);
+            });
+        });
+
+        // ---------- Modal Handlers ----------
+        const backdrop = document.getElementById('info-modal-backdrop');
+        document.getElementById('open-workshop-btn').addEventListener('click', () => backdrop.classList.add('open'));
+        document.getElementById('modal-close-btn').addEventListener('click', () => backdrop.classList.remove('open'));
+        backdrop.addEventListener('click', (e) => { if (e.target === backdrop) backdrop.classList.remove('open'); });
+        window.addEventListener('keydown', (e) => { if (e.key === 'Escape') backdrop.classList.remove('open'); });
+
+        // ---------- 60fps Volumetric 3D Physics Loop ----------
+        setHeroFrame(ASSETS.injector.defaultIndex, 0);
+        const startMs = performance.now();
+
+        function animate() {
+            requestAnimationFrame(animate);
+            const elapsed = (performance.now() - startMs) * 0.001;
+            const { w, h } = getStageSize();
+            const halfW = w * 0.5;
+            const halfH = h * 0.5;
+
+            smoothMouse.x += (mouse.x - smoothMouse.x) * 0.05;
+            smoothMouse.y += (mouse.y - smoothMouse.y) * 0.05;
+
+            if (!hero.dragging && !isSwitching) {
+                if (Math.abs(hero.vx) > 0.05 || Math.abs(hero.vy) > 0.05) {
+                    hero.x += hero.vx; hero.y += hero.vy;
+                    hero.vx *= 0.89; hero.vy *= 0.89;
+                    clampHeroBounds();
+                } else { hero.vx = 0; hero.vy = 0; }
+
+                if (Math.abs(hero.orbitVel) > 0.003) {
+                    hero.orbitTarget += hero.orbitVel;
+                    hero.orbitVel *= 0.90;
+                } else {
+                    hero.orbitVel = 0;
+                    hero.orbitTarget += (Math.round(hero.orbitTarget) - hero.orbitTarget) * 0.22;
+                }
+                hero.orbitPos += (hero.orbitTarget - hero.orbitPos) * 0.28;
+                hero.tiltXTarget *= 0.92;
+            }
+
+            const newIdx = wrapIndex(Math.round(hero.orbitPos));
+            if (newIdx !== hero.lastFrameIdx) {
+                let dir = newIdx - hero.lastFrameIdx;
+                if (dir > FRAME_COUNT / 2) dir -= FRAME_COUNT;
+                if (dir < -FRAME_COUNT / 2) dir += FRAME_COUNT;
+                setHeroFrame(newIdx, dir);
+            }
+
+            hero.snapSway *= 0.82;
+            hero.lift += (hero.liftTarget - hero.lift) * 0.2;
+            hero.tiltXDrag += (hero.tiltXTarget - hero.tiltXDrag) * 0.18;
+            hero.zoom += (hero.zoomTarget - hero.zoom) * 0.16;
+
+            hero.leanZ += (Math.max(-9, Math.min(9, hero.vx * 0.38)) - hero.leanZ) * 0.16;
+            hero.leanY += (Math.max(-14, Math.min(14, hero.vx * 0.55)) - hero.leanY) * 0.16;
+            hero.leanX += (Math.max(-10, Math.min(10, -hero.vy * 0.35)) - hero.leanX) * 0.16;
+
+            const bobY = hero.dragging ? 0 : Math.sin(elapsed * 1.15) * 9;
+            const hoverTiltX = hero.dragging ? 0 : -smoothMouse.y * 8.5;
+            const hoverTiltY = hero.dragging ? 0 : smoothMouse.x * 11.5;
+
+            const effScale = hero.zoom * (1 + hero.lift * 0.045);
+            const rX = hero.tiltXDrag + hero.leanX + hoverTiltX;
+            const rY = hero.leanY + hoverTiltY + hero.snapSway + switchSpinDeg;
+            const rZ = hero.leanZ;
+
+            heroUnit.style.transform = `translate3d(${hero.x.toFixed(1)}px, ${(hero.y + bobY - hero.lift * 8).toFixed(1)}px, 0) scale(${effScale.toFixed(3)}) rotateX(${rX.toFixed(2)}deg) rotateY(${rY.toFixed(2)}deg) rotateZ(${rZ.toFixed(2)}deg)`;
+            heroShadow.style.transform = `translate3d(${(-hero.vx * 1.1 - hoverTiltY * 1.2).toFixed(1)}px, ${(10 + hero.lift * 26).toFixed(1)}px, -60px) scale(${(1 - hero.lift * 0.06).toFixed(3)})`;
+            heroShadow.style.opacity = (1 - hero.lift * 0.35).toFixed(2);
+
+            const maxPX = halfW - 32;
+            const maxPY = halfH - 32;
+            const anyDragging = hero.dragging || floatingParts.some((fp) => fp.grabbed);
+
+            floatingParts.forEach((p, i) => {
+                const phase = (elapsed + i * 0.7) * ((Math.PI * 2) / p.spec.dur);
+                const floatY = p.grabbed ? 0 : Math.sin(phase) * (p.placed ? 5 : 13);
+                p.scale += (p.scaleTarget - p.scale) * 0.2;
+
+                if (p.switchingPart) {
+                    p.rot += 0.6 * p.spinDir;
+                    p.el.style.opacity = p.opacity.toFixed(3);
+                    p.el.style.transform = `translate(-50%, -50%) translate3d(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px, 0) rotate(${p.rot.toFixed(1)}deg) scale(${p.scale.toFixed(3)})`;
+                    return;
+                }
+
+                if (!p.grabbed) {
+                    if (Math.abs(p.vx) > 0.05 || Math.abs(p.vy) > 0.05) {
+                        p.x += p.vx; p.y += p.vy;
+                        p.vx *= 0.90; p.vy *= 0.90;
+                        if (p.x > maxPX) { p.x = maxPX; p.vx *= -0.45; }
+                        if (p.x < -maxPX) { p.x = -maxPX; p.vx *= -0.45; }
+                        if (p.y > maxPY) { p.y = maxPY; p.vy *= -0.45; }
+                        if (p.y < -maxPY) { p.y = -maxPY; p.vy *= -0.45; }
+                    } else { p.vx = 0; p.vy = 0; }
+
+                    p.rotVel *= 0.92;
+                    p.rot += (p.placed ? 0.04 : 0.14) * p.spinDir + p.rotVel;
+
+                    let targetRx = 0, targetRy = 0;
+                    if (!p.placed && !anyDragging) {
+                        const sx = halfW + p.x;
+                        const sy = halfH + p.y;
+                        const dx = mouse.px - sx;
+                        const dy = mouse.py - sy;
+                        const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+                        if (dist < 260) {
+                            const force = (260 - dist) / 260;
+                            targetRx = -(dx / dist) * force * 54;
+                            targetRy = -(dy / dist) * force * 54;
+                        }
+                    }
+                    p.rx += (targetRx - p.rx) * 0.09;
+                    p.ry += (targetRy - p.ry) * 0.09;
+                } else {
+                    p.rot += p.rotVel * 0.65;
+                    p.rotVel *= 0.85;
+                }
+
+                const parX = p.placed || p.grabbed ? 0 : smoothMouse.x * (p.spec.fg ? 26 : -16);
+                const parY = p.placed || p.grabbed ? 0 : smoothMouse.y * (p.spec.fg ? 26 : -16);
+                const lean = p.grabbed ? Math.max(-16, Math.min(16, p.vx * 0.8)) : 0;
+                const pTiltX = p.grabbed ? Math.max(-18, Math.min(18, -p.vy * 1.1)) : -smoothMouse.y * 12 + Math.sin(phase) * 5;
+                const pTiltY = p.grabbed ? Math.max(-22, Math.min(22, p.vx * 1.3)) : smoothMouse.x * 16 + Math.cos(phase * 0.8) * 6;
+
+                p.el.style.opacity = p.opacity.toFixed(3);
+                p.el.style.transform = `translate(-50%, -50%) perspective(700px) translate3d(${(p.x + p.rx + parX).toFixed(1)}px, ${(p.y + p.ry + parY + floatY).toFixed(1)}px, 0) rotateX(${pTiltX.toFixed(1)}deg) rotateY(${pTiltY.toFixed(1)}deg) rotateZ(${(p.rot + lean).toFixed(1)}deg) scale(${p.scale.toFixed(3)})`;
+            });
+
+            deepParts.forEach((d, i) => {
+                const phase = (elapsed + i * 1.4) * ((Math.PI * 2) / d.spec.dur);
+                const x = d.spec.xFrac * w - smoothMouse.x * 16 + Math.cos(phase * 0.5) * 18;
+                const y = d.spec.yFrac * h - smoothMouse.y * 16 + Math.sin(phase) * 20;
+                d.rot += 0.07 * (i % 2 === 0 ? 1 : -1);
+                d.el.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${d.rot.toFixed(1)}deg)`;
+            });
+        }
+        animate();
+
+        // ---------- Rising Crystal Bubbles ----------
+        const bubblesContainer = document.getElementById('bubbles-container');
+        function createBubble() {
+            if (!bubblesContainer) return;
+            const b = document.createElement('div');
+            b.className = 'bubble-img';
+            const size = (Math.random() * 22 + 10).toFixed(1) + 'px';
+            b.style.width = size; b.style.height = size;
+            b.style.left = (Math.random() * 100).toFixed(1) + '%';
+            b.style.bottom = '-50px';
+            b.style.opacity = String((Math.random() * 0.36 + 0.16).toFixed(2));
+            const duration = Math.random() * 6 + 4.5;
+            b.style.animation = `floatUpImg ${duration.toFixed(2)}s linear forwards`;
+            bubblesContainer.appendChild(b);
+            setTimeout(() => b.remove(), duration * 1000);
+        }
+        setInterval(createBubble, 450);
+    </script>
+</body>
+</html>

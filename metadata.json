@@ -1,0 +1,6 @@
+{
+  "name": "Shehzad Auto Tuning Workshop",
+  "description": "Precision automotive technology showcase featuring Injector & Spark Plug Cleaning and Testing and Professional Automotive Diagnostics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
