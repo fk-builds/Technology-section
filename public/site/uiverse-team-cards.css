@@ -1,0 +1,25 @@
+/*
+From Uiverse.io by htwarriors108 - https://uiverse.io/htwarriors108/odd-turtle-69
+
+MIT License, Copyright (c) htwarriors108 (HT WARRIORS)
+*/
+body:has(.page-hero) .masters-grid.uiverse-team-grid{grid-template-columns:repeat(2,minmax(0,1fr));justify-items:center;align-items:stretch;gap:24px;margin-top:34px}
+body:has(.page-hero) .masters-grid>.uiverse-team-card{display:flex!important;align-items:center;justify-content:space-evenly;flex-direction:column;width:min(100%,310px);min-height:390px;padding:20px!important;margin:0!important;overflow:hidden;border:1px solid #242424!important;border-radius:1em!important;background-color:#080808!important;color:#fff!important;box-shadow:0 0 2rem rgba(0,0,0,.2)!important;cursor:pointer;transition:transform .2s ease-in-out,box-shadow .2s ease-in-out!important}
+body:has(.page-hero) .masters-grid>.uiverse-team-card:hover{transform:rotate(1deg) scale(1.035);box-shadow:0 15px 34px rgba(0,0,0,.17)!important}
+body:has(.page-hero) .masters-grid>.uiverse-team-card .uiverse-person-imgBox{display:flex;align-items:center;justify-content:center;width:6em;height:6em;flex:0 0 6em;margin:0!important;overflow:hidden;border:2px solid rgba(255,255,255,.2);border-radius:50%;background:#24352a;box-shadow:0 .25em 1rem rgba(255,255,255,.25)}
+body:has(.page-hero) .masters-grid>.uiverse-team-card .uiverse-person-imgBox img{display:block;width:100%;height:100%;min-height:0;object-fit:cover;object-position:center}
+body:has(.page-hero) .uiverse-person-name{width:100%;margin:0!important;text-align:center;font-weight:900;transition:1s ease-in-out}
+body:has(.page-hero) .uiverse-person-name h3{margin:0!important;color:#fff!important;font-size:1.35em!important;line-height:1.15;font-weight:800;letter-spacing:-.025em}
+body:has(.page-hero) .uiverse-person-role{margin:5px 0 0!important;color:rgb(104,177,255)!important;font-size:.82em!important;font-weight:650;line-height:1.35}
+body:has(.page-hero) .uiverse-person-spec{width:100%;margin:0!important;color:rgba(255,255,255,.72);font-size:10px;line-height:1.45;text-align:center}
+body:has(.page-hero) .uiverse-person-bio{display:-webkit-box;width:100%;margin:0!important;overflow:hidden;color:rgba(255,255,255,.72)!important;font-size:11px;line-height:1.5;text-align:center;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+body:has(.page-hero) .uiverse-team-actions{display:flex;align-items:center;justify-content:space-evenly;width:100%;gap:22px;margin:2px 0 0}
+body:has(.page-hero) .uiverse-team-action{display:flex;align-items:center;justify-content:center;width:42px;height:42px;flex:0 0 42px;border-radius:50%;color:#fff!important;text-decoration:none;cursor:pointer;transition:transform .1s ease-in-out,box-shadow .15s ease-in-out;animation:uiverse-team-ring linear infinite 2s}
+body:has(.page-hero) .uiverse-team-action svg{display:block;width:17px;height:17px}
+body:has(.page-hero) .uiverse-call-action{background-color:#28d45b;box-shadow:0 3px 10px rgba(40,255,40,.55)}
+body:has(.page-hero) .uiverse-whatsapp-action{background-color:#25d366;box-shadow:0 3px 10px rgba(37,211,102,.55)}
+body:has(.page-hero) .uiverse-team-action:hover{transform:scale(1.1)}
+body:has(.page-hero) .uiverse-team-action:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@keyframes uiverse-team-ring{0%{transform:translateY(0)}50%{transform:translateY(3px) rotate(-10deg)}100%{transform:translateY(0)}}
+@media(max-width:700px){body:has(.page-hero) .masters-grid.uiverse-team-grid{grid-template-columns:minmax(0,1fr);gap:18px}body:has(.page-hero) .masters-grid>.uiverse-team-card{width:min(100%,320px);min-height:380px}}
+@media(prefers-reduced-motion:reduce){body:has(.page-hero) .masters-grid>.uiverse-team-card,body:has(.page-hero) .uiverse-team-action{transition:none!important;animation:none!important}}

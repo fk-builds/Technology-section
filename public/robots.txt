@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://shehzad-auto-tuning-workshop.vercel.app/sitemap.xml

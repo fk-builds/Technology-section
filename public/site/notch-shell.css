@@ -1,0 +1,1323 @@
+/* ==========================================================================
+   Shehzad Auto Tuning Workshop
+   1) Supaste-Style Hanging Notch Navbar + Spring Sheet Expansion
+   2) Agenciex-Style Monumental Dark Footer with Sine-Wave Ribbon & Cards
+   Unified identically across Home & every single sub-page.
+   ========================================================================== */
+
+:root {
+  --satw-notch-bg: rgba(16, 17, 20, 0.44);
+  --satw-notch-bg-open: rgba(14, 15, 18, 0.62);
+  --satw-notch-solid: #111214;
+  --satw-notch-border: rgba(255, 255, 255, 0.22);
+  --satw-notch-ink: #ffffff;
+  --satw-notch-muted: rgba(255, 255, 255, 0.74);
+  --satw-notch-hair: rgba(255, 255, 255, 0.14);
+  --satw-wave: #e84824;
+  --satw-wave-glow: rgba(232, 72, 36, 0.42);
+  --satw-foot-bg: #111214;
+  --satw-foot-ink: #ffffff;
+  --satw-foot-muted: rgba(255, 255, 255, 0.58);
+  --satw-foot-line: rgba(255, 255, 255, 0.14);
+  --satw-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+  --satw-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --satw-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Hide legacy headers/drawers/footers cleanly once the unified shell mounts */
+body.has-satw-shell > header#site-header,
+body.has-satw-shell > nav.nav,
+body.has-satw-shell > aside.drawer,
+body.has-satw-shell > .overlay,
+body.has-satw-shell > .home-drawer,
+body.has-satw-shell > .home-drawer-overlay,
+body.has-satw-shell > footer:not(.satw-ag-footer),
+body.has-satw-shell .footer-glass {
+  display: none !important;
+}
+
+/* Ensure inner-page heroes leave graceful breathing room beneath the floating notch */
+body.has-satw-shell:not(.satw-home-page) .page-hero,
+body.has-satw-shell:not(.satw-home-page) .srv-hero {
+  padding-top: clamp(92px, 11vw, 126px) !important;
+}
+
+body.has-satw-shell:not(.satw-home-page) .customer-reviews-heading {
+  padding-top: clamp(96px, 11vw, 128px) !important;
+}
+
+body.has-satw-shell:not(.satw-home-page) .detail-hero {
+  padding-top: clamp(96px, 10vw, 126px) !important;
+}
+
+body.has-satw-shell:not(.satw-home-page) .booking-route {
+  padding-top: clamp(32px, 5vw, 60px) !important;
+}
+
+body.has-satw-shell .visionaries-page .vis-root {
+  height: 100svh !important;
+  min-height: 580px !important;
+}
+
+/* ==========================================================================
+   1. SUPASTE-STYLE HANGING NOTCH NAVBAR (Exact Image 1 & 2 Architecture)
+   ========================================================================== */
+.satw-notch-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: rgba(8, 8, 12, 0.24);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.satw-notch-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.satw-notch-wrap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 950;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* Deep Optical Smoked Glassmorphism Notch (collapsed + expanded) */
+.satw-notch {
+  position: relative;
+  pointer-events: auto;
+  width: min(calc(100% - 28px), 1160px);
+  background: linear-gradient(
+    180deg,
+    rgba(24, 24, 30, 0.42) 0%,
+    rgba(12, 12, 16, 0.52) 55%,
+    rgba(8, 8, 12, 0.46) 100%
+  );
+  backdrop-filter: blur(42px) saturate(215%) brightness(0.92);
+  -webkit-backdrop-filter: blur(42px) saturate(215%) brightness(0.92);
+  color: var(--satw-notch-ink);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-top: 0;
+  border-radius: 0 0 24px 24px;
+  box-shadow:
+    0 24px 58px -18px rgba(0, 0, 0, 0.48),
+    0 4px 18px -6px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.14);
+  font-family: var(--satw-body);
+  overflow: visible;
+  transition:
+    width 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.34s ease,
+    border-color 0.34s ease,
+    box-shadow 0.44s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.satw-notch.is-open {
+  background: linear-gradient(
+    180deg,
+    rgba(18, 18, 24, 0.58) 0%,
+    rgba(10, 10, 14, 0.66) 100%
+  );
+  backdrop-filter: blur(48px) saturate(225%) brightness(0.88);
+  -webkit-backdrop-filter: blur(48px) saturate(225%) brightness(0.88);
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow:
+    0 34px 72px -18px rgba(0, 0, 0, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.16);
+}
+
+/* Signature curved concave ear fillets seamlessly tinted to frosted obsidian */
+.satw-notch::before,
+.satw-notch::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.satw-notch::before {
+  left: -22px;
+  background: radial-gradient(circle at 0 100%, transparent 21.2px, rgba(20, 20, 26, 0.48) 22px);
+}
+
+.satw-notch::after {
+  right: -22px;
+  background: radial-gradient(circle at 100% 100%, transparent 21.2px, rgba(20, 20, 26, 0.48) 22px);
+}
+
+/* Top bar row inside the notch */
+.satw-notch-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(12px, 2vw, 24px);
+  height: 58px;
+  padding: 0 14px 0 16px;
+}
+
+/* Brand lockup: rounded-square logo icon + crisp full white workshop name */
+.satw-notch-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
+  font-family: var(--satw-display);
+  font-size: clamp(0.84rem, 1.05vw, 0.96rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-width: 0;
+  transition: opacity 0.18s ease;
+}
+
+.satw-notch-brand:hover {
+  opacity: 0.88;
+}
+
+.satw-notch-brand-text {
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
+}
+
+/* Frameless 3D HD Brushed Titanium & Gold Monogram — zero box, zero border! */
+.satw-notch-logo {
+  width: 40px;
+  height: 36px;
+  border-radius: 0;
+  overflow: visible;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  flex-shrink: 0;
+}
+
+.satw-notch-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.55)) contrast(1.06) brightness(1.04);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.satw-notch-brand:hover .satw-notch-logo img {
+  transform: scale(1.07);
+}
+
+/* Desktop inline links */
+.satw-notch-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(4px, 0.8vw, 8px);
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.satw-notch-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 9px;
+  color: var(--satw-notch-muted) !important;
+  -webkit-text-fill-color: var(--satw-notch-muted);
+  font-size: 0.83rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 0.18s ease, background 0.18s ease;
+}
+
+.satw-notch-link:hover {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
+  background: rgba(255, 255, 255, 0.11);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.satw-notch-link.is-active {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 2px 10px -4px rgba(0, 0, 0, 0.45);
+  font-weight: 600;
+}
+
+.satw-notch-link.is-active::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: 14px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--satw-wave);
+  transform: translateX(-50%);
+}
+
+/* Right actions inside notch */
+.satw-notch-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.satw-notch-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 10px;
+  background: #ffffff !important;
+  color: #070709 !important;
+  -webkit-text-fill-color: #070709 !important;
+  font-family: var(--satw-body);
+  font-size: 0.81rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.5);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease, opacity 0.18s ease;
+}
+
+.satw-notch-cta:hover {
+  background: #f0eee9 !important;
+  transform: translateY(-1px);
+}
+
+.satw-notch-cta:active {
+  transform: scale(0.97);
+}
+
+/* Animated 3-line Hamburger ↔ X Toggle Button (exact Supaste aesthetic) */
+.satw-notch-toggle {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  color: #ffffff;
+  transition: background 0.18s ease;
+  position: relative;
+}
+
+.satw-notch-toggle:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.satw-notch-toggle:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.65) !important;
+  outline-offset: 2px !important;
+}
+
+.satw-burger-lines {
+  position: relative;
+  width: 22px;
+  height: 15px;
+  display: block;
+}
+
+.satw-burger-lines span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1.8px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.88);
+  transition:
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease,
+    top 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: center;
+}
+
+.satw-burger-lines span:nth-child(1) { top: 0; }
+.satw-burger-lines span:nth-child(2) { top: 6.5px; }
+.satw-burger-lines span:nth-child(3) { top: 13px; }
+
+.satw-notch.is-open .satw-burger-lines span:nth-child(1) {
+  top: 6.5px;
+  transform: rotate(45deg);
+}
+.satw-notch.is-open .satw-burger-lines span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0.35);
+}
+.satw-notch.is-open .satw-burger-lines span:nth-child(3) {
+  top: 6.5px;
+  transform: rotate(-45deg);
+}
+
+/* Expanding Drop-Down Sheet (exact Image 2 vertical black expansion!) */
+.satw-notch-sheet {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.28s ease;
+}
+
+.satw-notch.is-open .satw-notch-sheet {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.satw-notch-sheet-inner {
+  overflow: hidden;
+  padding: 0 24px;
+  transition: padding 0.44s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.satw-notch.is-open .satw-notch-sheet-inner {
+  padding: 18px 24px 26px;
+  max-height: calc(100svh - 70px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.satw-sheet-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 24px;
+}
+
+.satw-sheet-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  color: rgba(255, 255, 255, 0.72) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.72);
+  font-family: var(--satw-display);
+  font-size: clamp(1.26rem, 4.4vw, 1.65rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  text-decoration: none;
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.32s ease;
+}
+
+.satw-notch.is-open .satw-sheet-link {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Smooth staggered reveal for expanded menu items */
+.satw-notch.is-open .satw-sheet-link:nth-child(1) { transition-delay: 0.04s; }
+.satw-notch.is-open .satw-sheet-link:nth-child(2) { transition-delay: 0.07s; }
+.satw-notch.is-open .satw-sheet-link:nth-child(3) { transition-delay: 0.1s; }
+.satw-notch.is-open .satw-sheet-link:nth-child(4) { transition-delay: 0.13s; }
+.satw-notch.is-open .satw-sheet-link:nth-child(5) { transition-delay: 0.16s; }
+.satw-notch.is-open .satw-sheet-link:nth-child(6) { transition-delay: 0.19s; }
+.satw-notch.is-open .satw-sheet-link:nth-child(7) { transition-delay: 0.22s; }
+
+.satw-sheet-link:hover,
+.satw-sheet-link.is-active {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transform: translateX(4px);
+}
+
+.satw-sheet-link-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--satw-wave);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.satw-sheet-link.is-active .satw-sheet-link-dot {
+  opacity: 1;
+}
+
+/* Full-width solid crisp white bottom button inside expanded sheet (exact Image 2!) */
+.satw-sheet-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 20px;
+  border-radius: 13px;
+  background: #ffffff !important;
+  color: #070709 !important;
+  -webkit-text-fill-color: #070709 !important;
+  font-family: var(--satw-body);
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.7);
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.22s,
+    opacity 0.32s ease 0.22s,
+    background 0.18s ease;
+}
+
+.satw-notch.is-open .satw-sheet-cta {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.satw-sheet-cta:hover {
+  background: #f1efe9 !important;
+}
+
+/* Side-by-side Admin Panel (left) & Install App (right) below Booking button */
+.satw-sheet-util-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.26s,
+    opacity 0.32s ease 0.26s;
+}
+
+.satw-notch.is-open .satw-sheet-util-row {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.satw-sheet-util-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 0;
+  min-height: 46px;
+  padding: 8px 10px;
+  border-radius: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 100%);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    0 10px 24px -14px rgba(0, 0, 0, 0.65);
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-family: var(--satw-body);
+  font-size: clamp(0.76rem, 3vw, 0.86rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.satw-sheet-util-btn svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  opacity: 0.92;
+}
+
+.satw-sheet-util-btn:hover {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.1) 100%);
+  border-color: rgba(255, 255, 255, 0.34);
+  transform: translateY(-1px);
+}
+
+.satw-sheet-util-btn:active {
+  transform: scale(0.97);
+}
+
+.satw-sheet-admin-btn svg {
+  color: #ff7a59;
+}
+
+.satw-sheet-install-btn.is-installed {
+  border-color: rgba(34, 197, 94, 0.45);
+  background: rgba(34, 197, 94, 0.16);
+}
+
+.satw-install-hint {
+  display: none;
+  margin-top: 10px;
+  padding: 10px 13px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.satw-install-hint.is-show {
+  display: block;
+}
+
+.satw-sheet-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 18px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--satw-notch-hair);
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.48);
+}
+
+.satw-sheet-meta a {
+  color: rgba(255, 255, 255, 0.78) !important;
+  text-decoration: none;
+}
+
+.satw-sheet-meta a:hover {
+  color: #ffffff !important;
+}
+
+/* On desktop scrolled state, notch stays crisp & compact */
+.satw-notch.is-scrolled {
+  box-shadow:
+    0 24px 52px -18px rgba(0, 0, 0, 0.55),
+    0 1px 0 rgba(255, 255, 255, 0.08) inset;
+}
+
+/* Tighter laptop fit so full workshop name + 7 links + CTA stay crisp on one line */
+@media (max-width: 1180px) and (min-width: 1021px) {
+  .satw-notch-bar {
+    gap: 10px;
+    padding: 0 12px 0 14px;
+  }
+  .satw-notch-brand {
+    font-size: 0.8rem;
+  }
+  .satw-notch-link {
+    padding: 0 7px;
+    font-size: 0.78rem;
+  }
+  .satw-notch-cta {
+    padding: 0 12px;
+    font-size: 0.77rem;
+  }
+}
+
+/* Mobile / Tablet exact Supaste compact glass notch */
+@media (max-width: 1020px) {
+  .satw-notch {
+    width: min(calc(100% - 36px), 540px);
+    border-radius: 0 0 22px 22px;
+  }
+  .satw-notch.is-open {
+    width: min(calc(100% - 24px), 540px);
+    border-radius: 0 0 24px 24px;
+  }
+  .satw-notch-bar {
+    height: 58px;
+    padding: 0 10px 0 12px;
+    gap: 8px;
+  }
+  .satw-notch-brand {
+    flex: 1 1 auto;
+    font-size: clamp(0.76rem, 3.2vw, 0.94rem);
+    white-space: normal;
+    line-height: 1.1;
+  }
+  .satw-notch-brand-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .satw-notch-links,
+  .satw-notch-cta {
+    display: none !important;
+  }
+  .satw-notch-toggle {
+    display: inline-flex !important;
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .satw-notch {
+    width: calc(100% - 38px);
+  }
+  .satw-notch.is-open {
+    width: calc(100% - 24px);
+  }
+  .satw-notch::before,
+  .satw-notch::after {
+    width: 18px;
+    height: 18px;
+  }
+  .satw-notch::before {
+    left: -18px;
+    background: radial-gradient(circle at 0 100%, transparent 17.2px, rgba(20, 20, 26, 0.48) 18px);
+  }
+  .satw-notch::after {
+    right: -18px;
+    background: radial-gradient(circle at 100% 100%, transparent 17.2px, rgba(20, 20, 26, 0.48) 18px);
+  }
+  .satw-notch.is-open .satw-notch-sheet-inner {
+    padding: 14px 18px 22px;
+  }
+  .satw-sheet-nav {
+    margin-bottom: 18px;
+  }
+}
+
+/* ==========================================================================
+   2. AGENCIEX-STYLE MONUMENTAL DARK FOOTER (Exact Image 3 Architecture)
+   ========================================================================== */
+html body.has-satw-shell footer.satw-ag-footer,
+.satw-ag-footer {
+  display: block !important;
+  position: relative !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: clamp(48px, 7vw, 88px) 0 0 !important;
+  padding: 0 !important;
+  background: var(--satw-foot-bg) !important;
+  color: var(--satw-foot-ink) !important;
+  border: 0 !important;
+  outline: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  overflow: hidden !important;
+  font-family: var(--satw-body) !important;
+  isolation: isolate !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+html body.has-satw-shell.satw-work-page footer.satw-ag-footer,
+body.has-satw-shell .visionaries-page ~ .satw-ag-footer {
+  margin-top: 0 !important;
+}
+
+/* Animated Coral-Orange Sine-Wave Stage */
+.satw-wave-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(230px, 26vw, 355px);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse 70% 55% at 50% 50%, rgba(255, 90, 54, 0.1), transparent 72%);
+}
+
+.satw-wave-svg {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+  z-index: 1 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: none !important;
+  overflow: visible !important;
+  filter: drop-shadow(0 10px 30px rgba(255, 90, 54, 0.34));
+}
+
+.satw-wave-ribbon {
+  fill: #ff5a36 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.satw-wave-track {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Tilted Floating Workshop Image Cards — 5 calm evenly spaced frames along wave */
+.satw-wave-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: clamp(86px, 8.8vw, 134px);
+  aspect-ratio: 4 / 5;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #1b1b1d;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 22px 44px -16px rgba(0, 0, 0, 0.78),
+    0 4px 12px rgba(0, 0, 0, 0.45);
+  pointer-events: auto;
+  text-decoration: none;
+  will-change: transform;
+  transform-origin: center center;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.satw-wave-card.is-landscape {
+  aspect-ratio: 5 / 4;
+}
+
+.satw-wave-card.is-cutout {
+  background: radial-gradient(circle at 50% 42%, #2c2926 0%, #141312 100%);
+  padding: 12px;
+}
+
+.satw-wave-card.is-light-card {
+  background: radial-gradient(circle at 50% 40%, #fff7eb 0%, #f1e2cd 100%);
+  padding: 12px;
+}
+
+.satw-wave-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.satw-wave-card.is-cutout img,
+.satw-wave-card.is-light-card img {
+  object-fit: contain;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.42));
+}
+
+.satw-wave-card:hover {
+  border-color: rgba(255, 90, 54, 0.78);
+  box-shadow:
+    0 28px 54px -14px rgba(0, 0, 0, 0.88),
+    0 0 0 1px rgba(255, 90, 54, 0.4);
+  z-index: 20 !important;
+}
+
+.satw-wave-card-label {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  padding: 4px 7px;
+  border-radius: 7px;
+  background: rgba(12, 12, 14, 0.72);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-family: var(--satw-mono);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+}
+
+.satw-wave-card:hover .satw-wave-card-label {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Monumental Copyright Headline: © 2026 Shehzad Auto Tuning Workshop */
+.satw-ag-brand-row {
+  width: min(100% - clamp(28px, 6vw, 88px), 1380px);
+  margin: clamp(8px, 2vw, 24px) auto clamp(22px, 3vw, 36px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 1.8vw, 22px);
+  text-align: center;
+}
+
+.satw-ag-copy-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(38px, 5.2vw, 76px);
+  height: clamp(38px, 5.2vw, 76px);
+  flex-shrink: 0;
+  color: var(--satw-wave);
+}
+
+.satw-ag-copy-mark svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+html body.has-satw-shell footer.satw-ag-footer .satw-ag-wordmark,
+.satw-ag-wordmark {
+  margin: 0;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-family: var(--satw-display) !important;
+  font-size: clamp(1.5rem, 4.4vw, 4.15rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.02 !important;
+  letter-spacing: -0.04em !important;
+  text-wrap: balance;
+}
+
+/* Divider & Bottom Meta Rows */
+.satw-ag-divider {
+  width: min(100% - clamp(28px, 6vw, 96px), 1380px);
+  height: 1px;
+  margin: 0 auto;
+  background: var(--satw-foot-line);
+}
+
+.satw-ag-bottom {
+  width: min(100% - clamp(28px, 6vw, 96px), 1380px);
+  margin: 0 auto;
+  padding: clamp(24px, 3.2vw, 36px) 0 clamp(26px, 3.8vw, 40px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(16px, 2.2vw, 24px);
+  text-align: center;
+}
+
+.satw-ag-copyline {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--satw-foot-muted);
+}
+
+.satw-ag-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px clamp(18px, 3.2vw, 36px);
+}
+
+.satw-ag-links a {
+  color: rgba(255, 255, 255, 0.78) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.78);
+  font-size: 0.94rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.18s ease;
+}
+
+html body.has-satw-shell footer.satw-ag-footer .satw-ag-links a:hover,
+.satw-ag-links a:hover {
+  color: var(--satw-wave) !important;
+  -webkit-text-fill-color: var(--satw-wave) !important;
+}
+
+/* Social Icons Row (Instagram, Facebook, TikTok, YouTube) */
+.satw-ag-socials {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 2px;
+}
+
+.satw-ag-social {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: rgba(255, 255, 255, 0.88) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.88);
+  text-decoration: none;
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.22s ease;
+}
+
+.satw-ag-social svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+  fill: currentColor;
+}
+
+html body.has-satw-shell footer.satw-ag-footer .satw-ag-social:hover,
+.satw-ag-social:hover {
+  transform: translateY(-2px) scale(1.06);
+  background: var(--satw-wave) !important;
+  border-color: var(--satw-wave) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  box-shadow: 0 10px 24px -8px rgba(255, 90, 54, 0.65);
+}
+
+.satw-ag-workshop-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px 14px;
+  margin: 0;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.44);
+}
+
+.satw-ag-workshop-line a {
+  color: rgba(255, 255, 255, 0.66) !important;
+  text-decoration: none;
+}
+
+html body.has-satw-shell footer.satw-ag-footer .satw-ag-workshop-line a:hover,
+.satw-ag-workshop-line a:hover {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Mobile footer tuning */
+@media (max-width: 720px) {
+  .satw-wave-stage {
+    height: 190px;
+  }
+  .satw-wave-card {
+    width: 78px;
+    border-radius: 10px;
+  }
+  .satw-wave-card.is-cutout,
+  .satw-wave-card.is-light-card {
+    padding: 7px;
+  }
+  .satw-ag-brand-row {
+    gap: 10px;
+  }
+  .satw-ag-wordmark {
+    font-size: clamp(2.1rem, 11.4vw, 3.6rem);
+  }
+  .satw-ag-copy-mark {
+    width: clamp(36px, 9.8vw, 56px);
+    height: clamp(36px, 9.8vw, 56px);
+  }
+  .satw-ag-links {
+    gap: 12px 22px;
+  }
+}
+
+/* Smooth Interactive 3D Google Map Widget (Landing & Contact pages) */
+.satw-map-frame {
+  position: relative;
+  width: 100%;
+  min-height: 390px;
+  height: 430px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #17181c;
+  border: 1px solid #d7d2c9;
+  box-shadow: 0 18px 40px -24px rgba(18, 19, 22, 0.28);
+}
+
+.satw-map-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.satw-map-canvas {
+  width: 100%;
+  height: 100%;
+  min-height: 390px;
+}
+
+.satw-map-controls {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.satw-map-ctrl {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  border: 1px solid rgba(18, 19, 22, 0.14);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  color: #121316;
+  font-family: var(--satw-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.24);
+  transition: background 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+
+.satw-map-ctrl:hover {
+  transform: translateY(-1px);
+  background: #121316;
+  color: #ffffff;
+}
+
+.satw-map-ctrl.is-active {
+  background: #d9381e;
+  border-color: #d9381e;
+  color: #ffffff;
+}
+
+.satw-map-badge {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  right: 64px;
+  max-width: 360px;
+  z-index: 5;
+  padding: 12px 15px;
+  border-radius: 10px;
+  background: rgba(17, 18, 20, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.45);
+}
+
+.satw-map-badge-title {
+  font-family: var(--satw-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.satw-map-badge-sub {
+  font-size: 0.76rem;
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.4;
+}
+
+.satw-map-badge-link {
+  margin-top: 4px;
+  font-family: var(--satw-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #ff6b4a !important;
+  text-decoration: none;
+  align-self: flex-start;
+}
+
+.satw-map-badge-link:hover {
+  text-decoration: underline;
+}
+
+.satw-map-pin {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.satw-map-pin-pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(217, 56, 30, 0.28);
+  animation: satw-pin-pulse 2.2s ease-out infinite;
+}
+
+.satw-map-pin-head {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #111214;
+  border: 2.5px solid #d9381e;
+  display: grid;
+  place-items: center;
+  padding: 5px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42);
+}
+
+.satw-map-pin-head img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+@keyframes satw-pin-pulse {
+  0% { transform: scale(0.75); opacity: 0.9; }
+  100% { transform: scale(1.65); opacity: 0; }
+}
+
+.satw-map-fallback {
+  height: 100%;
+  min-height: 390px;
+  padding: clamp(24px, 4vw, 40px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  background:
+    linear-gradient(155deg, #16171a 0%, #0f1013 100%);
+  color: #ffffff;
+}
+
+.satw-map-eyebrow {
+  display: inline-block;
+  font-family: var(--satw-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #ff6b4a;
+  margin-bottom: 10px;
+}
+
+.satw-map-fallback h3 {
+  margin: 0 0 10px;
+  font-family: var(--satw-display) !important;
+  font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+  color: #ffffff !important;
+}
+
+.satw-map-fallback p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.72);
+  max-width: 40ch;
+}
+
+.satw-map-note {
+  margin-top: 10px !important;
+  font-size: 0.8rem !important;
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.satw-map-fallback-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.satw-map-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff !important;
+  font-family: var(--satw-body);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.satw-map-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: translateY(-1px);
+}
+
+.satw-map-btn-primary {
+  background: #d9381e !important;
+  border-color: #d9381e !important;
+}
+
+.satw-map-btn-primary:hover {
+  background: #c23018 !important;
+}
+
+/* Keep floating WhatsApp button clear of footer copy & clean */
+body.has-satw-shell a.fab {
+  z-index: 880 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .satw-notch,
+  .satw-notch-backdrop,
+  .satw-notch-sheet,
+  .satw-notch-sheet-inner,
+  .satw-sheet-link,
+  .satw-sheet-cta,
+  .satw-sheet-util-row,
+  .satw-burger-lines span {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  .satw-map-pin-pulse {
+    animation: none;
+  }
+}

@@ -1,0 +1,48 @@
+/*
+From Uiverse.io by marcelodolza - [https://uiverse.io/marcelodolza/fat-zebra-11](https://uiverse.io/marcelodolza/fat-zebra-11)
+
+MIT License, Copyright (c) marcelodolza (Marcelo Dolza)
+*/
+.uiverse-send-slot{display:flex;justify-content:flex-start;align-items:center;min-height:76px}
+form[data-form="contact"] .uiverse-send-button{--uv-primary:#ff5569;--uv-neutral-1:#f7f8f7;--uv-neutral-2:#e7e7e7;--uv-radius:14px;cursor:pointer;border-radius:var(--uv-radius);text-shadow:0 1px 1px rgba(0,0,0,.3);border:0!important;box-shadow:0 .5px .5px 1px rgba(255,255,255,.2),0 10px 20px rgba(0,0,0,.2),0 4px 5px rgba(0,0,0,.05)!important;display:flex;align-items:center;justify-content:center;position:relative;transition:all .3s ease;min-width:200px;width:200px;padding:20px;height:68px;font-family:"Galano Grotesque",Poppins,Montserrat,sans-serif;font-style:normal;font-size:18px;font-weight:600;background:transparent!important;color:#202020!important;overflow:visible}
+form[data-form="contact"] .uiverse-send-button:hover{transform:scale(1.02);box-shadow:0 0 1px 2px rgba(255,255,255,.3),0 15px 30px rgba(0,0,0,.3),0 10px 3px -3px rgba(0,0,0,.04)!important}
+form[data-form="contact"] .uiverse-send-button:active{transform:scale(1);box-shadow:0 0 1px 2px rgba(255,255,255,.3),0 10px 3px -3px rgba(0,0,0,.2)!important}
+.uiverse-send-button:after{content:"";position:absolute;inset:0;border-radius:var(--uv-radius);border:2.5px solid transparent;background:linear-gradient(var(--uv-neutral-1),var(--uv-neutral-2)) padding-box,linear-gradient(to bottom,rgba(0,0,0,.1),rgba(0,0,0,.45)) border-box;z-index:0;transition:all .4s ease}
+.uiverse-send-button:hover::after{transform:scale(1.05,1.1);box-shadow:inset 0 -1px 3px #fff}
+.uiverse-send-button::before{content:"";inset:7px 6px 6px;position:absolute;background:linear-gradient(to top,var(--uv-neutral-1),var(--uv-neutral-2));border-radius:30px;filter:blur(.5px);z-index:2}
+.uiverse-send-state p{display:flex;align-items:center;justify-content:center;margin:0!important;color:#222!important;line-height:1}
+.uiverse-send-state .uiverse-send-icon{position:absolute;left:0;top:0;bottom:0;margin:auto;transform:scale(1.25);transition:all .3s ease;display:flex;align-items:center;justify-content:center;color:#222}
+.uiverse-send-state .uiverse-send-icon svg{overflow:visible}
+.uiverse-send-outline{position:absolute;border-radius:inherit;overflow:hidden;z-index:1;opacity:0;transition:opacity .4s ease;inset:-2px -3.5px}
+.uiverse-send-outline::before{content:"";position:absolute;inset:-100%;background:conic-gradient(from 180deg,transparent 60%,white 80%,transparent 100%);animation:uv-send-spin 2s linear infinite;animation-play-state:paused}
+@keyframes uv-send-spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+.uiverse-send-button:hover .uiverse-send-outline{opacity:1}
+.uiverse-send-button:hover .uiverse-send-outline::before{animation-play-state:running}
+.uiverse-send-state p span{display:block;opacity:0;animation:uv-send-slide-down .8s ease forwards calc(var(--i)*.03s)}
+.uiverse-send-button:hover .uiverse-send-state--default p span{opacity:1;animation:uv-send-wave .5s ease forwards calc(var(--i)*.02s)}
+.uiverse-send-button.is-sending .uiverse-send-state--default p span{opacity:1;animation:uv-send-disappear .6s ease forwards calc(var(--i)*.03s)}
+@keyframes uv-send-wave{30%{opacity:1;transform:translateY(4px) translateX(0) rotate(0)}50%{opacity:1;transform:translateY(-3px) translateX(0) rotate(0);color:var(--uv-primary)}100%{opacity:1;transform:translateY(0) translateX(0) rotate(0)}}
+@keyframes uv-send-slide-down{0%{opacity:0;transform:translateY(-20px) translateX(5px) rotate(-90deg);color:var(--uv-primary);filter:blur(5px)}30%{opacity:1;transform:translateY(4px) translateX(0) rotate(0);filter:blur(0)}50%{opacity:1;transform:translateY(-3px) translateX(0) rotate(0)}100%{opacity:1;transform:translateY(0) translateX(0) rotate(0)}}
+@keyframes uv-send-disappear{from{opacity:1}to{opacity:0;transform:translateX(5px) translateY(20px);color:var(--uv-primary);filter:blur(5px)}}
+.uiverse-send-state--default .uiverse-send-icon svg{animation:uv-send-land .6s ease forwards}
+.uiverse-send-button:hover .uiverse-send-state--default .uiverse-send-icon{transform:rotate(45deg) scale(1.25)}
+.uiverse-send-button.is-sending .uiverse-send-state--default svg{animation:uv-send-takeoff .8s linear forwards}
+.uiverse-send-button.is-sending .uiverse-send-state--default .uiverse-send-icon{transform:rotate(0) scale(1.25)}
+@keyframes uv-send-takeoff{0%{opacity:1}60%{opacity:1;transform:translateX(70px) rotate(45deg) scale(2)}100%{opacity:0;transform:translateX(160px) rotate(45deg) scale(0)}}
+@keyframes uv-send-land{0%{transform:translateX(-60px) translateY(30px) rotate(-50deg) scale(2);opacity:0;filter:blur(3px)}100%{transform:translateX(0) translateY(0) rotate(0);opacity:1;filter:blur(0)}}
+.uiverse-send-state--default .uiverse-send-icon:before{content:"";position:absolute;top:50%;height:2px;width:0;left:-5px;background:linear-gradient(to right,transparent,rgba(0,0,0,.5))}
+.uiverse-send-button.is-sending .uiverse-send-state--default .uiverse-send-icon:before{animation:uv-send-contrail .8s linear forwards}
+@keyframes uv-send-contrail{0%{width:0;opacity:1}8%{width:15px}60%{opacity:.7;width:80px}100%{opacity:0;width:160px}}
+.uiverse-send-state{padding-left:29px;z-index:2;display:flex;position:relative;align-items:center}
+.uiverse-send-state--default span:nth-child(4){margin-right:5px}
+.uiverse-send-state--sent{display:none}
+.uiverse-send-state--sent svg{transform:scale(1.25);margin-right:8px}
+.uiverse-send-button.is-sending .uiverse-send-state--default{position:absolute}
+.uiverse-send-button.is-sending .uiverse-send-state--sent{display:flex}
+.uiverse-send-button.is-sending .uiverse-send-state--sent p span{opacity:0;animation:uv-send-slide-down .8s ease forwards calc(var(--i)*.2s)}
+.uiverse-send-button.is-sending .uiverse-send-state--sent .uiverse-send-icon svg{opacity:0;animation:uv-send-appear 1.2s ease forwards .8s}
+@keyframes uv-send-appear{0%{opacity:0;transform:scale(4) rotate(-40deg);color:var(--uv-primary);filter:blur(4px)}30%{opacity:1;transform:scale(.6);filter:blur(1px)}50%{opacity:1;transform:scale(1.2);filter:blur(0)}100%{opacity:1;transform:scale(1)}}
+.uiverse-send-button:focus-visible{outline:3px solid #63816a;outline-offset:4px}
+.uiverse-send-button:disabled{cursor:wait;opacity:.82}
+@media(max-width:600px){.uiverse-send-slot{justify-content:center}.uiverse-send-button{max-width:100%}}
+@media(prefers-reduced-motion:reduce){.uiverse-send-button,.uiverse-send-button:before,.uiverse-send-button:after,.uiverse-send-state .uiverse-send-icon,.uiverse-send-state p span{transition:none!important;animation:none!important}}

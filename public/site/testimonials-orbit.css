@@ -1,0 +1,328 @@
+/* ==========================================================================
+   Shehzad Auto Tuning Workshop — Orbiting Circles Spotlight Testimonials
+   Visual match of components/shadcn-space/orbiting-circles/orbiting-circles-03.tsx
+   Integrated directly into #home-testimonials on the landing page.
+   ========================================================================== */
+
+@keyframes satw-spotlight-orbit {
+  0% {
+    transform: rotate(var(--satw-angle, 0deg))
+      translateY(var(--satw-orbit-r, 185px))
+      rotate(calc(var(--satw-angle, 0deg) * -1));
+  }
+  100% {
+    transform: rotate(calc(var(--satw-angle, 0deg) + 360deg))
+      translateY(var(--satw-orbit-r, 185px))
+      rotate(calc(var(--satw-angle, 0deg) * -1 - 360deg));
+  }
+}
+
+.satw-orbit-testimonials {
+  --satw-orbit-r: 188px;
+  --satw-orbit-dur: 28s;
+  --satw-orbit-accent: var(--sh-coral, var(--red, #d9381e));
+  --satw-orbit-surface: var(--sh-surface, var(--card, #ffffff));
+  --satw-orbit-ink: var(--sh-ink, var(--ink, #121316));
+  --satw-orbit-muted: var(--sh-ink-soft, var(--copy, #4f525c));
+  --satw-orbit-line: var(--sh-hairline, var(--line, rgba(18, 19, 22, 0.12)));
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 12px 0 6px;
+}
+
+.satw-orbit-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 468px;
+  overflow: hidden;
+  border-radius: 26px;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(217, 56, 30, 0.08) 0%,
+    rgba(255, 255, 255, 0) 58%
+  );
+}
+
+[data-satw-mode="dark"] .satw-orbit-stage {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 90, 54, 0.13) 0%,
+    rgba(0, 0, 0, 0) 60%
+  );
+}
+
+.satw-orbit-ring-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.satw-orbit-ring-path {
+  fill: none;
+  stroke: var(--satw-orbit-line);
+  stroke-width: 1.25;
+}
+
+.satw-orbit-ring-outer {
+  fill: none;
+  stroke: var(--satw-orbit-line);
+  stroke-width: 1;
+  stroke-dasharray: 4 7;
+  opacity: 0.55;
+}
+
+/* Center Spotlight */
+.satw-orbit-center {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: min(270px, 68vw);
+  min-height: 224px;
+  text-align: center;
+  padding: 16px 14px;
+}
+
+.satw-orbit-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  opacity: 0;
+  transform: scale(0.94) translateY(6px);
+  pointer-events: none;
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.satw-orbit-slide.is-active {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  pointer-events: auto;
+  transition-delay: 0.1s;
+}
+
+.satw-orbit-center-avatar {
+  width: 58px;
+  height: 58px;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 2.5px solid var(--satw-orbit-accent);
+  box-shadow:
+    0 0 0 5px color-mix(in srgb, var(--satw-orbit-accent) 18%, transparent),
+    0 12px 24px -10px rgba(0, 0, 0, 0.35);
+  background: var(--satw-orbit-accent);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+.satw-orbit-center-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.satw-orbit-stars {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: #f59e0b;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+
+.satw-orbit-quote {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--satw-orbit-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.satw-orbit-name {
+  margin: 2px 0 0;
+  font-family: var(--font-display, "Bricolage Grotesque", system-ui, sans-serif);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--satw-orbit-ink);
+  letter-spacing: -0.02em;
+}
+
+.satw-orbit-source {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--satw-orbit-muted);
+  opacity: 0.82;
+}
+
+/* Orbiting Nodes */
+.satw-orbit-node {
+  position: absolute;
+  z-index: 6;
+  animation: satw-spotlight-orbit var(--satw-orbit-dur) linear 0s infinite normal;
+  will-change: transform;
+}
+
+.satw-orbit-stage.is-paused .satw-orbit-node {
+  animation-play-state: paused;
+}
+
+.satw-orbit-node-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 999px;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid var(--satw-orbit-line);
+  background: var(--satw-orbit-surface);
+  color: var(--satw-orbit-ink);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.78rem;
+  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.28);
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.32s ease,
+    box-shadow 0.32s ease,
+    opacity 0.32s ease;
+  opacity: 0.88;
+}
+
+.satw-orbit-node-btn:hover {
+  transform: scale(1.08);
+  opacity: 1;
+}
+
+.satw-orbit-node-btn.is-active {
+  transform: scale(1.18);
+  border-color: var(--satw-orbit-accent);
+  opacity: 1;
+  box-shadow:
+    0 0 0 5px color-mix(in srgb, var(--satw-orbit-accent) 18%, transparent),
+    0 12px 26px -10px rgba(217, 56, 30, 0.45);
+}
+
+.satw-orbit-node-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Controls bar underneath orbit */
+.satw-orbit-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.satw-orbit-arrow {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid var(--satw-orbit-line);
+  background: var(--satw-orbit-surface);
+  color: var(--satw-orbit-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.satw-orbit-arrow:hover {
+  border-color: var(--satw-orbit-accent);
+  transform: translateY(-1px);
+}
+
+.satw-orbit-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.satw-orbit-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: 0;
+  padding: 0;
+  background: var(--satw-orbit-line);
+  cursor: pointer;
+  transition: width 0.28s ease, background-color 0.28s ease;
+}
+
+.satw-orbit-dot.is-active {
+  width: 24px;
+  background: var(--satw-orbit-accent);
+}
+
+@media (max-width: 640px) {
+  .satw-orbit-testimonials {
+    --satw-orbit-r: 138px;
+  }
+  .satw-orbit-stage {
+    min-height: 390px;
+  }
+  .satw-orbit-center {
+    width: min(215px, 64vw);
+    min-height: 200px;
+    padding: 10px 8px;
+  }
+  .satw-orbit-center-avatar {
+    width: 48px;
+    height: 48px;
+  }
+  .satw-orbit-quote {
+    font-size: 0.74rem;
+    -webkit-line-clamp: 4;
+  }
+  .satw-orbit-node-btn {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .satw-orbit-node {
+    animation: none;
+    transform: rotate(var(--satw-angle, 0deg))
+      translateY(var(--satw-orbit-r, 185px))
+      rotate(calc(var(--satw-angle, 0deg) * -1));
+  }
+  .satw-orbit-slide {
+    transition: opacity 0.2s ease;
+  }
+}

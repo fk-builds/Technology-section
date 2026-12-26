@@ -1,0 +1,72 @@
+/*
+From Uiverse.io by byllzz - https://uiverse.io/byllzz/rude-bat-50
+
+MIT License, Copyright (c) byllzz (Bilal Malik)
+*/
+.uiverse-pricing-section{--uv-forest:#1e341e;--uv-leaf:#9bd86a;--uv-ink:#18231e;--uv-muted:#66726b;max-width:1200px;margin:0 auto;padding:clamp(48px,7vw,88px) clamp(20px,5vw,64px) 90px;color:var(--uv-ink)}
+.uiverse-pricing-heading{max-width:680px;margin:0 auto 22px;text-align:center}
+.uiverse-pricing-heading .section-number{color:#628064;font-size:10px;font-weight:700;letter-spacing:.13em}
+.uiverse-pricing-heading h2{margin:14px 0;color:#18231e;font-size:clamp(42px,6vw,70px);font-weight:550;line-height:.99;letter-spacing:-.075em}
+.uiverse-pricing-heading h2 em{color:#57785d;font-style:normal}
+.uiverse-pricing-heading p{max-width:55ch;margin:17px auto 0;color:#66726b;line-height:1.7}
+.uiverse-app-container{display:flex;justify-content:center;align-items:center;padding:8px 0 42px}
+.uiverse-wallet{position:relative;width:280px;height:230px;cursor:pointer;perspective:1000px;display:flex;justify-content:center;align-items:flex-end;transition:transform .4s ease}
+.uiverse-wallet::after{content:"Hover a package card";position:absolute;bottom:-29px;font-style:italic;color:#45634c;font-size:13px;font-weight:600;text-decoration:underline;white-space:nowrap}
+@keyframes uv-package-slide-in{0%{transform:translateY(-100px);opacity:0}100%{transform:translateY(0);opacity:1}}
+.uiverse-wallet-back{position:absolute;bottom:0;width:280px;height:200px;background:#1e341e;border-radius:22px 22px 60px 60px;z-index:5;box-shadow:inset 0 25px 35px rgba(0,0,0,.4),inset 0 5px 15px rgba(0,0,0,.5)}
+.uiverse-plan-card{position:absolute;width:260px;height:140px;left:10px;border-radius:16px;padding:18px;color:#fff;box-shadow:inset 0 1px 1px rgba(255,255,255,.3),0 -4px 15px rgba(0,0,0,.1);transition:transform .6s cubic-bezier(.34,1.56,.64,1),z-index 0s;animation:uv-package-slide-in .8s cubic-bezier(.2,.8,.2,1) backwards}
+.uiverse-card-inner{display:flex;flex-direction:column;justify-content:space-between;height:100%}
+.uiverse-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.075em}
+.uiverse-chip{flex:0 0 32px;width:32px;height:24px;background:rgba(255,255,255,.2);border-radius:4px;border:1px solid rgba(255,255,255,.1)}
+.uiverse-card-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.uiverse-card-info{min-width:0;max-width:146px}
+.uiverse-label{display:block;margin-bottom:2px;font-size:8px;opacity:.7;text-transform:uppercase;letter-spacing:.08em}
+.uiverse-value{display:block;overflow:hidden;font-size:10px;font-weight:600;text-overflow:ellipsis;white-space:nowrap}
+.uiverse-card-price{text-align:right;white-space:nowrap}
+.uiverse-price-currency{display:block;font-size:8px;opacity:.7;letter-spacing:.08em}
+.uiverse-price-value{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:16px;font-weight:700;letter-spacing:.02em}
+.uiverse-price-unit{display:block;margin-top:1px;font-size:8px;opacity:.72}
+.uiverse-plan-basic{bottom:90px;z-index:10;background:#635bff;animation-delay:.1s}
+.uiverse-plan-efi{bottom:65px;z-index:20;background:#9bd86a;color:#172315;animation-delay:.2s}
+.uiverse-plan-master{bottom:40px;z-index:30;background:#fff;color:#193520;animation-delay:.3s}
+.uiverse-plan-master .uiverse-chip{background:rgba(0,0,0,.05)}
+.uiverse-plan-master .uiverse-label{color:#8c979d}
+.uiverse-pocket{position:absolute;bottom:0;width:280px;height:160px;z-index:40;filter:drop-shadow(0 15px 25px rgba(20,40,20,.4))}
+.uiverse-pocket-svg{position:absolute;inset:0;width:100%;height:100%}
+.uiverse-pocket-content{position:absolute;top:45px;width:100%;text-align:center;z-index:50;display:flex;flex-direction:column;align-items:center;gap:8px}
+.uiverse-balance-slot{position:relative;height:24px;width:100%}
+.uiverse-balance-stars{color:#839e7b;font-size:24px;font-weight:700;letter-spacing:4px;transition:opacity .3s}
+.uiverse-balance-real{position:absolute;top:0;left:50%;transform:translate(-50%,10px);color:#a7c59e;font-size:21px;font-weight:650;white-space:nowrap;opacity:0;transition:.3s}
+.uiverse-balance-label{color:#9bb38f;font-size:12px;font-weight:550}
+.uiverse-eye-wrap{position:relative;width:20px;height:20px;margin-top:8px;opacity:.3;transition:.3s}
+.uiverse-eye{position:absolute;top:0;left:0;width:20px;height:20px;stroke:#9bd86a;transition:.3s}
+.uiverse-wallet:hover{transform:translateY(-5px)}
+.uiverse-wallet:hover .uiverse-eye-wrap{opacity:1}
+.uiverse-wallet:hover .uiverse-plan-basic{transform:translateY(-75px) rotate(-3deg)}
+.uiverse-wallet:hover .uiverse-plan-efi{transform:translateY(-45px) rotate(2deg)}
+.uiverse-wallet:hover .uiverse-plan-master{transform:translateY(-10px)}
+.uiverse-plan-card:hover{z-index:100!important;transition-delay:0s!important}
+.uiverse-wallet:hover .uiverse-plan-basic:hover{transform:translateY(-60px) scale(1.05) rotate(0)}
+.uiverse-wallet:hover .uiverse-plan-efi:hover{transform:translateY(-70px) scale(1.05) rotate(0)}
+.uiverse-wallet:hover .uiverse-plan-master:hover{transform:translateY(-60px) scale(1.05) rotate(0)}
+.uiverse-wallet:hover .uiverse-balance-stars{opacity:0}
+.uiverse-wallet:hover .uiverse-balance-real{opacity:1;transform:translate(-50%,0)}
+.uiverse-wallet:hover .uiverse-eye-slash{opacity:0;transform:scale(.5)}
+.uiverse-wallet:hover .uiverse-eye-open{opacity:1;transform:scale(1.1)}
+.uiverse-package-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:25px}
+.uiverse-package-detail{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:24px 22px;border:1px solid #e4eae5;border-radius:18px;background:#fff;box-shadow:0 8px 28px rgba(34,56,40,.04)}
+.uiverse-package-index{color:#66816a;font-size:9px;font-weight:750;letter-spacing:.14em}
+.uiverse-package-detail h3{min-height:2.5em;margin:12px 0 8px;color:#18231e;font-size:clamp(18px,2vw,23px);line-height:1.2;letter-spacing:-.04em}
+.uiverse-package-amount{margin:0 0 16px;color:#1c3423;font-size:26px;font-weight:700;letter-spacing:-.045em}
+.uiverse-package-amount small{color:#718076;font-size:11px;font-weight:500;letter-spacing:0}
+.uiverse-package-detail ul{display:grid;gap:8px;width:100%;margin:0 0 23px;padding:16px 0 0;border-top:1px solid #e8eee8;list-style:none}
+.uiverse-package-detail li{position:relative;padding-left:19px;color:#66726b;font-size:12px;line-height:1.5}
+.uiverse-package-detail li::before{content:"✓";position:absolute;left:0;color:#5d805e;font-weight:700}
+.uiverse-package-link{display:inline-flex;align-items:center;gap:8px;margin-top:auto;color:#375d40;font-size:12px;font-weight:700;text-decoration:none}
+.uiverse-package-link:hover{color:#628b4c}
+.uiverse-pricing-note{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:26px;padding:22px 24px;border-radius:16px;background:#f2f6ee}
+.uiverse-pricing-note p{margin:0;color:#66726b;font-size:13px;line-height:1.55}
+.uiverse-pricing-note .btn{flex:0 0 auto}
+@media(max-width:900px){.uiverse-package-grid{grid-template-columns:1fr}.uiverse-package-detail h3{min-height:0}.uiverse-package-detail{padding:22px}.uiverse-pricing-section{max-width:760px}}
+@media(max-width:600px){.uiverse-pricing-section{padding:45px 18px 68px}.uiverse-pricing-heading{margin-bottom:18px}.uiverse-pricing-heading h2{font-size:clamp(40px,11vw,58px)}.uiverse-package-grid{gap:11px}.uiverse-pricing-note{align-items:flex-start;flex-direction:column;padding:20px}}
+@media(prefers-reduced-motion:reduce){.uiverse-wallet,.uiverse-plan-card,.uiverse-balance-stars,.uiverse-balance-real,.uiverse-eye-wrap,.uiverse-eye{transition:none!important;animation:none!important}}

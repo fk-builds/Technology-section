@@ -1,0 +1,91 @@
+/* Review carousel refinements for tablet, laptop and wide desktop layouts. */
+@media (min-width: 601px) and (max-width: 1024px) {
+  body:has(.experience-home) .arc-testimonials-section {
+    width: calc(100% - 64px);
+    padding-block: clamp(72px, 9vw, 112px);
+  }
+
+  .arc-testimonials-stage {
+    min-height: 370px;
+    padding-inline: clamp(8px, 2.5vw, 24px);
+  }
+
+  .arc-testimonials-stage .review-card {
+    min-height: 240px;
+    padding: clamp(30px, 5vw, 52px);
+  }
+}
+
+@media (min-width: 1025px) {
+  body:has(.experience-home) .arc-testimonials-section {
+    width: min(calc(100% - 112px), 1280px);
+  }
+}
+
+.arc-testimonials-stage,
+.arc-testimonials-stage .review-carousel,
+.arc-testimonials-stage .review-viewport {
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.arc-testimonials-stage .review-card blockquote {
+  overflow-wrap: anywhere;
+}
+
+.arc-testimonials-stage .review-arrow:focus-visible,
+.arc-testimonials-stage .review-arc-avatar:focus-visible {
+  outline: 3px solid #e64d5b;
+  outline-offset: 3px;
+}
+
+.review-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  max-width: 1060px;
+  margin: 18px auto 0;
+}
+
+.review-preview-card {
+  min-width: 0;
+  padding: clamp(18px, 2.5vw, 28px);
+  border: 1px dashed #c8d2ca;
+  border-radius: 16px;
+  background: #ffffffb8;
+}
+
+.review-preview-card > span {
+  color: #65756a;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+.review-preview-card h4 {
+  margin-top: 18px;
+  color: #26362b;
+  font-size: clamp(15px, 1.7vw, 19px);
+}
+
+.review-preview-card p {
+  margin-top: 8px;
+  color: #647168;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+@media (max-width: 760px) {
+  .review-preview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 420px) {
+  .review-preview-grid { gap: 9px; }
+  .review-preview-card { padding: 15px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arc-testimonials-stage .review-arc-avatar {
+    transition: none;
+  }
+}

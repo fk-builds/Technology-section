@@ -1,0 +1,156 @@
+/* Shehzad Auto Tuning Workshop — editorial design system
+   Inspired by Plasma's spacious, product-led composition; all branding and content remain original. */
+:root{
+  color-scheme:light;
+  --paper:#fff;--bone:#f8f8f8;--fog:#f0f0f0;--steel:#edf1f5;
+  --ink:#171818;--copy:#3f3f3f;--muted:#707171;--hairline:#dfdfdf;
+  --dark:#151515;--lime:#6fdb6f;--lime-soft:#eaf4e9;
+  --canvas:var(--paper);--card:var(--paper);
+  /* Bridge the legacy workshop tokens to the active palette so old components inherit the redesign. */
+  --background:var(--paper);--foreground:var(--ink);--primary:var(--lime);--primary-foreground:var(--ink);
+  --ring:var(--lime);--border:var(--hairline);--input:var(--paper);--muted-foreground:var(--muted);
+  --bg:var(--paper);--bg2:var(--bone);--card2:var(--fog);--line:var(--hairline);--line2:var(--hairline);
+  --red:var(--lime);--red2:#4f9651;--red-soft:var(--lime-soft);--red-line:#a8d8a8;
+  --txt:var(--ink);--faint:var(--muted);--disp:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--body:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-synthesis:none;text-rendering:optimizeLegibility
+}
+html{scroll-behavior:smooth;background:var(--paper)}
+body{margin:0;background:var(--paper)!important;color:var(--copy)!important;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;font-size:15px;line-height:1.65;letter-spacing:-.012em;-webkit-font-smoothing:antialiased}
+body :is(main,.experience-home,.inner-experience-page,.sec,.page-hero,.editorial-intro,.interactive-services,.technology-section,.projects-section,.proof-section,.reviews-section,.horizontal-story,.booking-route,.faq-list,.privacy-content,.terms-content,.contact-strip,.location-section){color:var(--copy)}
+body main :is(h1,h2,h3,h4,.section-heading h2,.sec-head h2,.page-hero h1,.detail-hero h1){color:var(--ink);font-family:inherit;font-weight:520;letter-spacing:-.055em;line-height:1.02}
+body main :is(p,.lead,.sub){color:var(--muted);line-height:1.7}
+body .red,body .eyebrow{color:#528e52!important}
+body main a,body nav a,body #drawer a{transition:color .2s ease}
+body main :is(a.btn,button.btn,.hero-button,.hero-cta>a),body #drawer :is(a.btn,button.btn,.drawer-booking),body nav .nav-appointment{min-height:46px;border:1px solid var(--dark)!important;border-radius:999px!important;background:var(--dark)!important;color:#fff!important;box-shadow:none!important;font-family:inherit;font-size:12px;font-weight:600;letter-spacing:.01em;transition:background .2s,border-color .2s,color .2s,transform .2s!important;animation:none!important}
+body main :is(a.btn,button.btn,.hero-button,.hero-cta>a):hover,body #drawer :is(a.btn,button.btn,.drawer-booking):hover,body nav .nav-appointment:hover{transform:translateY(-2px);background:#343434!important;border-color:#343434!important;box-shadow:none!important}
+body main :is(a.btn,button.btn,.hero-button,.hero-cta>a):focus-visible,body #drawer :is(a.btn,button.btn,.drawer-booking):focus-visible,body nav .nav-appointment:focus-visible{outline:2px solid var(--lime)!important;outline-offset:3px}
+body .btn-outline,body .hero-contact{border-color:var(--hairline)!important;color:var(--ink)!important;background:transparent!important}
+body .text-link{color:var(--ink);font-size:12px;font-weight:600;letter-spacing:.02em;text-decoration:none}
+body .text-link span:last-child{display:inline-block;transition:transform .2s ease}
+body .text-link:hover span:last-child{transform:translate(3px,-3px)}
+
+/* Wide, calm desktop navigation. Existing compact capsule/drawer rules remain in effect at tablet/mobile widths. */
+@media(min-width:1121px){
+ body nav.nav{position:sticky;top:0;z-index:80;margin:0;background:rgba(255,255,255,.94);border:0;border-bottom:1px solid rgba(23,24,24,.08);border-radius:0;box-shadow:none;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+ body nav.nav .container{width:min(100%,1440px);max-width:1440px;min-height:78px;padding:0 clamp(32px,6vw,88px);grid-template-columns:minmax(190px,1fr) auto minmax(200px,1fr);gap:clamp(28px,4vw,64px);overflow:visible;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none}
+ body nav.nav .container::before{display:none}
+ body nav.nav .brand{justify-self:start}
+ body nav.nav .brand img{filter:none!important;box-shadow:none!important}
+ body nav.nav .brand .bt{color:var(--ink);font-weight:650}
+ body nav.nav .brand .bs{color:var(--muted)}
+ body nav.nav .navlinks{display:flex;justify-content:center;gap:clamp(18px,2.1vw,34px)}
+ body nav.nav .navlinks a{min-height:52px;color:#555;font-size:13px;font-weight:500}
+ body nav.nav .navlinks a:hover,body nav.nav .navlinks a[aria-current="page"]{color:var(--ink)}
+ body nav.nav .navlinks a::after{bottom:9px;height:1.5px;background:var(--lime)}
+ body nav.nav .nav-theme,body nav.nav .burger{display:none}
+ body nav.nav .cta{justify-self:end}
+ body nav.nav .cta>.nav-appointment{min-height:43px;padding:0 21px;font-size:12px}
+ body nav.nav.is-scrolled{background:rgba(255,255,255,.97);border-bottom-color:var(--hairline);box-shadow:0 5px 18px rgba(0,0,0,.035)}
+ body nav.nav.is-scrolled .container{min-height:70px}
+ body:has(.home-banner-carousel) nav.nav{position:absolute;inset:0 0 auto;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.66));border-bottom-color:rgba(23,24,24,.08)}
+}
+/* Mobile navigation deliberately retains the established logo, appointment pill and hamburger treatment. */
+@media(max-width:1120px){body nav.nav{--nav-accent:var(--lime);--nav-surface:rgba(255,255,255,.95);--nav-copy:var(--ink);--nav-copy-muted:#555;--nav-hairline:rgba(23,24,24,.12)}body nav.nav .brand img{filter:none!important;box-shadow:none!important}body nav.nav .brand .bt{color:var(--ink)}body nav.nav .brand .bs{color:var(--muted)}body nav.nav .cta>.nav-appointment{min-height:39px;background:var(--dark)!important;border-color:var(--dark)!important;color:#fff!important}}
+body:has(.home-banner-carousel) nav.nav{z-index:90}
+
+/* Replace the remaining legacy dark/blue homepage shell with the active editorial theme. */
+body .experience-home{background:var(--paper)!important;color:var(--copy)!important}
+body .experience-hero{min-height:clamp(500px,66svh,760px);padding:clamp(38px,6vw,88px) clamp(22px,6vw,88px);background:linear-gradient(130deg,#fff 0%,#fff 62%,#f7f8f8 100%)!important;color:var(--ink)!important}
+body .experience-hero::before{opacity:.32;background-image:linear-gradient(90deg,transparent 49.8%,#dfe4e0 50%,transparent 50.2%),linear-gradient(0deg,transparent 49.8%,#dfe4e0 50%,transparent 50.2%);mask-image:linear-gradient(90deg,transparent,#000 90%)}
+body .experience-hero .hero-copy h1{color:var(--ink)!important;font-size:clamp(42px,5.7vw,78px);font-weight:520;letter-spacing:-.075em}
+body .experience-hero .hero-copy h1 em{color:#528e52!important}
+body .experience-hero .hero-copy>p{color:var(--muted)!important}
+body .experience-hero .hero-contact{color:var(--copy)!important}
+body .experience-hero .eyebrow,body .experience-home .section-number{color:#528e52!important}
+body .marquee-band{background:var(--bone)!important;border-color:var(--hairline)!important}
+body .marquee-track span{color:var(--copy)!important}
+body .horizontal-story{background:var(--bone)!important;border-color:var(--hairline)!important}
+body .story-rail .story-panel{background:#fff!important;border-color:var(--hairline)!important}
+body .story-panel::before{border-color:#1718180a}
+body .story-panel>span{color:#528e52!important}
+@media(max-width:720px){body .experience-hero{min-height:0;padding:38px 20px 26px;background:linear-gradient(180deg,#fff,#f7f8f8)!important}body .experience-hero .hero-copy h1{font-size:clamp(38px,10vw,58px)}}
+
+/* Full-screen home banner and soft photographic treatment. */
+body .home-banner-carousel{width:100%;margin:0 0 0!important;position:relative}
+body .home-banner-viewport{height:100vh;height:100svh;min-height:540px;max-height:none;border:0;border-radius:0;background:var(--fog);box-shadow:none}
+body .home-banner-slide{height:100%;min-height:0;padding:clamp(30px,7vw,108px);background-size:cover;background-position:center;color:#fff}
+body .home-banner-slide::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(12,14,14,.44),rgba(12,14,14,.08) 76%),linear-gradient(0deg,rgba(12,14,14,.28),transparent 42%)}
+body .home-banner-copy{position:relative;z-index:1;max-width:min(760px,78%);padding:0;background:none;border-radius:0}
+body .home-banner-kicker{color:#fff;font-size:11px;letter-spacing:.14em}
+body .home-banner-kicker i{background:var(--lime);box-shadow:0 0 12px #6fbd6f88}
+body .home-banner-slide h2{max-width:12ch;margin:0 0 26px;color:#fff;font-size:clamp(46px,7.7vw,104px);font-weight:520;line-height:.94;letter-spacing:-.07em}
+body .home-banner-slide .btn{min-height:46px}
+body .home-banner-arrow{width:46px;height:46px;border-color:#ffffff8a;background:#15151580;backdrop-filter:blur(10px)}
+body .home-banner-controls{bottom:20px;z-index:4}
+body .home-banner-dot{background:#ffffff90}
+body .home-banner-dot.is-active{background:var(--lime)}
+@media(max-width:700px){body .home-banner-viewport{height:88vh;height:88svh;min-height:560px}body .home-banner-slide{padding:32px 22px 56px;background-position:center}body .home-banner-slide h2{max-width:11ch;font-size:clamp(43px,12vw,66px)}body .home-banner-copy{max-width:92%}}
+
+/* Inner-page mastheads: distinct existing workshop imagery, no repeated generic stock hero. */
+body .page-hero{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(330px,43vw,580px);display:flex;align-items:flex-end;padding:clamp(54px,8vw,110px) 0!important;border:0!important;border-radius:0!important;background:#262927!important;color:#fff}
+body .page-hero::before{content:"";position:absolute;inset:0;z-index:-2;background-image:linear-gradient(90deg,rgba(12,14,13,.69),rgba(12,14,13,.28) 62%,rgba(12,14,13,.06)),linear-gradient(0deg,rgba(12,14,13,.28),transparent 70%),url('/imgs/hero.jpg');background-size:cover;background-position:center 48%;transform:scale(1.01)}
+body .page-hero::after{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:1px;background:rgba(255,255,255,.32)}
+body .page-hero .container{position:relative;width:min(100% - 48px,1280px);margin-inline:auto;padding:0}
+body .page-hero h1{max-width:900px;margin:0;color:#fff!important;font-size:clamp(52px,9vw,112px);font-weight:520;line-height:.92;letter-spacing:-.075em}
+body .page-hero h1 .red{color:#fff!important}
+body .page-hero .lead{max-width:600px;margin-top:20px;color:#f0f0ed!important;font-size:clamp(14px,1.5vw,17px);line-height:1.65}
+body:has(nav.nav a[aria-current="page"][href="/about/"]) .page-hero::before{background-image:linear-gradient(90deg,rgba(12,14,13,.67),rgba(12,14,13,.18) 68%),linear-gradient(0deg,rgba(12,14,13,.25),transparent 70%),url('/imgs/hero.jpg');background-position:center 42%}
+body:has(nav.nav a[aria-current="page"][href="/technology/"]) .page-hero::before{background-image:linear-gradient(90deg,rgba(12,14,13,.7),rgba(12,14,13,.2) 70%),linear-gradient(0deg,rgba(12,14,13,.25),transparent 70%),url('/imgs/tech1.jpg');background-position:center}
+body:has(nav.nav a[aria-current="page"][href="/services/"]) .page-hero::before{background-image:linear-gradient(90deg,rgba(12,14,13,.68),rgba(12,14,13,.16) 70%),linear-gradient(0deg,rgba(12,14,13,.25),transparent 70%),url('/imgs/car.jpg');background-position:center 55%}
+body:has(nav.nav a[aria-current="page"][href="/pricing/"]) .page-hero::before{background-image:linear-gradient(90deg,rgba(12,14,13,.7),rgba(12,14,13,.2) 70%),linear-gradient(0deg,rgba(12,14,13,.25),transparent 70%),url('/imgs/tech2.jpg');background-position:center}
+body:has(nav.nav a[aria-current="page"][href="/work/"]) .page-hero::before{background-image:linear-gradient(90deg,rgba(12,14,13,.68),rgba(12,14,13,.18) 70%),linear-gradient(0deg,rgba(12,14,13,.25),transparent 70%),url('/imgs/hero.jpg');background-position:center 60%}
+body:has(nav.nav a[aria-current="page"][href="/contact/"]) .page-hero::before{background-image:linear-gradient(90deg,rgba(12,14,13,.68),rgba(12,14,13,.16) 70%),linear-gradient(0deg,rgba(12,14,13,.25),transparent 70%),url('/imgs/car.jpg');background-position:center 45%}
+@media(max-width:700px){body .page-hero{min-height:400px;padding:45px 0 42px!important}body .page-hero .container{width:calc(100% - 40px)}body .page-hero h1{font-size:clamp(46px,13vw,68px)}body .page-hero .lead{max-width:36ch;margin-top:16px;font-size:14px}body .page-hero::before{background-position:58% center}}
+
+/* Editorial rhythm shared across all existing public routes. */
+body .sec{padding:clamp(64px,9vw,132px) 0;background:var(--paper)!important}
+body .sec:nth-of-type(even){background:var(--bone)!important}
+body .sec .container,body .inner-experience-page{width:min(100% - 48px,1240px);margin-inline:auto}
+body .sec-head,body .section-heading{margin-bottom:clamp(24px,4vw,52px)}
+body :is(.sec-head h2,.section-heading h2,.editorial-copy h2,.proof-layout h2,.booking-intro h2){font-size:clamp(38px,6vw,76px);font-weight:520;line-height:.98;letter-spacing:-.07em}
+body .section-number{color:#658465;font-size:10px;font-weight:650;letter-spacing:.14em}
+body .sec-head .sub{max-width:620px;color:var(--muted)}
+body :is(.svc,.hcell,.loc-card,.loc-it,.loc-vitem,.form-card,.price-grid>*,.master,.feature-card,.review-card,.technology-panels article,.project-detail,.faq-list details){border:1px solid var(--hairline)!important;border-radius:16px!important;background:#fff!important;color:var(--copy)!important;box-shadow:0 9px 28px rgba(20,25,22,.035)!important}
+body :is(.svc,.hcell,.price-grid>*,.master,.feature-card,.review-card,.technology-panels article,.faq-list details){padding:clamp(20px,3vw,32px)}
+body :is(.svc h3,.hcell h3,.form-card h3,.price-grid h2,.master h3,.technology-panels h3,.faq-list summary){color:var(--ink)!important}
+body :is(.svc p,.hcell p,.master .bio,.price-grid p,.form-card p){color:var(--muted)!important}
+body .svc:hover,body .feature-card:hover,body .master:hover{transform:translateY(-3px);border-color:#c7d7c4!important;box-shadow:0 16px 36px rgba(20,25,22,.075)!important}
+body :is(.feature-panel,.technology-feature,.project-detail,.contact-card,.map-card,.location-section,.final-cta,.review-honesty){border:1px solid var(--hairline)!important;border-radius:20px!important;box-shadow:0 16px 40px rgba(20,25,22,.05)!important}
+body :is(.feature-panel img,.tech-image img,.editorial-photo img,.master .photo img,.project-detail img,.g-item img,.gal-item img){transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .5s ease}
+body :is(.feature-panel,.tech-image,.editorial-photo,.g-item,.gal-item,.master .photo){overflow:hidden}
+body :is(.feature-panel:hover img,.tech-image:hover img,.editorial-photo:hover img,.g-item:hover img,.gal-item:hover img){transform:scale(1.025)}
+body .gallery,body .experience-gallery{gap:12px}
+body :is(.gallery .g-item,.experience-gallery .g-item,.gal-item){border-radius:12px;overflow:hidden;background:var(--fog)}
+body .price-grid{gap:16px}
+body .price-grid>*{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+body .price-grid .btn{margin-top:auto}
+body :is(input,select,textarea){border:1px solid #d7d9d7!important;border-radius:9px!important;background:#fff!important;color:var(--ink)!important;box-shadow:none!important}
+body :is(input,select,textarea):focus{border-color:#8fb58b!important;outline:3px solid #6fbd6f24!important}
+body .field label{color:#505352}
+body .booking-route,body .booking-intro{background:var(--bone)!important}
+body .booking-route .form-card{padding:clamp(22px,4vw,44px);border-radius:18px!important}
+body .location-section{background:var(--bone)!important;padding:clamp(28px,5vw,64px)!important}
+body .location-section h2{color:var(--ink)!important;font-size:clamp(34px,5vw,58px)}
+body .final-cta{background:var(--fog)!important}
+body .proof-pillars article{border-color:var(--hairline)!important}
+body .scroll-progress{height:2px;background:var(--lime)}
+body .reveal-section{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+body .reveal-section.is-visible{opacity:1;transform:none}
+body .marquee-band{background:var(--bone)!important;border-color:var(--hairline)!important}
+body .marquee-track span{color:var(--copy)!important;font-size:12px;letter-spacing:.14em}
+body .story-panel{background:var(--bone)!important;border-color:var(--hairline)!important}
+body .story-panel h3{color:var(--ink)!important}
+body .story-panel p{color:var(--muted)!important}
+body .tech-copy{background:#fff!important}
+@media(max-width:700px){
+ body .sec{padding:62px 0}
+ body .sec .container,body .inner-experience-page{width:calc(100% - 40px)}
+ body :is(.sec-head h2,.section-heading h2,.editorial-copy h2,.proof-layout h2,.booking-intro h2){font-size:clamp(36px,10vw,50px)}
+ body .svc-grid,body .hgrid,body .masters-grid,body .price-grid{grid-template-columns:1fr!important;gap:12px}
+ body .loc-grid{grid-template-columns:1fr!important;gap:24px!important}
+ body .section-heading{align-items:flex-start}
+ body .experience-gallery,body .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body .final-cta{margin-inline:14px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body *,body *::before,body *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}body .reveal-section{opacity:1;transform:none}}

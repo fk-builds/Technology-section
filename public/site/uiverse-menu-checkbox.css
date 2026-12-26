@@ -1,0 +1,17 @@
+/*
+From Uiverse.io by Jack17432 - https://uiverse.io/Jack17432/shaggy-earwig-15
+
+MIT License, Copyright (c) Jack17432 (Christopher Graham)
+*/
+.uiverse-menu-button{display:none;justify-content:center;align-items:center;flex-direction:column;gap:13%;color:#090909;width:3.5em!important;height:3.5em!important;padding:0!important;place-items:unset!important;border-radius:.5em;background:#e8e8e8;border:1px solid #e8e8e8;transition:all .3s;box-shadow:6px 6px 12px #c5c5c5,-6px -6px 12px #fff;cursor:pointer;flex-shrink:0;outline-offset:4px}
+.uiverse-menu-button:hover{border:1px solid #fff;background:#e8e8e8}
+.uiverse-menu-button:active{color:#666;box-shadow:inset 4px 4px 12px #c5c5c5,inset -4px -4px 12px #fff}
+.uiverse-menu-button input[type="checkbox"]{-webkit-appearance:none;appearance:none;display:none;visibility:hidden}
+.uiverse-menu-button>span{display:block;width:30px;height:4px;background:#131313;border-radius:100px;transition:transform .3s ease,width .3s ease,opacity .3s ease;flex:0 0 auto}
+.uiverse-menu-button input[type="checkbox"]:checked~span.top{transform:translateY(290%) rotate(45deg);width:40px}
+.uiverse-menu-button input[type="checkbox"]:checked~span.bot{transform:translateY(-270%) rotate(-45deg);width:40px;box-shadow:0 0 10px #495057}
+.uiverse-menu-button input[type="checkbox"]:checked~span.mid{transform:translateX(-20px);opacity:0}
+body nav.nav .uiverse-menu-button:focus-visible{outline:2px solid #4d7055;outline-offset:4px}
+@media(max-width:1120px){body nav.nav .uiverse-menu-button{display:flex!important}}
+@media(max-width:560px){body nav.nav .uiverse-menu-button{width:3.25em!important;height:3.25em!important;padding:0!important}}
+@media(prefers-reduced-motion:reduce){.uiverse-menu-button,.uiverse-menu-button>span{transition:none!important}}

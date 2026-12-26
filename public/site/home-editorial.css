@@ -1,0 +1,140 @@
+/* Home page editorial composition — original workshop content, Plasma-inspired pacing. */
+body .experience-home{overflow:clip;background:#fff!important}
+body .experience-hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,.92fr) minmax(400px,1.08fr);align-items:center;gap:clamp(36px,6vw,92px);width:min(100% - 96px,1440px);min-height:min(780px,calc(100svh - 78px));margin:0 auto;padding:clamp(110px,13vh,156px) 0 clamp(72px,9vh,112px);background:#fff!important;color:#171818!important}
+body .experience-hero::before{content:"";position:absolute;z-index:-1;inset:12% -8vw 12% 35%;background:radial-gradient(ellipse at 63% 48%,#f0f3ef 0%,#f7f8f6 43%,transparent 73%);pointer-events:none;mask-image:none;opacity:1}
+body .experience-hero .hero-copy{position:relative;z-index:2;max-width:650px}
+body .experience-hero .hero-copy .eyebrow{display:inline-flex;align-items:center;gap:10px;margin-bottom:28px;color:#526d53!important;font-size:10px;font-weight:650;letter-spacing:.14em}
+body .experience-hero .hero-copy h1{max-width:10.5ch;margin:0;color:#171818!important;font-size:clamp(56px,7vw,104px);font-weight:500;line-height:.91;letter-spacing:-.085em}
+body .experience-hero .hero-copy h1 em{color:#649c5a!important;font-style:normal}
+body .experience-hero .hero-copy>p{max-width:43ch;margin:24px 0 30px;color:#666d68!important;font-size:clamp(15px,1.25vw,18px);line-height:1.65}
+body .experience-hero .hero-cta{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+body .experience-hero .hero-cta .btn{padding:0 24px}
+body .experience-hero .hero-contact{padding:12px 0;border:0!important;color:#272b28!important;font-size:12px;font-weight:600;text-decoration:none}
+body .hero-media-card{position:relative;min-width:0;height:clamp(380px,43vw,610px);margin:0;overflow:hidden;border:1px solid #e0e5df;border-radius:3px;background:#eef1ed;box-shadow:0 34px 90px rgba(31,45,33,.08)}
+body .hero-media-card img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;filter:saturate(.78)}
+body .hero-media-card figcaption{position:absolute;inset:auto 0 0;display:flex;justify-content:space-between;gap:12px;padding:44px 22px 20px;background:linear-gradient(0deg,rgba(17,23,18,.78),transparent);color:#fff;font-size:9px;font-weight:600;letter-spacing:.12em}
+body .home-banner-carousel{width:min(100% - 96px,1440px);margin:0 auto clamp(48px,7vw,100px)!important}
+body .home-banner-viewport{position:relative;height:clamp(350px,43vw,560px);min-height:350px;border-radius:3px;background:#202320;box-shadow:none}
+body .home-banner-slide{min-height:0;padding:clamp(28px,7vw,96px);background-image:linear-gradient(90deg,rgba(12,14,14,.55),rgba(12,14,14,.08) 78%),var(--banner-image);background-position:center 55%;background-size:cover;color:white}
+body .home-banner-slide::before{background:linear-gradient(0deg,rgba(10,12,10,.25),transparent 54%)}
+body .home-banner-copy{max-width:min(660px,78%)}
+body .home-banner-slide h2{max-width:11ch;font-size:clamp(44px,6.8vw,88px);line-height:.94;letter-spacing:-.075em}
+body .home-banner-controls{bottom:18px}
+body .home-banner-arrow{border-color:#ffffff70;background:#16191680}
+body .marquee-band{border:0!important}
+body .marquee-track{min-height:58px}
+body .editorial-intro,body .interactive-services,body .technology-section,body .projects-section,body .proof-section,body .reviews-section,body .location-section{width:min(100% - 96px,1280px);margin-inline:auto;padding-block:clamp(76px,10vw,140px)}
+body .editorial-intro{display:grid;grid-template-columns:.6fr 1.1fr 1fr;gap:clamp(24px,4vw,64px);align-items:start;border-top:1px solid #e2e5e1}
+body .editorial-intro .section-number,body .section-heading .section-number,body .proof-section>.section-number{color:#658465!important;font-size:10px;letter-spacing:.14em}
+body .editorial-copy h2,body .section-heading h2,body .proof-layout h2{font-size:clamp(42px,6vw,76px)!important;letter-spacing:-.075em!important;line-height:.94!important}
+body .editorial-copy h2 em,body .section-heading h2 em,body .proof-layout h2 em{color:#707b6d;font-style:normal}
+body .editorial-copy p{max-width:48ch;margin:22px 0;color:#747b76}
+body .editorial-photo{position:relative;min-height:330px;overflow:hidden;background:#eff1ee}
+body .editorial-photo img{width:100%;height:100%;min-height:330px;object-fit:cover}
+body .interactive-services{padding-top:clamp(50px,7vw,90px)}
+body .section-heading{display:flex;align-items:end;justify-content:space-between;gap:30px}
+body .service-experience-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:34px}
+body .service-experience-grid .svc{min-height:220px!important;padding:28px!important;border:1px solid #e3e6e2!important;border-radius:3px!important;box-shadow:none!important;transition:background .25s,border-color .25s,transform .25s!important}
+body .service-experience-grid .svc:hover{transform:translateY(-3px);background:#f7f8f6!important;border-color:#cbd7c8!important;box-shadow:none!important}
+body .technology-feature{display:grid;grid-template-columns:1.1fr .9fr;min-height:450px;border:0!important;border-radius:3px!important;background:#f5f6f3!important;box-shadow:none!important;overflow:hidden}
+body .tech-image{min-height:450px}
+body .tech-copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(28px,6vw,78px)!important;background:#f5f6f3!important}
+body .tech-copy h3{max-width:10ch;margin:20px 0;font-size:clamp(36px,5vw,62px);font-weight:520;line-height:.97;letter-spacing:-.07em}
+body .tech-copy h3 em{color:#74806f;font-style:normal}
+body .horizontal-story{margin:0!important;padding:clamp(40px,6vw,80px) max(48px,calc((100vw - 1280px)/2))!important;border:0!important;border-radius:0!important;background:#f4f5f2!important}
+body .story-rail{gap:12px}
+body .story-rail .story-panel{min-width:min(330px,75vw);min-height:290px;padding:clamp(24px,4vw,42px)!important;border:1px solid #e4e7e2!important;border-radius:3px!important;background:#fff!important}
+body .projects-section .experience-gallery{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
+body .experience-gallery>*{grid-column:span 4;min-height:230px;border-radius:2px!important}
+body .experience-gallery>*:nth-child(6n+1),body .experience-gallery>*:nth-child(6n+2){grid-column:span 6;min-height:380px}
+body .experience-gallery img{width:100%;height:100%;min-height:inherit;object-fit:cover}
+body .proof-section{border-top:1px solid #e2e5e1}
+body .proof-pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:38px}
+body .proof-pillars article{min-height:190px;padding:26px;border:1px solid #e3e6e2!important;border-radius:3px!important;background:#fff!important}
+body .proof-pillars article>span{color:#678b62}
+body .final-cta{width:min(100% - 96px,1280px);margin:0 auto clamp(60px,8vw,110px);border:0!important;border-radius:3px!important;background:#f3f5f1!important;box-shadow:none!important}
+body .final-cta-copy{padding:clamp(32px,6vw,78px)}
+@media(max-width:850px){body .experience-hero{width:calc(100% - 48px);grid-template-columns:1fr;gap:26px;min-height:auto;padding:112px 0 54px}body .experience-hero .hero-copy h1{max-width:12ch;font-size:clamp(52px,10vw,82px)}body .hero-media-card{height:clamp(310px,64vw,480px)}body .home-banner-carousel{width:calc(100% - 48px)}body .editorial-intro{grid-template-columns:1fr 1.4fr}body .editorial-photo{grid-column:2;grid-row:1/3}body .service-experience-grid{grid-template-columns:repeat(2,minmax(0,1fr))}body .technology-feature{grid-template-columns:1fr 1fr}body .editorial-intro,body .interactive-services,body .technology-section,body .projects-section,body .proof-section,body .reviews-section,body .location-section{width:calc(100% - 48px)}body .final-cta{width:calc(100% - 48px)}}
+@media(max-width:600px){body .experience-hero{width:calc(100% - 40px);padding:100px 0 38px;gap:22px}body .experience-hero .hero-copy h1{font-size:clamp(48px,12vw,70px)}body .experience-hero .hero-copy>p{font-size:14px}body .hero-media-card{height:300px;border-radius:12px}body .home-banner-carousel{width:calc(100% - 40px);margin-bottom:44px!important}body .home-banner-viewport{height:430px;min-height:430px;border-radius:12px}body .home-banner-slide{padding:26px 22px 50px}body .home-banner-slide h2{font-size:clamp(40px,11vw,58px)}body .editorial-intro,body .interactive-services,body .technology-section,body .projects-section,body .proof-section,body .reviews-section,body .location-section{width:calc(100% - 40px);padding-block:66px}body .editorial-intro{grid-template-columns:1fr;gap:22px}body .editorial-photo{grid-column:1;grid-row:auto;min-height:240px}body .editorial-photo img{min-height:240px}body .section-heading{align-items:flex-start;flex-direction:column}body .section-heading h2,body .editorial-copy h2,body .proof-layout h2{font-size:clamp(40px,10vw,58px)!important}body .service-experience-grid{grid-template-columns:1fr}body .service-experience-grid .svc{min-height:0!important}body .technology-feature{grid-template-columns:1fr}body .tech-image{min-height:260px}body .tech-copy{padding:28px!important}body .horizontal-story{padding:40px 20px!important}body .story-rail .story-panel{min-width:82vw;min-height:280px}body .projects-section .experience-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}body .experience-gallery>* ,body .experience-gallery>*:nth-child(6n+1),body .experience-gallery>*:nth-child(6n+2){grid-column:span 1;min-height:190px}body .experience-gallery>*:nth-child(4n+1){grid-column:span 2;min-height:250px}body .proof-pillars{grid-template-columns:1fr}body .final-cta{width:calc(100% - 40px)} }
+@media(prefers-reduced-motion:reduce){body .experience-hero *,body .home-banner-carousel *{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Homepage services: image-card arc carousel inspired by the supplied Framer component. */
+body:has(.experience-home) .arc-services{position:relative;max-width:1000px;margin:20px auto 0;overflow:hidden}
+.arc-services-stage{position:relative;height:440px;overflow:hidden;perspective:1000px}
+.arc-services .service-experience-grid{position:relative;display:block!important;height:430px!important;margin:0!important;border:0!important;background:transparent!important;overflow:hidden}
+.arc-services .service-experience-grid .svc{position:absolute!important;left:0;top:0;display:block!important;overflow:hidden!important;padding:0!important;border:1px solid #ffffff36!important;border-radius:16px!important;background:linear-gradient(180deg,transparent 30%,#06090de8 100%),url('/imgs/car.jpg') center/cover!important;box-shadow:0 18px 45px #0008!important;transition:transform .45s cubic-bezier(.2,.75,.25,1),opacity .35s,filter .35s!important;will-change:transform;cursor:pointer}
+.arc-services .svc:nth-child(4n+2){background-image:linear-gradient(180deg,transparent 30%,#06090de8 100%),url('/imgs/hero.jpg')!important}.arc-services .svc:nth-child(4n+3){background-image:linear-gradient(180deg,transparent 30%,#06090de8 100%),url('/imgs/tech1.jpg')!important}.arc-services .svc:nth-child(4n+4){background-image:linear-gradient(180deg,transparent 30%,#06090de8 100%),url('/imgs/tech2.jpg')!important}
+.arc-services .svc:not(.is-arc-active){filter:saturate(.68) brightness(.72)}.arc-services .svc-ic{display:none!important}.arc-services .svc-b{position:absolute;left:21px;right:21px;bottom:22px;z-index:2}.arc-services .svc h3{font-size:clamp(17px,2vw,24px)!important;line-height:1.08!important;color:white!important}.arc-services .svc h3 a{color:inherit!important;text-decoration:none}.arc-services .svc ul{margin:9px 0 0!important;padding:0!important;list-style:none!important;color:#ffffffc9!important;font-size:10px!important;line-height:1.5!important}.arc-services .svc ul li{display:none}.arc-services .svc ul li:first-child{display:list-item}.arc-services .svc-go{position:absolute!important;top:14px;right:14px;color:white!important;border-color:#ffffff70!important;background:#10151a66!important}.arc-services .svc-go svg{color:white!important}
+.arc-services-controls{position:relative;z-index:120;display:flex;align-items:center;justify-content:center;gap:20px;margin-top:-3px;padding-bottom:10px}.arc-services-controls>button{width:42px;height:42px;border:1px solid #858b91;border-radius:50%;background:transparent;color:inherit;font-size:20px;cursor:pointer}.arc-services-controls>button:disabled{opacity:.4}.arc-services-dots{display:flex;gap:8px}.arc-services-dots button{width:7px;height:7px;padding:0;border:0;border-radius:99px;background:#81878e70;cursor:pointer;transition:width .2s,background .2s}.arc-services-dots button[aria-current="true"]{width:24px;background:#e51d2a}
+@media(max-width:650px){.arc-services-stage{height:380px}.arc-services .service-experience-grid{height:370px!important}.arc-services-controls{margin-top:0}.arc-services-controls>button{width:38px;height:38px}}
+@media(prefers-reduced-motion:reduce){.arc-services .svc{transition:none!important}}
+
+/* Arc of initials makes review navigation visible without requiring profile photos. */
+body:has(.experience-home) .reviews-section h2 em{font-style:normal}
+body:has(.experience-home) .review-carousel{position:relative;max-width:940px;margin-inline:auto;padding-bottom:18px}
+body:has(.experience-home) .review-carousel .review-viewport{overflow:hidden}
+body:has(.experience-home) .review-carousel .review-card{min-height:220px;padding:clamp(26px,5vw,56px);border-radius:18px;background:linear-gradient(135deg,#121820,#0b0f14)!important;border:1px solid #ffffff16!important}
+body:has(.experience-home) .review-carousel .review-card blockquote{max-width:700px;font-size:clamp(20px,3vw,32px);line-height:1.4;letter-spacing:-.025em}
+body:has(.experience-home) .review-carousel .review-meta{margin-top:25px;gap:12px}
+.review-arc-selectors{position:relative;display:flex;align-items:flex-start;justify-content:center;gap:clamp(5px,1.3vw,16px);height:100px;max-width:600px;margin:20px auto 0;padding-top:0}
+.review-arc-avatar{position:relative;flex:0 0 clamp(36px,5vw,56px);width:clamp(36px,5vw,56px);height:clamp(36px,5vw,56px);margin-top:var(--arc-y,20px);border:2px solid #ffffff35;border-radius:50%;background:linear-gradient(145deg,#343d48,#141a22);color:#fff;font:600 17px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 7px 20px #0005;transition:transform .22s,border-color .22s,background .22s}
+.review-arc-avatar[aria-current="true"]{z-index:2;transform:translateY(-8px) scale(1.18);border-color:#e51d2a;background:linear-gradient(145deg,#e51d2a,#76151d);box-shadow:0 0 0 5px #e51d2a20,0 12px 22px #0006}
+.review-arc-avatar:focus-visible{outline:2px solid #e51d2a;outline-offset:4px}
+@media(max-width:600px){body:has(.experience-home) .review-carousel .review-card{min-height:250px;padding:25px 20px}.review-arc-selectors{height:83px;gap:5px}.review-arc-avatar{flex-basis:34px;width:34px;height:34px;font-size:13px}}
+
+/* Dedicated customer reviews route: quote stage with the supplied Framer arc motif. */
+.customer-reviews-page{min-height:65vh;padding-bottom:110px}
+.customer-reviews-heading{max-width:1100px;padding-top:clamp(100px,14vw,170px);padding-bottom:42px}
+.customer-reviews-heading h1{max-width:12ch;margin:17px 0;font-size:clamp(48px,8vw,100px);line-height:.95;letter-spacing:-.075em}
+.customer-reviews-heading h1 em{color:var(--primary);font-style:normal}
+.customer-reviews-heading>p{max-width:620px;color:#9ba3ad;font-size:14px;line-height:1.8}
+.customer-reviews-content{max-width:1100px;padding-bottom:35px}
+.customer-reviews-content .review-carousel{position:relative;max-width:920px;margin:0 auto;padding-bottom:22px}
+.customer-reviews-content .review-viewport{overflow:hidden;border-radius:18px}
+.customer-reviews-content .review-card{min-height:270px;padding:clamp(30px,6vw,74px);border:1px solid #ffffff1c!important;border-radius:18px;background:linear-gradient(140deg,#171c24,#0b0f14)!important}
+.customer-reviews-content .review-mark{color:#e51d2a}
+.customer-reviews-content .review-card blockquote{max-width:760px;font-size:clamp(21px,3.4vw,36px);line-height:1.42;letter-spacing:-.035em}
+.customer-reviews-content .review-meta{display:flex;align-items:center;gap:15px;margin-top:28px}
+.customer-reviews-content .review-meta h3{font-size:14px}
+.customer-reviews-content .review-meta a{color:#d9dee6;font-size:11px;letter-spacing:.04em}
+.customer-reviews-content .review-controls{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:14px}
+.customer-reviews-content .review-arrow{width:42px;height:42px;border:1px solid #ffffff40;border-radius:50%;background:transparent;color:#fff;font-size:20px;cursor:pointer}
+.customer-reviews-content .review-dots{display:flex;gap:8px}
+.customer-reviews-content .review-arc-selectors{position:relative;display:flex;justify-content:center;align-items:flex-start;gap:clamp(6px,1.7vw,20px);height:138px;max-width:680px;margin:28px auto 0;padding-top:4px}
+.customer-reviews-content .review-arc-selectors:before{content:"";position:absolute;top:0;left:14%;right:14%;height:125px;border:1px solid #ffffff1a;border-bottom:0;border-radius:50% 50% 0 0;pointer-events:none}
+.customer-reviews-content .review-arc-avatar{position:relative;z-index:1;width:clamp(42px,6vw,62px);height:clamp(42px,6vw,62px);flex:0 0 clamp(42px,6vw,62px);margin-top:var(--arc-y,24px);border:2px solid #ffffff38;border-radius:50%;background:linear-gradient(145deg,#39424e,#151a21);color:#fff;font:600 18px system-ui;cursor:pointer;box-shadow:0 9px 25px #0007;transition:transform .22s,border-color .22s,background .22s}
+.customer-reviews-content .review-arc-avatar[aria-current="true"]{transform:translateY(-10px) scale(1.18);border-color:#e51d2a;background:linear-gradient(145deg,#e51d2a,#791720);box-shadow:0 0 0 5px #e51d2a22,0 12px 24px #0008}
+.customer-reviews-content .review-arc-avatar:focus-visible{outline:2px solid #e51d2a;outline-offset:4px}
+@media(max-width:600px){.customer-reviews-page{padding-bottom:70px}.customer-reviews-heading{padding-top:96px;padding-bottom:28px}.customer-reviews-content .review-card{min-height:280px;padding:28px 21px}.customer-reviews-content .review-arc-selectors{height:104px;gap:4px}.customer-reviews-content .review-arc-selectors:before{height:96px;left:8%;right:8%}.customer-reviews-content .review-arc-avatar{width:35px;height:35px;flex-basis:35px;font-size:14px}}
+
+/* Homepage customer reviews replaced by a dedicated Arc Testimonials-style stage. */
+body:has(.experience-home) .arc-testimonials-section{width:min(100% - 96px,1280px);margin:0 auto;padding:clamp(76px,10vw,140px) 0;overflow:hidden}
+.arc-testimonials-heading{position:relative;z-index:2;margin-bottom:34px}
+.arc-testimonials-heading h2{margin-top:16px;font-size:clamp(42px,6vw,78px);line-height:.98;letter-spacing:-.07em}
+.arc-testimonials-heading h2 em{color:#718d77;font-style:normal}
+.arc-testimonials-stage{position:relative;max-width:1060px;min-height:400px;margin-inline:auto;padding:10px 24px 0}
+.arc-testimonials-stage .review-carousel{position:relative;max-width:920px;margin:0 auto;padding-bottom:8px}
+.arc-testimonials-stage .review-viewport{overflow:hidden;border-radius:20px}
+.arc-testimonials-stage .review-card{min-height:250px;padding:clamp(28px,5vw,62px);border:1px solid #dce3df!important;border-radius:20px;background:linear-gradient(145deg,#fff,#f5f7f5)!important;box-shadow:0 18px 60px #16251e0d!important}
+.arc-testimonials-stage .review-mark{color:#df5260}
+.arc-testimonials-stage .review-card blockquote{max-width:720px;color:#161c19;font-size:clamp(21px,3.5vw,36px);line-height:1.4;letter-spacing:-.035em}
+.arc-testimonials-stage .review-meta{display:flex;align-items:center;gap:14px;margin-top:24px}
+.arc-testimonials-stage .review-meta h3{color:#23332a;font-size:14px}
+.arc-testimonials-stage .review-meta a{color:#586f60;font-size:11px}
+.arc-testimonials-stage .review-controls{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:15px}
+.arc-testimonials-stage .review-arrow{width:42px;height:42px;border:1px solid #b9c4bd;border-radius:50%;background:#fff;color:#24352a;font-size:20px;cursor:pointer}
+.arc-testimonials-stage .review-dots{display:flex;gap:8px}
+.arc-testimonials-stage .review-arc-selectors{position:relative;display:flex;justify-content:center;align-items:flex-start;gap:clamp(6px,1.7vw,20px);height:124px;max-width:680px;margin:20px auto 0;padding-top:0}
+.arc-testimonials-stage .review-arc-selectors:before{content:"";position:absolute;top:0;left:14%;right:14%;height:115px;border:1px solid #d8dfda;border-bottom:0;border-radius:50% 50% 0 0;pointer-events:none}
+.arc-testimonials-stage .review-arc-avatar{position:relative;z-index:1;flex:0 0 clamp(42px,6vw,62px);width:clamp(42px,6vw,62px);height:clamp(42px,6vw,62px);margin-top:24px;border:2px solid #d2dbd4;border-radius:50%;background:linear-gradient(145deg,#dce5dd,#aab9ad);color:#26362b;font:600 18px system-ui;cursor:pointer;box-shadow:0 9px 25px #18291c19;transition:transform .22s,border-color .22s,background .22s}
+.arc-testimonials-stage .review-arc-avatar[aria-current="true"]{transform:translateY(-10px) scale(1.18);border-color:#e64d5b;background:linear-gradient(145deg,#f16b76,#c73946);color:white;box-shadow:0 0 0 5px #e51d2a18,0 12px 24px #18291c26}
+.arc-review-empty{position:relative;display:flex;min-height:350px;align-items:center;justify-content:center;overflow:hidden;padding:clamp(26px,5vw,56px);border:1px solid #dce3df;border-radius:22px;background:linear-gradient(145deg,#fff,#f6f8f6);box-shadow:0 18px 60px #16251e0b;text-align:center}
+.arc-review-empty:before{content:"";position:absolute;left:50%;top:42%;width:min(74vw,610px);height:min(74vw,610px);transform:translate(-50%,-2%);border:1px solid #dfe6e0;border-radius:50%;box-shadow:0 0 0 42px #ffffff6b,0 0 0 84px #f2f5f266;pointer-events:none}
+.arc-review-empty:after{content:"";position:absolute;left:50%;top:42%;width:min(54vw,440px);height:min(54vw,440px);transform:translate(-50%,-2%);border:1px dashed #d9e1da;border-radius:50%;pointer-events:none}
+.arc-review-empty .review-mark{position:relative;z-index:1;align-self:flex-start;margin:0 20px 0 0;color:#e35b68;font-size:84px;line-height:.8}
+.arc-review-empty>div{position:relative;z-index:1;max-width:580px;text-align:left}
+.arc-review-empty h3{color:#18211b;font-size:clamp(24px,4vw,40px);line-height:1.08;letter-spacing:-.05em}
+.arc-review-empty p{max-width:45ch;margin-top:14px;color:#647168;font-size:14px;line-height:1.8}
+@media(max-width:850px){body:has(.experience-home) .arc-testimonials-section{width:calc(100% - 48px)}}
+@media(max-width:600px){body:has(.experience-home) .arc-testimonials-section{width:calc(100% - 40px);padding-block:65px}.arc-testimonials-heading h2{font-size:clamp(40px,10vw,58px)}.arc-testimonials-stage{min-height:310px;padding:0}.arc-testimonials-stage .review-card{min-height:260px;padding:28px 21px}.arc-testimonials-stage .review-arc-selectors{height:100px;gap:4px}.arc-testimonials-stage .review-arc-selectors:before{height:92px;left:8%;right:8%}.arc-testimonials-stage .review-arc-avatar{flex-basis:35px;width:35px;height:35px;margin-top:22px;font-size:14px}.arc-review-empty{min-height:320px;flex-direction:column;align-items:flex-start;justify-content:center;padding:28px 24px}.arc-review-empty .review-mark{margin:0 0 14px;font-size:62px}.arc-review-empty:before{width:300px;height:300px;top:52%}.arc-review-empty:after{width:220px;height:220px;top:52%}}
+.arc-testimonials-stage .review-rating,.customer-reviews-content .review-rating{color:#d79a26;letter-spacing:.12em;font-size:14px}

@@ -208,33 +208,60 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 0.58rem;
+            gap: 0.52rem;
+            box-sizing: border-box;
+            min-height: 44px;
+            max-width: 100%;
+            padding: 0.66rem 1.32rem;
             font-family: var(--font-body);
+            font-size: 0.85rem;
             font-weight: 600;
+            line-height: 1.22;
             letter-spacing: -0.01em;
             color: var(--ink);
             text-decoration: none;
-            background: var(--btn-glass-bg);
-            backdrop-filter: blur(22px) saturate(165%);
-            -webkit-backdrop-filter: blur(22px) saturate(165%);
-            border: 1px solid rgba(23, 20, 18, 0.14);
-            box-shadow: var(--btn-glass-shadow);
-            border-radius: 12px;
+            text-align: center;
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.66) 0%, rgba(255, 255, 255, 0.3) 100%);
+            backdrop-filter: blur(26px) saturate(190%);
+            -webkit-backdrop-filter: blur(26px) saturate(190%);
+            border: 1px solid rgba(255, 255, 255, 0.78);
+            box-shadow:
+                0 12px 28px -12px rgba(18, 19, 22, 0.22),
+                0 0 0 1px rgba(18, 19, 22, 0.08),
+                inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+                inset 0 -1px 0 rgba(18, 19, 22, 0.06);
+            border-radius: 14px;
             cursor: pointer;
             overflow: hidden;
             white-space: nowrap;
             transition:
-                transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
                 background 0.22s ease,
                 border-color 0.22s ease,
                 box-shadow 0.24s ease;
+        }
+
+        .home-cta-secondary {
+            padding: 0.66rem 1.32rem;
+            min-height: 44px;
+            font-size: 0.84rem;
+            line-height: 1.2;
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0.34) 100%);
+            border-color: rgba(255, 255, 255, 0.82);
+            color: #121316;
+            flex-shrink: 0;
+        }
+
+        .home-cta-secondary:hover {
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.56) 100%);
+            border-color: rgba(255, 255, 255, 0.95);
         }
 
         .g-btn::before {
             content: '';
             position: absolute;
             inset: 0;
-            background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.45) 50%, transparent 75%);
+            background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.55) 50%, transparent 80%);
             transform: translateX(-115%);
             transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
             pointer-events: none;
@@ -244,17 +271,18 @@
         .g-btn:hover::before { transform: translateX(115%); }
 
         .g-btn:hover {
-            background: rgba(255, 255, 255, 0.9);
-            border-color: rgba(23, 20, 18, 0.24);
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.52) 100%);
+            border-color: rgba(255, 255, 255, 0.95);
             transform: translateY(-2px);
             box-shadow:
-                0 12px 26px -10px rgba(23, 20, 18, 0.2),
-                inset 0 1px 0 rgba(255, 255, 255, 1);
+                0 16px 34px -12px rgba(18, 19, 22, 0.28),
+                0 0 0 1px rgba(18, 19, 22, 0.14),
+                inset 0 1.5px 0 rgba(255, 255, 255, 1);
         }
 
         .g-btn:active {
             transform: translateY(0) scale(0.975);
-            box-shadow: 0 3px 10px -4px rgba(23, 20, 18, 0.16);
+            box-shadow: 0 4px 12px -4px rgba(18, 19, 22, 0.2);
         }
 
         .g-btn:focus-visible {
@@ -272,37 +300,43 @@
         .g-btn:hover .btn-arrow-up { transform: translate(2px, -2px); }
         .g-btn:hover .btn-arrow-down { transform: translateY(2px); }
 
-        /* Smoked Obsidian Glass Primary Actions */
+        /* Smoked Obsidian Deep Glass Primary Actions */
         .contact-btn,
         .tech-action-btn {
-            background: rgba(23, 20, 18, 0.88);
+            background: linear-gradient(155deg, rgba(28, 31, 38, 0.82) 0%, rgba(12, 13, 17, 0.72) 100%);
+            backdrop-filter: blur(26px) saturate(185%);
+            -webkit-backdrop-filter: blur(26px) saturate(185%);
             color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.24);
             box-shadow:
-                0 12px 28px -10px rgba(23, 20, 18, 0.42),
-                inset 0 1px 0 rgba(255, 255, 255, 0.24);
+                0 16px 34px -14px rgba(10, 12, 16, 0.52),
+                0 4px 12px -6px rgba(10, 12, 16, 0.28),
+                inset 0 1.5px 0 rgba(255, 255, 255, 0.34),
+                inset 0 -1px 0 rgba(0, 0, 0, 0.4);
         }
 
         .contact-btn::before,
         .tech-action-btn::before {
-            background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.18) 50%, transparent 75%);
+            background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.28) 50%, transparent 80%);
         }
 
         .contact-btn:hover,
         .tech-action-btn:hover {
-            background: rgba(23, 20, 18, 0.96);
-            border-color: rgba(255, 255, 255, 0.28);
+            background: linear-gradient(155deg, rgba(36, 40, 48, 0.9) 0%, rgba(14, 16, 20, 0.84) 100%);
+            border-color: rgba(255, 255, 255, 0.34);
             box-shadow:
-                0 16px 34px -10px rgba(23, 20, 18, 0.48),
-                inset 0 1px 0 rgba(255, 255, 255, 0.34);
+                0 20px 38px -12px rgba(10, 12, 16, 0.58),
+                inset 0 1.5px 0 rgba(255, 255, 255, 0.44);
         }
 
         /* Active dark-smoked glass pill for segmented controls */
         .mode-btn.active {
-            background: rgba(23, 20, 18, 0.86);
+            background: linear-gradient(155deg, rgba(28, 31, 38, 0.84) 0%, rgba(12, 13, 17, 0.74) 100%);
+            backdrop-filter: blur(22px) saturate(180%);
+            -webkit-backdrop-filter: blur(22px) saturate(180%);
             color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            box-shadow: 0 6px 16px -4px rgba(23, 20, 18, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+            border: 1px solid rgba(255, 255, 255, 0.26);
+            box-shadow: 0 8px 20px -6px rgba(18, 19, 22, 0.38), inset 0 1.5px 0 rgba(255, 255, 255, 0.3);
         }
 
         /* =========================================================
@@ -1059,9 +1093,1008 @@
             .tech-glass.reverse .tech-copy { order: 1; }
         }
 
+        /* =========================================================
+           MULTI-PAGE SWITCHING & NEW HOME PAGE
+        ========================================================= */
+        .page-view { display: none; }
+        .page-view.active-page { display: block; }
+
+        .mobile-page-switch {
+            display: none;
+            align-items: center;
+            gap: 0.2rem;
+            padding: 0.22rem;
+            border-radius: 100px;
+            background: rgba(255, 255, 255, 0.58);
+            border: 1px solid rgba(255, 255, 255, 0.92);
+            outline: 1px solid rgba(23, 20, 18, 0.065);
+            backdrop-filter: blur(22px) saturate(170%);
+            -webkit-backdrop-filter: blur(22px) saturate(170%);
+            box-shadow: 0 8px 20px -10px rgba(23, 20, 18, 0.12);
+        }
+
+        .mobile-page-btn {
+            border: none;
+            background: transparent;
+            color: var(--ink-muted);
+            font-family: var(--font-body);
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 0.34rem 0.72rem;
+            border-radius: 100px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .mobile-page-btn.active {
+            background: rgba(23, 20, 18, 0.88);
+            color: #ffffff;
+        }
+
+        .home-wrapper {
+            position: relative;
+            z-index: 6;
+            width: 100%;
+            max-width: 1260px;
+            margin: 0 auto;
+            padding: 2.6rem 4% 4rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2.2rem;
+        }
+
+        /* 1. Full-Bleed Photorealistic Showroom Hero Slider (Exact Video Reference) */
+        .showroom-hero {
+            position: relative;
+            width: 100%;
+            height: 100dvh;
+            min-height: 620px;
+            overflow: hidden;
+            user-select: none;
+            background: #eae8e3;
+            touch-action: pan-y;
+        }
+
+        .showroom-slide {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            visibility: hidden;
+            opacity: 0;
+            z-index: 1;
+            will-change: transform, opacity;
+        }
+
+        .showroom-slide.is-active {
+            visibility: visible;
+            opacity: 1;
+            pointer-events: auto;
+            z-index: 3;
+            transform: translate3d(0, 0, 0);
+        }
+
+        .showroom-slide.is-leaving-left {
+            visibility: visible;
+            opacity: 1;
+            z-index: 2;
+            animation: slideOutLeft 0.84s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .showroom-slide.is-leaving-right {
+            visibility: visible;
+            opacity: 1;
+            z-index: 2;
+            animation: slideOutRight 0.84s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .showroom-slide.is-active.enter-from-right {
+            animation: slideInFromRight 0.84s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .showroom-slide.is-active.enter-from-left {
+            animation: slideInFromLeft 0.84s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes slideInFromRight {
+            0% { transform: translate3d(100%, 0, 0); }
+            100% { transform: translate3d(0, 0, 0); }
+        }
+        @keyframes slideInFromLeft {
+            0% { transform: translate3d(-100%, 0, 0); }
+            100% { transform: translate3d(0, 0, 0); }
+        }
+        @keyframes slideOutLeft {
+            0% { transform: translate3d(0, 0, 0); filter: brightness(1); }
+            100% { transform: translate3d(-28%, 0, 0); filter: brightness(0.86); }
+        }
+        @keyframes slideOutRight {
+            0% { transform: translate3d(0, 0, 0); filter: brightness(1); }
+            100% { transform: translate3d(28%, 0, 0); filter: brightness(0.86); }
+        }
+
+        /* Photorealistic Studio Room Backgrounds */
+        .showroom-bg {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            background: #eae8e3;
+        }
+
+        .showroom-bg-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 62%;
+            display: block;
+            transform: scale(1.03);
+            transition: transform 6.8s ease-out;
+        }
+
+        .showroom-slide.is-active .showroom-bg-img {
+            transform: scale(1.0);
+        }
+
+        .showroom-bg-vignette {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .showroom-slide[data-theme="light"] .showroom-bg-vignette {
+            background: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0) 45%, rgba(0,0,0,0.06) 100%);
+        }
+
+        .showroom-slide[data-theme="cream"] .showroom-bg-vignette {
+            background: linear-gradient(180deg, rgba(246,235,218,0.06) 0%, rgba(0,0,0,0) 55%, rgba(62,38,18,0.09) 100%);
+        }
+
+        .showroom-slide[data-theme="dark"] .showroom-bg-vignette {
+            background:
+                radial-gradient(ellipse 66% 48% at 50% 42%, rgba(232,122,53,0.10) 0%, transparent 70%),
+                linear-gradient(180deg, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0.04) 45%, rgba(0,0,0,0.52) 100%);
+        }
+
+        /* Subtle Studio Depth Layers (Parallax driven by JS CSS vars) */
+        .showroom-title-layer {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding-top: clamp(5.8rem, 15vh, 11.2rem);
+            pointer-events: none;
+            transform: translate3d(var(--sr-px-bg, 0px), var(--sr-py-bg, 0px), 0);
+            will-change: transform;
+        }
+
+        .showroom-crest {
+            width: clamp(34px, 3.6vw, 48px);
+            height: clamp(34px, 3.6vw, 48px);
+            margin-bottom: clamp(0.18rem, 0.9vh, 0.55rem);
+            opacity: 0;
+            transform: translate3d(0, 18px, 0) scale(0.86);
+        }
+
+        .showroom-slide[data-slide="throttle"] .showroom-crest { color: #11161f; }
+        .showroom-slide[data-slide="injectors"] .showroom-crest { color: #8c171c; }
+        .showroom-slide[data-slide="ignition"] .showroom-crest { color: #f08a46; }
+        .showroom-slide[data-slide="engine"] .showroom-crest { color: #1b2430; }
+
+        .showroom-word {
+            font-family: var(--font-display);
+            font-size: clamp(3.3rem, 14.2vw, 13.8rem);
+            font-weight: 800;
+            line-height: 0.84;
+            letter-spacing: -0.044em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            text-align: center;
+            padding: 0 2vw;
+            opacity: 0;
+            transform: translate3d(0, 36px, 0) scale(0.95);
+            clip-path: inset(100% 0 0 0);
+            will-change: transform, opacity, clip-path;
+        }
+
+        .showroom-slide[data-slide="engine"] .showroom-word {
+            font-size: clamp(3.8rem, 16vw, 15.2rem);
+            letter-spacing: -0.036em;
+        }
+
+        .showroom-slide[data-slide="injectors"] .showroom-word {
+            font-size: clamp(3rem, 13.2vw, 12.6rem);
+        }
+
+        .showroom-slide[data-slide="throttle"] .showroom-word {
+            background: linear-gradient(180deg, #0b1017 0%, #1d2531 58%, #475261 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .showroom-slide[data-slide="injectors"] .showroom-word {
+            background: linear-gradient(180deg, #640c10 0%, #98181d 58%, #c0353b 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .showroom-slide[data-slide="ignition"] .showroom-word {
+            background: linear-gradient(180deg, #f59c5b 0%, #dd6e24 58%, #9b400b 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 12px 34px rgba(221, 110, 36, 0.25));
+        }
+
+        .showroom-slide[data-slide="engine"] .showroom-word {
+            background: linear-gradient(180deg, #10151c 0%, #27303d 60%, #5a6473 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .showroom-slide.is-active.reveal-ready .showroom-crest {
+            animation: crestRise 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.26s forwards;
+        }
+
+        .showroom-slide.is-active.reveal-ready .showroom-word {
+            animation: giantWordRise 0.86s cubic-bezier(0.16, 1, 0.3, 1) 0.34s forwards;
+        }
+
+        @keyframes crestRise {
+            0% { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.86); }
+            100% { opacity: 0.9; transform: translate3d(0, 0, 0) scale(1); }
+        }
+
+        @keyframes giantWordRise {
+            0% {
+                opacity: 0;
+                transform: translate3d(0, 36px, 0) scale(0.95);
+                clip-path: inset(100% 0 0 0);
+            }
+            38% { opacity: 1; }
+            100% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scale(1);
+                clip-path: inset(0% 0 0 0);
+            }
+        }
+
+        /* Foreground Isolated Hardware Cutout + Grounded Floor Shadow + Mirror Reflection */
+        .showroom-object-stage {
+            position: absolute;
+            inset: 0;
+            z-index: 4;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 15.5vh;
+            pointer-events: none;
+            transform: translate3d(var(--sr-px-fg, 0px), var(--sr-py-fg, 0px), 0);
+            will-change: transform;
+        }
+
+        .showroom-object-wrap {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0;
+            transform: translate3d(0, 0, 0) scale(0.96);
+            will-change: transform, opacity;
+        }
+
+        .showroom-slide[data-slide="throttle"] .showroom-object-wrap {
+            width: clamp(270px, 36vw, 465px);
+        }
+
+        .showroom-slide[data-slide="injectors"] .showroom-object-wrap {
+            width: clamp(320px, 56vw, 760px);
+            margin-bottom: 2.2vh;
+        }
+
+        .showroom-slide[data-slide="ignition"] .showroom-object-wrap {
+            width: clamp(320px, 55vw, 740px);
+            margin-bottom: 2.2vh;
+        }
+
+        .showroom-slide[data-slide="engine"] .showroom-object-wrap {
+            width: clamp(310px, 48vw, 640px);
+        }
+
+        .showroom-slide.is-active.reveal-ready.enter-from-right .showroom-object-wrap,
+        .showroom-slide.is-active.reveal-ready.enter-initial .showroom-object-wrap {
+            animation: objGlideInRight 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.04s forwards;
+        }
+
+        .showroom-slide.is-active.reveal-ready.enter-from-left .showroom-object-wrap {
+            animation: objGlideInLeft 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.04s forwards;
+        }
+
+        @keyframes objGlideInRight {
+            0% { opacity: 0; transform: translate3d(40vw, 0, 0) scale(0.92); }
+            24% { opacity: 1; }
+            100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+        }
+
+        @keyframes objGlideInLeft {
+            0% { opacity: 0; transform: translate3d(-40vw, 0, 0) scale(0.92); }
+            24% { opacity: 1; }
+            100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+        }
+
+        .showroom-product-img {
+            position: relative;
+            z-index: 3;
+            width: 100%;
+            height: auto;
+            max-height: 44vh;
+            object-fit: contain;
+            display: block;
+            filter: drop-shadow(0 28px 34px rgba(12, 16, 22, 0.22));
+            -webkit-user-drag: none;
+        }
+
+        .showroom-slide[data-slide="ignition"] .showroom-product-img {
+            filter: drop-shadow(0 26px 42px rgba(0, 0, 0, 0.62)) drop-shadow(0 4px 22px rgba(232, 122, 53, 0.16));
+        }
+
+        .showroom-contact-shadow {
+            position: relative;
+            z-index: 2;
+            width: 82%;
+            height: 22px;
+            margin-top: -18px;
+            border-radius: 50%;
+            background: radial-gradient(ellipse at center, rgba(16, 19, 24, 0.42) 0%, rgba(16, 19, 24, 0.14) 52%, transparent 74%);
+            filter: blur(5px);
+        }
+
+        .showroom-slide[data-slide="ignition"] .showroom-contact-shadow {
+            background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.28) 54%, transparent 76%);
+        }
+
+        .showroom-reflection {
+            position: absolute;
+            top: calc(100% - 22px);
+            left: 0;
+            width: 100%;
+            height: 48%;
+            overflow: hidden;
+            z-index: 1;
+            opacity: 0.34;
+            pointer-events: none;
+            -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0) 76%);
+            mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0) 76%);
+        }
+
+        .showroom-slide[data-slide="ignition"] .showroom-reflection {
+            opacity: 0.42;
+        }
+
+        .showroom-reflection img {
+            width: 100%;
+            height: auto;
+            max-height: 44vh;
+            object-fit: contain;
+            display: block;
+            transform: scaleY(-0.68);
+            transform-origin: top center;
+            filter: blur(2px);
+        }
+
+        /* Minimal Edge Chevron Arrows (Exact Video Reference) */
+        .showroom-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+            width: 48px;
+            height: 64px;
+            border: none;
+            background: transparent;
+            color: rgba(18, 22, 28, 0.62);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: color 0.22s ease, transform 0.22s ease;
+        }
+
+        .showroom-arrow:hover {
+            color: #11151b;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .showroom-hero.is-dark-active .showroom-arrow {
+            color: rgba(255, 255, 255, 0.68);
+        }
+        .showroom-hero.is-dark-active .showroom-arrow:hover {
+            color: #ffffff;
+        }
+
+        .showroom-arrow.prev { left: clamp(0.6rem, 2.2vw, 2.2rem); }
+        .showroom-arrow.next { right: clamp(0.6rem, 2.2vw, 2.2rem); }
+
+        /* Adaptive Header Contrast when dark Chiron slide is visible at top */
+        .header.on-dark .logo {
+            background: rgba(20, 22, 26, 0.56);
+            border-color: rgba(255, 255, 255, 0.22);
+            outline-color: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+        }
+        .header.on-dark .nav {
+            background: rgba(20, 22, 26, 0.52);
+            border-color: rgba(255, 255, 255, 0.18);
+            outline-color: rgba(255, 255, 255, 0.08);
+        }
+        .header.on-dark .nav-item {
+            color: rgba(255, 255, 255, 0.72);
+        }
+        .header.on-dark .nav-item:hover { color: #ffffff; }
+        .header.on-dark .nav-item.active {
+            background: rgba(255, 255, 255, 0.92);
+            color: #11151b;
+        }
+        .header.on-dark .mobile-page-switch {
+            background: rgba(20, 22, 26, 0.58);
+            border-color: rgba(255, 255, 255, 0.2);
+            outline-color: rgba(255, 255, 255, 0.08);
+        }
+        .header.on-dark .mobile-page-btn { color: rgba(255, 255, 255, 0.72); }
+        .header.on-dark .mobile-page-btn.active {
+            background: rgba(255, 255, 255, 0.92);
+            color: #11151b;
+        }
+        .header.on-dark .contact-btn {
+            background: rgba(255, 255, 255, 0.92);
+            color: #11151b;
+            border-color: rgba(255, 255, 255, 0.95);
+        }
+
+        /* Bottom Editorial Info & Specs Strip (Exact Video Reference) */
+        .showroom-bottom {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 8;
+            padding: 1.4rem clamp(1.25rem, 4vw, 3.6rem) clamp(1.25rem, 2.6vh, 2rem);
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.38fr);
+            gap: 1.5rem;
+            align-items: end;
+            opacity: 0;
+            transform: translate3d(0, 16px, 0);
+        }
+
+        .showroom-slide.is-active.reveal-ready .showroom-bottom {
+            animation: bottomStripRise 0.68s cubic-bezier(0.16, 1, 0.3, 1) 0.48s forwards;
+        }
+
+        @keyframes bottomStripRise {
+            0% { opacity: 0; transform: translate3d(0, 16px, 0); }
+            100% { opacity: 1; transform: translate3d(0, 0, 0); }
+        }
+
+        .showroom-meta-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.08rem, 1.5vw, 1.32rem);
+            font-weight: 800;
+            letter-spacing: -0.022em;
+            color: #11151b;
+            line-height: 1.1;
+            margin-bottom: 0.24rem;
+        }
+
+        .showroom-meta-sub {
+            font-family: var(--font-body);
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: rgba(20, 22, 26, 0.68);
+            line-height: 1.35;
+        }
+
+        .showroom-specs {
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-end;
+            gap: clamp(0.85rem, 1.8vw, 1.65rem);
+        }
+
+        .showroom-spec {
+            display: flex;
+            flex-direction: column;
+            gap: 0.14rem;
+            padding-left: clamp(0.8rem, 1.5vw, 1.35rem);
+            border-left: 1px solid rgba(17, 22, 29, 0.15);
+        }
+
+        .showroom-spec:first-child {
+            border-left: none;
+            padding-left: 0;
+        }
+
+        .showroom-spec-val {
+            font-family: var(--font-display);
+            font-size: clamp(0.86rem, 1.1vw, 1rem);
+            font-weight: 700;
+            letter-spacing: -0.015em;
+            color: #11151b;
+            line-height: 1.1;
+            white-space: nowrap;
+        }
+
+        .showroom-spec-label {
+            font-family: var(--font-body);
+            font-size: 0.66rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: rgba(20, 22, 26, 0.56);
+            white-space: nowrap;
+        }
+
+        .showroom-inspect-btn {
+            padding: 0.62rem 1.15rem;
+            font-size: 0.76rem;
+            margin-left: 0.35rem;
+            flex-shrink: 0;
+        }
+
+        /* Light text tokens inside dark ribbed glass slide */
+        .showroom-slide[data-theme="dark"] .showroom-meta-title,
+        .showroom-slide[data-theme="dark"] .showroom-spec-val { color: #f6f4f0; }
+        .showroom-slide[data-theme="dark"] .showroom-meta-sub { color: rgba(246, 244, 240, 0.7); }
+        .showroom-slide[data-theme="dark"] .showroom-spec { border-left-color: rgba(255, 255, 255, 0.18); }
+        .showroom-slide[data-theme="dark"] .showroom-spec-label { color: rgba(246, 244, 240, 0.56); }
+        .showroom-slide[data-theme="dark"] .showroom-inspect-btn {
+            background: rgba(255, 255, 255, 0.92);
+            color: #11151b;
+            border-color: rgba(255, 255, 255, 0.95);
+        }
+
+        /* Centered Minimal Dot Indicators */
+        .showroom-dots {
+            position: absolute;
+            left: 50%;
+            bottom: clamp(1.35rem, 2.9vh, 2.25rem);
+            transform: translateX(-50%);
+            z-index: 11;
+            display: flex;
+            align-items: center;
+            gap: 0.48rem;
+        }
+
+        .showroom-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 100px;
+            border: none;
+            padding: 0;
+            background: rgba(17, 22, 29, 0.28);
+            cursor: pointer;
+            transition: width 0.32s cubic-bezier(0.16, 1, 0.3, 1), background 0.22s ease;
+        }
+
+        .showroom-dot.is-active {
+            width: 24px;
+            background: #11151b;
+        }
+
+        .showroom-hero.is-dark-active .showroom-dot {
+            background: rgba(255, 255, 255, 0.34);
+        }
+        .showroom-hero.is-dark-active .showroom-dot.is-active {
+            background: #f08a46;
+        }
+
+        /* 1B. Full Engine Tuning Checklist Glass Band */
+        .tuning-suite-glass {
+            border-radius: 36px;
+            padding: clamp(1.9rem, 3.8vw, 3.2rem);
+        }
+
+        .tuning-suite-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.85rem;
+        }
+
+        .tuning-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.1rem;
+        }
+
+        .tuning-item {
+            padding: 1.35rem 1.4rem;
+            border-radius: 22px;
+            background: rgba(255, 255, 255, 0.62);
+            border: 1px solid rgba(255, 255, 255, 0.92);
+            outline: 1px solid rgba(23, 20, 18, 0.06);
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background 0.25s ease;
+        }
+
+        .tuning-item:hover {
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.86);
+        }
+
+        .tuning-item-num {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--ink-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .tuning-item-title {
+            font-family: var(--font-display);
+            font-size: 1.08rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--ink);
+            margin-bottom: 0.3rem;
+            line-height: 1.2;
+        }
+
+        .tuning-item-desc {
+            font-size: 0.87rem;
+            line-height: 1.52;
+            color: var(--ink-soft);
+        }
+
+        @media (max-width: 1020px) {
+            .tuning-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 640px) {
+            .tuning-grid { grid-template-columns: 1fr; }
+        }
+
+        /* 2. Asymmetric Equipment Showcase Grid */
+        .home-equip-grid {
+            display: grid;
+            grid-template-columns: 1.14fr 0.86fr;
+            gap: 1.8rem;
+            align-items: stretch;
+        }
+
+        .equip-card {
+            border-radius: 32px;
+            padding: clamp(1.75rem, 3.2vw, 2.5rem);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1.35rem;
+            cursor: pointer;
+            text-align: left;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+        }
+
+        .equip-card:hover {
+            transform: translateY(-4px);
+            box-shadow:
+                0 32px 70px -22px rgba(23, 20, 18, 0.18),
+                inset 0 1px 1px rgba(255, 255, 255, 1);
+        }
+
+        .equip-media {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 230px;
+            padding: 0.75rem 0;
+        }
+
+        .equip-media img {
+            width: min(100%, 340px);
+            max-height: 245px;
+            object-fit: contain;
+            filter: drop-shadow(0 24px 32px rgba(23, 20, 18, 0.2));
+            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        .equip-card:hover .equip-media img { transform: translateY(-8px) scale(1.04); }
+
+        .equip-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.38rem, 2.2vw, 1.75rem);
+            font-weight: 700;
+            letter-spacing: -0.024em;
+            line-height: 1.15;
+            color: var(--ink);
+            margin-bottom: 0.48rem;
+        }
+
+        .equip-desc {
+            font-size: 0.92rem;
+            line-height: 1.58;
+            color: var(--ink-soft);
+            margin-bottom: 1.1rem;
+        }
+
+        .equip-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-family: var(--font-body);
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--ink);
+            transition: gap 0.2s ease;
+        }
+
+        .equip-card:hover .equip-link { gap: 0.7rem; }
+
+        /* 3. Workbench Photo + 3-Step Process Glass Band */
+        .home-process-glass {
+            border-radius: 36px;
+            padding: clamp(1.75rem, 3.8vw, 3rem);
+            display: grid;
+            grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+            gap: clamp(1.8rem, 4vw, 3.4rem);
+            align-items: stretch;
+        }
+
+        .process-media {
+            border-radius: 24px;
+            overflow: hidden;
+            background: #f1ede6;
+            border: 1px solid rgba(255, 255, 255, 0.92);
+            min-height: 290px;
+        }
+
+        .process-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .process-copy {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .home-section-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.75rem, 3vw, 2.5rem);
+            font-weight: 800;
+            letter-spacing: -0.028em;
+            line-height: 1.08;
+            color: var(--ink);
+            margin-bottom: 0.65rem;
+        }
+
+        .home-section-sub {
+            font-size: 0.96rem;
+            line-height: 1.6;
+            color: var(--ink-soft);
+            margin-bottom: 1.55rem;
+            max-width: 520px;
+        }
+
+        .process-steps {
+            display: flex;
+            flex-direction: column;
+            border-top: 1px solid var(--hairline);
+        }
+
+        .process-step {
+            display: grid;
+            grid-template-columns: 34px 1fr;
+            gap: 0.85rem;
+            padding: 1.05rem 0;
+            border-bottom: 1px solid var(--hairline);
+            align-items: start;
+        }
+
+        .process-num {
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            color: var(--ink-muted);
+            padding-top: 0.22rem;
+        }
+
+        .process-step-title {
+            font-family: var(--font-display);
+            font-size: 1.04rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 0.2rem;
+        }
+
+        .process-step-desc {
+            font-size: 0.9rem;
+            line-height: 1.55;
+            color: var(--ink-soft);
+        }
+
+        /* 4. Validated Service Note / Booking Inquiry Form */
+        .home-inquiry-glass {
+            border-radius: 36px;
+            padding: clamp(2rem, 4vw, 3.2rem);
+            display: grid;
+            grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+            gap: clamp(1.8rem, 4vw, 3.5rem);
+            align-items: start;
+        }
+
+        .inquiry-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.42rem;
+        }
+
+        .form-field.full { grid-column: 1 / -1; }
+
+        .form-label {
+            font-family: var(--font-body);
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            color: var(--ink);
+            background: rgba(255, 255, 255, 0.78);
+            border: 1px solid rgba(23, 20, 18, 0.14);
+            border-radius: 12px;
+            padding: 0.72rem 0.9rem;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        .form-textarea { min-height: 86px; resize: vertical; }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            background: #ffffff;
+            border-color: rgba(23, 20, 18, 0.42);
+            box-shadow: 0 0 0 3px rgba(23, 20, 18, 0.06);
+        }
+
+        .form-error {
+            grid-column: 1 / -1;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #9f1239;
+            display: none;
+        }
+
+        .form-error.show { display: block; }
+
+        .form-actions {
+            grid-column: 1 / -1;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.75rem;
+            margin-top: 0.25rem;
+        }
+
+        .form-submit { padding: 0.82rem 1.65rem; font-size: 0.86rem; }
+
+        .inquiry-result {
+            grid-column: 1 / -1;
+            display: none;
+            padding: 1.15rem 1.25rem;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.86);
+            border: 1px solid rgba(23, 20, 18, 0.12);
+            font-size: 0.88rem;
+            line-height: 1.55;
+            color: var(--ink);
+        }
+
+        .inquiry-result.show { display: flex; flex-direction: column; gap: 0.65rem; }
+
+        .inquiry-summary-text {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            white-space: pre-wrap;
+            color: var(--ink-soft);
+            background: rgba(23, 20, 18, 0.035);
+            padding: 0.75rem 0.9rem;
+            border-radius: 10px;
+        }
+
+        .copy-summary-btn {
+            align-self: flex-start;
+            padding: 0.5rem 1rem;
+            font-size: 0.78rem;
+        }
+
+        @media (max-width: 1220px) and (min-width: 1021px) {
+            .showroom-bottom { padding-inline: 2rem; gap: 1rem; }
+            .showroom-specs { gap: 0.75rem; }
+            .showroom-spec { padding-left: 0.75rem; }
+            .showroom-spec:nth-child(4) { display: none; }
+        }
+
+        @media (max-width: 1020px) {
+            .mobile-page-switch { display: flex; }
+            .home-equip-grid,
+            .home-process-glass,
+            .home-inquiry-glass {
+                grid-template-columns: 1fr;
+            }
+            .home-wrapper { padding-top: 2rem; gap: 1.6rem; }
+            .showroom-bottom {
+                grid-template-columns: 1fr;
+                gap: 0.95rem;
+                padding-bottom: 3.1rem;
+            }
+            .showroom-specs {
+                justify-content: flex-start;
+                flex-wrap: wrap;
+                gap: 0.75rem 1.15rem;
+            }
+            .showroom-spec {
+                padding-left: 0.85rem;
+            }
+            .showroom-inspect-btn {
+                margin-left: 0;
+            }
+            .showroom-dots {
+                bottom: 1.05rem;
+            }
+        }
+
         @media (max-width: 720px) {
-            .header { padding: 0.95rem 4%; }
+            .header { padding: 0.95rem 4%; gap: 0.55rem; }
             .contact-btn { padding: 0.56rem 1.05rem; font-size: 0.75rem; }
+            .logo { padding: 0.36rem 0.7rem; font-size: 0.98rem; }
+            .showroom-hero { min-height: 580px; }
+            .showroom-title-layer { padding-top: clamp(5.4rem, 19vh, 8.8rem); padding-bottom: 0; }
+            .showroom-word { font-size: clamp(2.9rem, 15.8vw, 5.2rem); }
+            .showroom-slide[data-slide="injectors"] .showroom-word { font-size: clamp(2.55rem, 14vw, 4.6rem); }
+            .showroom-slide[data-slide="engine"] .showroom-word { font-size: clamp(3.3rem, 18vw, 5.8rem); }
+            .showroom-object-stage { padding-bottom: 24vh; }
+            .showroom-slide[data-slide="throttle"] .showroom-object-wrap { width: min(74vw, 290px); }
+            .showroom-slide[data-slide="injectors"] .showroom-object-wrap,
+            .showroom-slide[data-slide="ignition"] .showroom-object-wrap { width: min(92vw, 390px); }
+            .showroom-slide[data-slide="engine"] .showroom-object-wrap { width: min(86vw, 355px); }
+            .showroom-product-img { max-height: 36vh; }
+            .showroom-reflection img { max-height: 36vh; }
+            .showroom-arrow { width: 38px; height: 48px; }
+            .showroom-arrow.prev { left: 0.25rem; }
+            .showroom-arrow.next { right: 0.25rem; }
+            .showroom-bottom { padding: 1rem 5% 3rem; gap: 0.8rem; }
+            .showroom-spec:nth-child(n+3) { display: none; }
+            .showroom-inspect-btn { width: 100%; justify-content: center; margin-top: 0.2rem; }
+            .inquiry-form { grid-template-columns: 1fr; }
+            .equip-card,
+            .home-process-glass,
+            .home-inquiry-glass { border-radius: 26px; padding: 1.35rem; }
             .hero-stage { padding-bottom: 10.4rem; }
             .hero-drag-unit { width: min(88vw, 370px); }
             .hero-switcher { top: auto; right: 50%; bottom: 6.1rem; transform: translateX(50%); flex-direction: row; gap: 0.85rem; }
@@ -1081,8 +2114,683 @@
         @media (prefers-reduced-motion: reduce) {
             .refract-orb, .marquee-track, .tech-halo { animation: none; }
             .word-inner, .reveal { opacity: 1; transform: none; transition: none; }
+            .showroom-slide.is-active .showroom-crest,
+            .showroom-slide.is-active .showroom-word,
+            .showroom-slide.is-active .showroom-object-wrap,
+            .showroom-slide.is-active .showroom-bottom {
+                animation: none !important;
+                opacity: 1 !important;
+                transform: none !important;
+                clip-path: none !important;
+            }
+        }
+        /* =========================================================
+           MERGED WORKSHOP REPO SECTIONS (Pricing, Team, Gallery, Reviews)
+        ========================================================= */
+        .logo img.brand-logo-img {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+            border-radius: 6px;
+            display: block;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.25rem;
+            align-items: stretch;
+        }
+
+        .pkg-card {
+            border-radius: 26px;
+            padding: 1.75rem 1.65rem;
+            background: rgba(255, 255, 255, 0.68);
+            border: 1px solid rgba(255, 255, 255, 0.94);
+            outline: 1px solid rgba(23, 20, 18, 0.06);
+            display: flex;
+            flex-direction: column;
+            gap: 1.1rem;
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background 0.25s ease;
+        }
+
+        .pkg-card:hover {
+            transform: translateY(-4px);
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .pkg-card.featured {
+            background: rgba(23, 20, 18, 0.9);
+            border-color: rgba(255, 255, 255, 0.16);
+            outline-color: rgba(23, 20, 18, 0.18);
+            color: #ffffff;
+        }
+
+        .pkg-card.featured .pkg-title,
+        .pkg-card.featured .pkg-price,
+        .pkg-card.featured .pkg-list li { color: #ffffff; }
+        .pkg-card.featured .pkg-per { color: rgba(255, 255, 255, 0.68); }
+        .pkg-card.featured .pkg-list li::before { background: rgba(255, 255, 255, 0.7); }
+        .pkg-card.featured .pkg-btn {
+            background: rgba(255, 255, 255, 0.94);
+            color: #171412;
+            border-color: #ffffff;
+        }
+
+        .pkg-title {
+            font-family: var(--font-display);
+            font-size: 1.18rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--ink);
+            line-height: 1.2;
+        }
+
+        .pkg-price-row {
+            display: flex;
+            align-items: baseline;
+            gap: 0.45rem;
+            padding-bottom: 0.95rem;
+            border-bottom: 1px solid var(--hairline);
+        }
+
+        .pkg-card.featured .pkg-price-row { border-bottom-color: rgba(255, 255, 255, 0.16); }
+
+        .pkg-price {
+            font-family: var(--font-mono);
+            font-size: 1.85rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            color: var(--ink);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .pkg-per {
+            font-size: 0.8rem;
+            color: var(--ink-muted);
+        }
+
+        .pkg-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.62rem;
+            flex: 1;
+        }
+
+        .pkg-list li {
+            position: relative;
+            padding-left: 1.05rem;
+            font-size: 0.88rem;
+            line-height: 1.45;
+            color: var(--ink-soft);
+        }
+
+        .pkg-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.52em;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: rgba(23, 20, 18, 0.5);
+        }
+
+        .pkg-btn {
+            width: 100%;
+            padding: 0.72rem 1.2rem;
+            font-size: 0.82rem;
+            justify-content: center;
+        }
+
+        /* Team / Technicians */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.5rem;
+        }
+
+        .tech-member-card {
+            border-radius: 28px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 190px minmax(0, 1fr);
+            background: rgba(255, 255, 255, 0.68);
+            border: 1px solid rgba(255, 255, 255, 0.94);
+            outline: 1px solid rgba(23, 20, 18, 0.06);
+        }
+
+        .tech-member-media {
+            width: 100%;
+            height: 100%;
+            min-height: 220px;
+            background: #e9e4dc;
+            overflow: hidden;
+        }
+
+        .tech-member-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+        }
+
+        .tech-member-body {
+            padding: 1.5rem 1.65rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 0.45rem;
+        }
+
+        .tech-member-name {
+            font-family: var(--font-display);
+            font-size: 1.42rem;
+            font-weight: 800;
+            letter-spacing: -0.024em;
+            color: var(--ink);
+        }
+
+        .tech-member-role {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: var(--ink-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .tech-member-bio {
+            font-size: 0.88rem;
+            line-height: 1.56;
+            color: var(--ink-soft);
+            margin-top: 0.25rem;
+        }
+
+        .tech-member-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.55rem;
+            margin-top: 0.65rem;
+        }
+
+        .tech-call-btn {
+            padding: 0.5rem 0.95rem;
+            font-size: 0.76rem;
+        }
+
+        /* Workshop Gallery Preview */
+        .repo-gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1rem;
+        }
+
+        .repo-gallery-card {
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 4 / 3;
+            background: #e9e4dc;
+            border: 1px solid rgba(255, 255, 255, 0.92);
+            display: block;
+        }
+
+        .repo-gallery-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .repo-gallery-card:hover img { transform: scale(1.05); }
+
+        /* Reviews Grid */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.1rem;
+        }
+
+        .review-card {
+            border-radius: 22px;
+            padding: 1.4rem;
+            background: rgba(255, 255, 255, 0.68);
+            border: 1px solid rgba(255, 255, 255, 0.92);
+            outline: 1px solid rgba(23, 20, 18, 0.06);
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        .review-quote {
+            font-size: 0.9rem;
+            line-height: 1.56;
+            color: var(--ink-soft);
+            flex: 1;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 0.72rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid var(--hairline);
+        }
+
+        .review-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid rgba(23, 20, 18, 0.12);
+            flex-shrink: 0;
+        }
+
+        .review-name {
+            font-family: var(--font-display);
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1.15;
+        }
+
+        .review-src {
+            font-size: 0.72rem;
+            color: var(--ink-muted);
+        }
+
+        .footer-links-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem 1.05rem;
+            margin-top: 0.55rem;
+        }
+
+        .footer-links-row a {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--ink-soft);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links-row a:hover { color: var(--ink); }
+
+        .modal-links-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.55rem;
+            margin-top: 1.1rem;
+        }
+
+        .modal-links-grid a {
+            padding: 0.62rem 0.9rem;
+            font-size: 0.8rem;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        @media (max-width: 1020px) {
+            .pricing-grid,
+            .reviews-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .team-grid { grid-template-columns: 1fr; }
+            .repo-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+
+        @media (max-width: 680px) {
+            .pricing-grid,
+            .reviews-grid,
+            .repo-gallery-grid { grid-template-columns: 1fr; }
+            .tech-member-card { grid-template-columns: 1fr; }
+            .tech-member-media { height: 220px; }
+            .modal-links-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Unified Header Actions & Slide-Over Navigation Drawer (Matches all sub-pages) */
+        .header-actions {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            flex-shrink: 0;
+        }
+        .home-menu-btn {
+            display: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 11px;
+            border: 1px solid rgba(23, 20, 18, 0.14);
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            color: #171412;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+        }
+        .home-menu-btn:hover {
+            background: #ffffff;
+            border-color: rgba(23, 20, 18, 0.28);
+            transform: translateY(-1px);
+        }
+        .header.on-dark .home-menu-btn {
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(255, 255, 255, 0.26);
+            color: #ffffff;
+        }
+        .home-drawer-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 440;
+            background: rgba(23, 20, 18, 0.34);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.24s ease;
+        }
+        .home-drawer-overlay.is-open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .home-drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 460;
+            width: min(360px, 88vw);
+            padding: 20px 22px 28px;
+            background: rgba(252, 250, 246, 0.96);
+            backdrop-filter: blur(28px) saturate(165%);
+            -webkit-backdrop-filter: blur(28px) saturate(165%);
+            border-left: 1px solid rgba(23, 20, 18, 0.09);
+            box-shadow: -20px 0 60px -24px rgba(23, 20, 18, 0.28);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            transform: translateX(100%);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .home-drawer.is-open {
+            transform: translateX(0);
+        }
+        .home-drawer-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 16px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid rgba(23, 20, 18, 0.085);
+        }
+        .home-drawer-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--ink);
+        }
+        .home-drawer-brand img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid rgba(23, 20, 18, 0.14);
+            background: #ffffff;
+        }
+        .home-drawer-close {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            border: 1px solid rgba(23, 20, 18, 0.14);
+            background: #ffffff;
+            color: var(--ink);
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+        }
+        .home-drawer-label {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+            margin: 16px 0 8px;
+            padding: 0 6px;
+        }
+        .home-drawer-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 11px 10px;
+            min-height: 44px;
+            border-radius: 10px;
+            border-bottom: 1px solid rgba(23, 20, 18, 0.05);
+            color: var(--ink-soft);
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-decoration: none;
+        }
+        .home-drawer-link:hover,
+        .home-drawer-link.is-active {
+            background: rgba(23, 20, 18, 0.05);
+            color: var(--ink);
+            font-weight: 600;
+        }
+        .home-drawer-cta {
+            margin-top: 18px;
+            width: 100%;
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: #171412;
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+        }
+        .home-drawer-foot {
+            margin-top: auto;
+            padding-top: 16px;
+            border-top: 1px solid rgba(23, 20, 18, 0.085);
+            font-size: 0.78rem;
+            line-height: 1.55;
+            color: var(--ink-muted);
+        }
+
+        /* Synchronize nav breakpoint with all sub-pages for Mac / Laptop / Tablet / Mobile */
+        @media (max-width: 1240px) and (min-width: 1081px) {
+            .header .nav { gap: 0.15rem; }
+            .header .nav-item { padding: 0.48rem 0.68rem; font-size: 0.8rem; }
+        }
+        @media (max-width: 1080px) {
+            .header .nav { display: none; }
+            .home-menu-btn { display: inline-flex; }
+            .mobile-page-switch { display: none; }
+        }
+        @media (max-width: 480px) {
+            .header .contact-btn { padding: 0.52rem 0.85rem; font-size: 0.76rem; }
+            .home-menu-btn { width: 38px; height: 38px; }
+        }
+        /* =========================================================
+           MOTORSPORT EDITORIAL THEME OVERRIDE (Human-crafted, zero AI fog)
+           Matches every sub-page identically (#f4f2ee concrete, #121316 ink, #d9381e accent)
+        ========================================================= */
+        :root {
+            --ink: #121316;
+            --ink-soft: #3a3c42;
+            --ink-muted: #666870;
+            --hairline: #dedad2;
+            --accent: #d9381e;
+        }
+        html, body {
+            background: #f4f2ee !important;
+            color: #3a3c42 !important;
+        }
+        .bg-canvas, .optic-orb, .noise-overlay { display: none !important; }
+        .tuning-suite-glass.glass-panel,
+        .home-process-glass.glass-panel,
+        .home-inquiry-glass.glass-panel,
+        .intro-glass.glass-panel,
+        .compare-glass.glass-panel {
+            background: #ffffff !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+            border: 1px solid #dedad2 !important;
+            border-radius: 12px !important;
+            box-shadow: 0 12px 32px -22px rgba(18, 19, 22, 0.16) !important;
+        }
+        .pkg-card,
+        .review-card,
+        .tech-member-card,
+        .home-equip-card {
+            background: #faf9f6 !important;
+            border: 1px solid #dedad2 !important;
+            border-radius: 10px !important;
+            box-shadow: none !important;
+        }
+        .pkg-card.featured {
+            background: #121316 !important;
+            border-color: #121316 !important;
+            color: #ffffff !important;
+        }
+        .pkg-card.featured .pkg-title,
+        .pkg-card.featured .pkg-price,
+        .pkg-card.featured .pkg-list li {
+            color: #ffffff !important;
+        }
+        .pkg-card.featured .pkg-per {
+            color: rgba(255, 255, 255, 0.65) !important;
+        }
+        .pkg-card.featured .pkg-btn {
+            background: #d9381e !important;
+            border-color: #d9381e !important;
+            color: #ffffff !important;
+        }
+        .repo-gallery-grid {
+            display: grid !important;
+            grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+            gap: 14px !important;
+        }
+        .repo-gallery-card {
+            border-radius: 8px !important;
+            overflow: hidden !important;
+            border: 1px solid #dedad2 !important;
+            aspect-ratio: 4 / 3 !important;
+        }
+        .home-section-eyebrow {
+            display: inline-block;
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #d9381e;
+            margin-bottom: 8px;
+        }
+        .review-card {
+            position: relative;
+            padding: 22px !important;
+        }
+        .review-card::before {
+            content: '“';
+            display: block;
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: 2.6rem;
+            line-height: 0.75;
+            color: #d9381e;
+            margin-bottom: 10px;
+        }
+        .home-location-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr);
+            gap: clamp(24px, 4vw, 44px);
+            align-items: stretch;
+        }
+        .home-loc-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 20px;
+        }
+        .home-loc-rows {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            border-top: 1px solid #dedad2;
+            padding-top: 18px;
+        }
+        .home-loc-row {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+        .home-loc-label {
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #666870;
+        }
+        .home-loc-val {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #121316;
+            text-decoration: none;
+        }
+        .home-loc-val:hover {
+            color: #d9381e;
+        }
+        .home-loc-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .g-btn.contact-btn,
+        .home-cta-primary {
+            background: #121316 !important;
+            border-color: #121316 !important;
+            color: #ffffff !important;
+        }
+        .g-btn.contact-btn:hover {
+            background: #d9381e !important;
+            border-color: #d9381e !important;
+        }
+        .home-section-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        @media (max-width: 900px) {
+            .home-location-grid {
+                grid-template-columns: 1fr;
+            }
+            .repo-gallery-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            }
+        }
+        @media (max-width: 520px) {
+            .repo-gallery-grid {
+                grid-template-columns: 1fr !important;
+            }
         }
     </style>
+    <link rel="stylesheet" href="/site/notch-shell.css?v=8">
+    <link rel="stylesheet" href="/site/center-flow.css?v=2">
+    <link rel="stylesheet" href="/site/testimonials-orbit.css?v=1">
+    <script src="/site/site-cms-bridge.js?v=2"></script>
+    <script src="/site/center-flow.js?v=2" defer></script>
+    <script src="/site/testimonials-orbit.js?v=1" defer></script>
+    <link rel="manifest" href="/manifest.webmanifest">
+  <script src="/site/analytics-beacon.js" defer></script>
 </head>
 <body>
     <!-- Quiet Pearl & Champagne Optical Refraction Mesh -->
@@ -1097,25 +2805,764 @@
 
     <!-- Crystal Glass Header -->
     <header class="header" id="site-header">
-        <a href="#top" class="logo">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.8" />
-                <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8" />
-                <path d="M12 2.5V6M12 18V21.5M2.5 12H6M18 12H21.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-            </svg>
+        <a href="#home" class="logo" data-go-page="home">
+            <img class="brand-logo-img" src="/logo-3d-nav.png" alt="Shehzad Auto Tuning logo">
             <span>Shehzad</span>
         </a>
         <nav class="nav" aria-label="Primary navigation">
-            <a href="#top" class="nav-item active" data-nav="top">3D Stage</a>
-            <a href="#injector-details" class="nav-item" data-nav="injector">Injector Machine</a>
-            <a href="#scanner-details" class="nav-item" data-nav="scanner">Diagnostic Scanner</a>
-            <a href="#compare" class="nav-item" data-nav="compare">Compare</a>
+            <a href="#home" class="nav-item active" data-nav="home" data-go-page="home">Home</a>
+            <a href="#technologies" class="nav-item" data-nav="top" data-go-page="tech">Technology</a>
+            <a href="/services/" class="nav-item">Services</a>
+            <a href="/pricing/" class="nav-item">Pricing</a>
+            <a href="/work/" class="nav-item">Gallery</a>
+            <a href="/about/" class="nav-item">About</a>
+            <a href="/contact/" class="nav-item">Contact</a>
         </nav>
-        <button class="g-btn contact-btn magnetic" id="open-workshop-btn" type="button">
-            <span>Workshop Info</span>
-        </button>
+        <div class="header-actions">
+            <a href="/book-appointment" class="g-btn contact-btn">
+                <span>Book Now</span>
+            </a>
+            <button type="button" class="home-menu-btn" id="home-menu-open" aria-label="Open navigation menu" aria-controls="home-drawer" aria-expanded="false">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="M4 7h16M4 12h16M4 17h16"/>
+                </svg>
+            </button>
+        </div>
     </header>
 
+    <!-- Slide-Over Navigation Drawer for Mobile & Tablet -->
+    <div class="home-drawer-overlay" id="home-drawer-overlay"></div>
+    <aside class="home-drawer" id="home-drawer" role="dialog" aria-modal="true" aria-label="Site menu" aria-hidden="true">
+        <div class="home-drawer-head">
+            <div class="home-drawer-brand">
+                <img src="/logo-3d-nav.png" alt="Shehzad Auto Tuning logo">
+                <span>Shehzad</span>
+            </div>
+            <button type="button" class="home-drawer-close" id="home-menu-close" aria-label="Close navigation menu">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="M18 6 6 18M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+        <div class="home-drawer-label">Navigation</div>
+        <a class="home-drawer-link is-active" href="#home" data-go-page="home" data-drawer-close>Home</a>
+        <a class="home-drawer-link" href="#technologies" data-go-page="tech" data-drawer-close>Technology</a>
+        <a class="home-drawer-link" href="/services/">Services</a>
+        <a class="home-drawer-link" href="/pricing/">Pricing</a>
+        <a class="home-drawer-link" href="/work/">Gallery</a>
+        <a class="home-drawer-link" href="/about/">About</a>
+        <a class="home-drawer-link" href="/contact/">Contact</a>
+        <div class="home-drawer-label">Direct</div>
+        <a class="home-drawer-link" href="tel:03059386182">0305-9386182 (Shehzad)</a>
+        <a class="home-drawer-link" href="tel:03459387412">0345-9387412 (Asif)</a>
+        <a class="home-drawer-link" href="https://wa.me/923059386182" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a class="home-drawer-link" href="mailto:shehzadautotuningworkshop@gmail.com">Email Us</a>
+        <a class="home-drawer-cta" href="/book-appointment">Book an Appointment</a>
+        <div class="home-drawer-foot">
+            Daily · 9:30 AM–7:00 PM<br>
+            Tool Plaza, Peshawar Ring Rd., near Al Haj Sher Tower, Hayatabad, Peshawar
+        </div>
+    </aside>
+
+    <!-- =========================================================
+         PAGE 1: HOME PAGE
+    ========================================================= -->
+    <div class="page-view active-page" id="page-home">
+        <!-- Full-Bleed Photorealistic Showroom Hero Slider (Exact Video Reference) -->
+        <section class="showroom-hero" id="home-showroom" aria-label="Full Engine Tuning Showroom">
+            <!-- Slide 1: Throttle Body (Pearl-White Daylight Gallery — 911 GT3 tone) -->
+            <div class="showroom-slide is-active enter-initial reveal-ready" data-slide="throttle" data-theme="light" aria-hidden="false">
+                <div class="showroom-bg">
+                    <img class="showroom-bg-img" src="/src/assets/images/showroom_bg_pearl_gallery_1798143857698.jpg" alt="" aria-hidden="true">
+                    <div class="showroom-bg-vignette"></div>
+                </div>
+
+                <div class="showroom-title-layer">
+                    <svg class="showroom-crest" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                        <circle cx="24" cy="24" r="15" stroke="currentColor" stroke-width="1.8"/>
+                        <circle cx="24" cy="24" r="9.5" stroke="currentColor" stroke-width="1.3" stroke-dasharray="3 2.5"/>
+                        <path d="M10 24H38M24 20.5V27.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <h1 class="showroom-word">THROTTLE</h1>
+                </div>
+
+                <div class="showroom-object-stage">
+                    <div class="showroom-object-wrap">
+                        <img
+                            class="showroom-product-img"
+                            src="/src/assets/images/cutout_throttle.webp"
+                            alt="CNC aluminum electronic throttle body with brass butterfly valve"
+                            draggable="false"
+                        >
+                        <div class="showroom-contact-shadow"></div>
+                        <div class="showroom-reflection" aria-hidden="true">
+                            <img src="/src/assets/images/cutout_throttle.webp" alt="" draggable="false">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="showroom-bottom">
+                    <div>
+                        <div class="showroom-meta-title">Throttle Body Service</div>
+                        <div class="showroom-meta-sub">Airflow intake cleaning, carbon removal &amp; smooth idle reset</div>
+                    </div>
+                    <div></div>
+                    <div class="showroom-specs">
+                        <div class="showroom-spec">
+                            <span class="showroom-spec-val">Air Intake</span>
+                            <span class="showroom-spec-label">Carbon Clean</span>
+                        </div>
+                        <div class="showroom-spec">
+                            <span class="showroom-spec-val">Butterfly</span>
+                            <span class="showroom-spec-label">Valve Check</span>
+                        </div>
+                        <div class="showroom-spec">
+                            <span class="showroom-spec-val">Sensor</span>
+                            <span class="showroom-spec-label">Idle Relearn</span>
+                        </div>
+                        <div class="showroom-spec">
+                            <span class="showroom-spec-val">Response</span>
+                            <span class="showroom-spec-label">Smoothness</span>
+                        </div>
+                        <button type="button" class="g-btn contact-btn showroom-inspect-btn" data-go-page="tech">
+                            <span>Technology</span>
+                            <svg class="btn-arrow-up" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M7 17L17 7M7 7h10v10"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2: Fuel Injectors (Warm Champagne-Cream Room — 296 GTB tone) -->
+            <div class="showroom-slide" data-slide="injectors" data-theme="cream" aria-hidden="true">
+                <div class="showroom-bg">
+                    <img class="showroom-bg-img" src="/src/assets/images/showroom_bg_warm_cream_1798143858561.jpg" alt="" aria-hidden="true">
+                    <div class="showroom-bg-vignette"></div>
+                </div>
+
+                <div class="showroom-title-layer">
+                    <svg class="showroom-crest" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                        <path d="M24 6L38 14V28C38 35.5 31.8 40.8 24 43C16.2 40.8 10 35.5 10 28V14L24 6Z" stroke="currentColor" stroke-width="1.8"/>
+                        <path d="M24 14V26M19 31L24 26L29 31M16 34.5L24 26L32 34.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <h2 class="showroom-word">INJECTORS</h2>
+                </div>
+
+                <div class="showroom-object-stage">
+                    <div class="showroom-object-wrap">
+                        <img
+                            class="showroom-product-img"
+                            src="/src/assets/images/cutout_injectors.webp"
+                            alt="Four high-precision fuel injectors mounted on a billet stainless fuel rail"
+                            draggable="false"
+                        >
+                        <div class="showroom-contact-shadow"></div>
+                        <div class="showroom-reflection" aria-hidden="true">
+                            <img src="/src/assets/images/cutout_injectors.webp" alt="" draggable="false">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="showroom-bottom">
+                    <div>
+                        <div class="showroom-meta-title">Fuel Injector Tuning</div>
+                        <div class="showroom-meta-sub">Ultrasonic deep cleaning, 4-cylinder spray match &amp; leak check</div>
+                    </div>
+                    <div></div>
+                    <div class="showroom-specs">
+                        <div class="showroom-spec">
+                            <span class="showroom-spec-val">Ultrasonic</span>
+                            <span class="showroom-spec-label">Cleaning Basin</span>
+                        </div>
+                        <div class="showroom-spec">
+                            <span class="showroom-spec-val">4-Cylinder</span>
+                            <span class="showroom-spec-label">Spray Match</span>
+                        </div>
+                        <div class="showroom-spec">
+                            <span class="showroom-spec-val">Pressure</span>
+                            <span class="showroom-spec-label">Leak Test</span>
+                        </div>
+                        <div class="showroom-spec">
+                            <span class="showroom-spec-val">Flow Rate</span>
+                            <span class="showroom-spec-label">Balance</span>
+                        </div>
+                        <button type="button" class="g-btn contact-btn showroom-inspect-btn" data-open-machine="injector">
+                            <span>Inspect 3D</span>
+                            <svg class="btn-arrow-up" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M7 17L17 7M7 7h10v10"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3: Spark Plugs & Ignition (Dark Ribbed Glass Showroom — Chiron tone) -->
+            <div class="showroom-slide" data-slide="ignition" data-theme="dark" aria-hidden="true">
+                <div class="showroom-bg">
+                    <img class="showroom-bg-img" src="/src/assets/images/showroom_bg_dark_glass_1798143859045.jpg" alt="" aria-hidden="true">
+                    <div class="showroom-bg-vignette"></div>
+                </div>
+
+                <div class="showroom-title-layer">
+                    <svg class="showroom-crest" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                        <path d="M26.5 7L14 26H24L21.5 41L34 22H24L26.5 7Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+                    </svg>
+                    <h2 class="showroom-word">IGNITION</h2>
+                </div>
+
+                <div class="showroom-object-stage">
+                    <div class="showroom-object-wrap">
+                        <img
+                            class="showroom-product-img"
+                            src="/src/assets/images/cutout_sparkplugs.webp"
+                            alt="Four dark ceramic and copper-bronze iridium performance spark plugs"
+                            draggable="false"
+                        >
+                        <div class="showroom-contact-shadow"></div>
+                        <div class="showroom-reflection" aria-hidden="true">
+                            <img src="/src/assets/images/cutout_sparkplugs.webp" alt="" draggable="false">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="showroom-bottom">
+                    <div>
+                        <div class="showroom-meta-title">Spark Plugs &amp; Ignition</div>
+                        <div class="showroom-meta-sub">Iridium plug testing, electrode gap inspection &amp; coil check</div>
+                    </div>
+                    <div></div>
+                    <div class="showroom-specs">
+                        <div class="showroom-spec">
+                            <span class="showroom-spec-val">Spark Plug</span>
+                            <span class="showroom-spec-label">Bench Test</span>
+                        </div>
+                        <div class="showroom-spec">
+                            <span class="showroom-spec-val">Electrode</span>
+                            <span class="showroom-spec-label">Gap Check</span>
+                        </div>
+                        <div class="showroom-spec">
+                            <span class="showroom-spec-val">Ignition</span>
+                            <span class="showroom-spec-label">Coil Inspect</span>
+                        </div>
+                        <div class="showroom-spec">
+                            <span class="showroom-spec-val">Combustion</span>
+                            <span class="showroom-spec-label">Clean Firing</span>
+                        </div>
+                        <button type="button" class="g-btn contact-btn showroom-inspect-btn" data-open-machine="injector">
+                            <span>Inspect 3D</span>
+                            <svg class="btn-arrow-up" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M7 17L17 7M7 7h10v10"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 4: Full Engine & Tappets (Satin Motorsport Studio) -->
+            <div class="showroom-slide" data-slide="engine" data-theme="light" aria-hidden="true">
+                <div class="showroom-bg">
+                    <img class="showroom-bg-img" src="/src/assets/images/showroom_bg_satin_studio_1798143858236.jpg" alt="" aria-hidden="true">
+                    <div class="showroom-bg-vignette"></div>
+                </div>
+
+                <div class="showroom-title-layer">
+                    <svg class="showroom-crest" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                        <rect x="9" y="13" width="30" height="22" rx="4" stroke="currentColor" stroke-width="1.8"/>
+                        <path d="M15 24H19L22 18L26 30L29 22L33 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <h2 class="showroom-word">ENGINE</h2>
+                </div>
+
+                <div class="showroom-object-stage">
+                    <div class="showroom-object-wrap">
+                        <img
+                            class="showroom-product-img"
+                            src="/src/assets/images/cutout_engine.webp"
+                            alt="DOHC aluminum engine cylinder head with camshafts, valve springs and tappets"
+                            draggable="false"
+                        >
+                        <div class="showroom-contact-shadow"></div>
+                        <div class="showroom-reflection" aria-hidden="true">
+                            <img src="/src/assets/images/cutout_engine.webp" alt="" draggable="false">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="showroom-bottom">
+                    <div>
+                        <div class="showroom-meta-title">Full Engine &amp; Tappet Tuning</div>
+                        <div class="showroom-meta-sub">Valve clearance setting, camshaft inspection &amp; live OBD scan</div>
+                    </div>
+                    <div></div>
+                    <div class="showroom-specs">
+                        <div class="showroom-spec">
+                            <span class="showroom-spec-val">Tappets</span>
+                            <span class="showroom-spec-label">Valve Clearance</span>
+                        </div>
+                        <div class="showroom-spec">
+                            <span class="showroom-spec-val">Cam &amp; Valve</span>
+                            <span class="showroom-spec-label">Timing Check</span>
+                        </div>
+                        <div class="showroom-spec">
+                            <span class="showroom-spec-val">OBD Live</span>
+                            <span class="showroom-spec-label">Diagnostics</span>
+                        </div>
+                        <div class="showroom-spec">
+                            <span class="showroom-spec-val">Post-Service</span>
+                            <span class="showroom-spec-label">Verification</span>
+                        </div>
+                        <button type="button" class="g-btn contact-btn showroom-inspect-btn" data-open-machine="scanner">
+                            <span>Inspect 3D</span>
+                            <svg class="btn-arrow-up" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M7 17L17 7M7 7h10v10"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Edge Chevrons -->
+            <button type="button" class="showroom-arrow prev" id="showroom-prev" aria-label="Previous tuning item">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15 18L9 12L15 6"/>
+                </svg>
+            </button>
+            <button type="button" class="showroom-arrow next" id="showroom-next" aria-label="Next tuning item">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 18L15 12L9 6"/>
+                </svg>
+            </button>
+
+            <!-- Center Dots -->
+            <div class="showroom-dots" role="tablist" aria-label="Select tuning slide">
+                <button type="button" class="showroom-dot is-active" data-slide-to="0" aria-label="Throttle Body" aria-selected="true"></button>
+                <button type="button" class="showroom-dot" data-slide-to="1" aria-label="Fuel Injectors" aria-selected="false"></button>
+                <button type="button" class="showroom-dot" data-slide-to="2" aria-label="Spark Plugs &amp; Ignition" aria-selected="false"></button>
+                <button type="button" class="showroom-dot" data-slide-to="3" aria-label="Full Engine &amp; Tappets" aria-selected="false"></button>
+            </div>
+        </section>
+
+        <div class="home-wrapper">
+            <!-- Full Engine Tuning Scope Checklist -->
+            <section class="tuning-suite-glass glass-panel" aria-label="Full Engine Tuning Services">
+                <div class="tuning-suite-head">
+                    <div>
+                        <span class="home-section-eyebrow">01. Services</span>
+                        <h2 class="home-section-title">Complete Engine Tuning</h2>
+                        <p class="home-section-sub" style="margin-bottom:0;">Six core mechanical and electronic checks covered in a full tune-up.</p>
+                    </div>
+                    <a href="/services/" class="g-btn home-cta-secondary">
+                        <span>All Services →</span>
+                    </a>
+                </div>
+                <div class="tuning-grid">
+                    <div class="tuning-item">
+                        <div class="tuning-item-num">01</div>
+                        <div class="tuning-item-title">Throttle Body Cleaning</div>
+                        <p class="tuning-item-desc">Carbon buildup removal, butterfly valve inspection, and smooth idle stabilization.</p>
+                    </div>
+                    <div class="tuning-item">
+                        <div class="tuning-item-num">02</div>
+                        <div class="tuning-item-title">Fuel Injector Service</div>
+                        <p class="tuning-item-desc">Ultrasonic cleaning basin, four-cylinder spray comparison, and leak pressure check.</p>
+                    </div>
+                    <div class="tuning-item">
+                        <div class="tuning-item-num">03</div>
+                        <div class="tuning-item-title">Spark Plugs &amp; Coils</div>
+                        <p class="tuning-item-desc">Bench spark check, electrode wear inspection, gap verification, and ignition coil testing.</p>
+                    </div>
+                    <div class="tuning-item">
+                        <div class="tuning-item-num">04</div>
+                        <div class="tuning-item-title">Tappet &amp; Valve Adjustment</div>
+                        <p class="tuning-item-desc">Valve clearance adjustment for quieter valvetrain operation and smoother breathing.</p>
+                    </div>
+                    <div class="tuning-item">
+                        <div class="tuning-item-num">05</div>
+                        <div class="tuning-item-title">Computerized OBD Diagnostics</div>
+                        <p class="tuning-item-desc">Fault code reading and clearing with live sensor waveforms across engine modules.</p>
+                    </div>
+                    <div class="tuning-item">
+                        <div class="tuning-item-num">06</div>
+                        <div class="tuning-item-title">Air Filter &amp; Intake Check</div>
+                        <p class="tuning-item-desc">Inspecting air intake ducts, filters, vacuum seals, and sensor seating before road check.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Interactive Center Flow Hub -->
+            <section class="tuning-suite-glass glass-panel" id="home-flow" aria-label="Workshop Hub">
+                <div class="tuning-suite-head">
+                    <div>
+                        <span class="home-section-eyebrow">Full &amp; Custom Tuning Hub</span>
+                        <h2 class="home-section-title">Everything Connected in One Bay</h2>
+                        <p class="home-section-sub" style="margin-bottom:0;">Select any station to trace how diagnostics, ultrasonic cleaning, full tuning, and custom tuning connect together.</p>
+                    </div>
+                    <a href="/book-appointment" class="g-btn home-cta-secondary">
+                        <span>Book a Visit →</span>
+                    </a>
+                </div>
+                <div id="satw-center-flow" aria-label="Interactive workshop hub connections"></div>
+            </section>
+
+            <!-- Two Workshop Equipment Cards (Direct links into 3D Showcase) -->
+            <section class="home-equip-grid" aria-label="Workshop technologies">
+                <button type="button" class="equip-card glass-panel" data-open-machine="injector">
+                    <div class="equip-media">
+                        <img
+                            src="/src/assets/images/inj_spin_7.webp?v=2"
+                            alt="Injector and Spark Plug Cleaning and Testing Machine"
+                            loading="lazy"
+                        >
+                    </div>
+                    <div>
+                        <h2 class="equip-title">Injector &amp; Spark Plug Cleaning and Testing Machine</h2>
+                        <p class="equip-desc">Ultrasonic cleaning basin, four graduated glass test cylinders for spray comparison, analog pressure leak check, and a dedicated spark plug bay.</p>
+                        <span class="equip-link">Inspect in 3D Stage <span aria-hidden="true">→</span></span>
+                    </div>
+                </button>
+
+                <button type="button" class="equip-card glass-panel" data-open-machine="scanner">
+                    <div class="equip-media">
+                        <img
+                            src="/src/assets/images/scan_spin_7.webp?v=2"
+                            alt="Professional Automotive Diagnostic Scanner"
+                            loading="lazy"
+                        >
+                    </div>
+                    <div>
+                        <h2 class="equip-title">Professional Automotive Diagnostic Scanner</h2>
+                        <p class="equip-desc">Ruggedized diagnostic tablet for reading and clearing trouble codes, scanning accessible vehicle modules, and watching live sensor waveforms.</p>
+                        <span class="equip-link">Inspect in 3D Stage <span aria-hidden="true">→</span></span>
+                    </div>
+                </button>
+            </section>
+
+            <!-- Macro Bench Photo + 3-Step Workflow -->
+            <section class="home-process-glass glass-panel">
+                <div class="process-media">
+                    <img
+                        src="/src/assets/images/home_injector_service_1798143012575.jpg"
+                        alt="Clean automotive fuel injectors and spark plugs arranged on a white tray"
+                        loading="lazy"
+                        referrerpolicy="no-referrer"
+                    >
+                </div>
+                <div class="process-copy">
+                    <span class="home-section-eyebrow">02. Technology</span>
+                    <h2 class="home-section-title">How We Service Fuel &amp; Ignition</h2>
+                    <p class="home-section-sub">Electronic scanning and benchtop hardware testing from intake through final check.</p>
+                    <div class="process-steps">
+                        <div class="process-step">
+                            <span class="process-num">01</span>
+                            <div>
+                                <div class="process-step-title">Scan &amp; Identify Faults</div>
+                                <p class="process-step-desc">Connect the diagnostic scanner to check stored fault codes and observe live sensor parameters.</p>
+                            </div>
+                        </div>
+                        <div class="process-step">
+                            <span class="process-num">02</span>
+                            <div>
+                                <div class="process-step-title">Clean &amp; Bench Test</div>
+                                <p class="process-step-desc">Clean injectors in the ultrasonic basin, compare spray patterns across four glass cylinders, and check spark plugs under the shield.</p>
+                            </div>
+                        </div>
+                        <div class="process-step">
+                            <span class="process-num">03</span>
+                            <div>
+                                <div class="process-step-title">Verify After Service</div>
+                                <p class="process-step-desc">Run a post-service electronic scan to clear resolved codes and confirm clean engine readings.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Validated Client-Side Service Note Builder -->
+            <section class="home-inquiry-glass glass-panel" id="home-service-form">
+                <div>
+                    <h2 class="home-section-title">Prepare a Service Visit Note</h2>
+                    <p class="home-section-sub">Write down your vehicle and service details before visiting so you can copy a clean summary to share at the workshop.</p>
+                </div>
+                <form class="inquiry-form" id="service-inquiry-form" novalidate>
+                    <div class="form-field">
+                        <label class="form-label" for="inq-name">Your Name</label>
+                        <input class="form-input" id="inq-name" type="text" placeholder="e.g. Ali Raza" required>
+                    </div>
+                    <div class="form-field">
+                        <label class="form-label" for="inq-vehicle">Vehicle Make &amp; Model</label>
+                        <input class="form-input" id="inq-vehicle" type="text" placeholder="e.g. Honda Civic 2018" required>
+                    </div>
+                    <div class="form-field full">
+                        <label class="form-label" for="inq-service">Service Needed</label>
+                        <select class="form-select" id="inq-service">
+                            <option value="Full Engine Tuning (Throttle, Injectors, Plugs, Tappets & Scan)">Full Engine Tuning (Throttle, Injectors, Plugs, Tappets &amp; Scan)</option>
+                            <option value="Throttle Body Cleaning & Idle Relearn">Throttle Body Cleaning &amp; Idle Relearn</option>
+                            <option value="Injector Cleaning & Testing">Injector Cleaning &amp; Testing</option>
+                            <option value="Spark Plug & Ignition Check">Spark Plug &amp; Ignition Check</option>
+                            <option value="Tappet / Valve Clearance Adjustment">Tappet / Valve Clearance Adjustment</option>
+                            <option value="Computerized Diagnostics">Computerized Diagnostics</option>
+                        </select>
+                    </div>
+                    <div class="form-field full">
+                        <label class="form-label" for="inq-notes">Issue / Notes (Optional)</label>
+                        <textarea class="form-textarea" id="inq-notes" placeholder="Describe misfire, rough idle, warning light, or fuel economy concern..."></textarea>
+                    </div>
+                    <div class="form-error" id="inq-error" role="alert">Please enter both your name and vehicle make/model.</div>
+                    <div class="form-actions">
+                        <button type="submit" class="g-btn contact-btn form-submit">
+                            <span>Create Service Summary</span>
+                        </button>
+                    </div>
+                    <div class="inquiry-result" id="inq-result" aria-live="polite">
+                        <strong>Service summary ready to share at Shehzad Auto Tuning Workshop:</strong>
+                        <div class="inquiry-summary-text" id="inq-summary-text"></div>
+                        <button type="button" class="g-btn copy-summary-btn" id="copy-summary-btn">
+                            <span id="copy-summary-label">Copy Summary</span>
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Merged Repo Section: 7-Step Packages & Pricing -->
+            <section class="tuning-suite-glass glass-panel" id="home-pricing" aria-label="Service Packages and Pricing">
+                <div class="tuning-suite-head">
+                    <div>
+                        <span class="home-section-eyebrow">03. Pricing</span>
+                        <h2 class="home-section-title">Packages &amp; Pricing</h2>
+                        <p class="home-section-sub" style="margin-bottom:0;">Clear upfront rates with pre-inspection check and final computer scan.</p>
+                    </div>
+                    <a href="/pricing/" class="g-btn home-cta-secondary">
+                        <span>All Pricing Details</span>
+                    </a>
+                </div>
+                <div class="pricing-grid">
+                    <div class="pkg-card">
+                        <div>
+                            <div class="pkg-title">Basic Computer Scan</div>
+                        </div>
+                        <div class="pkg-price-row">
+                            <span class="pkg-price">Rs. 1,000</span>
+                            <span class="pkg-per">/ inspection</span>
+                        </div>
+                        <ul class="pkg-list">
+                            <li>Full OBD-II ECU system scan</li>
+                            <li>Fault code reading &amp; erase</li>
+                            <li>Check-engine light diagnosis</li>
+                            <li>Live sensor reading review</li>
+                        </ul>
+                        <a href="/book/" class="g-btn pkg-btn">Book Scan</a>
+                    </div>
+
+                    <div class="pkg-card">
+                        <div>
+                            <div class="pkg-title">Complete EFI &amp; Throttle Service</div>
+                        </div>
+                        <div class="pkg-price-row">
+                            <span class="pkg-price">Rs. 2,500</span>
+                            <span class="pkg-per">/ vehicle</span>
+                        </div>
+                        <ul class="pkg-list">
+                            <li>Includes Basic Computer Scan</li>
+                            <li>Ultrasonic fuel injector cleaning</li>
+                            <li>Throttle body cleaning</li>
+                            <li>MAF &amp; MAP sensor cleaning</li>
+                            <li>Idle RPM computer reset</li>
+                        </ul>
+                        <a href="/book/" class="g-btn pkg-btn">Book EFI Service</a>
+                    </div>
+
+                    <div class="pkg-card featured">
+                        <div>
+                            <div class="pkg-title">7-Step Signature Master Package</div>
+                        </div>
+                        <div class="pkg-price-row">
+                            <span class="pkg-price">Rs. 4,000</span>
+                            <span class="pkg-per">/ full service</span>
+                        </div>
+                        <ul class="pkg-list">
+                            <li>Complete EFI &amp; throttle service</li>
+                            <li>Spark plugs inspect, clean &amp; re-gap</li>
+                            <li>Catalytic converter cleaning</li>
+                            <li>Fuel pressure &amp; pump check</li>
+                            <li>Road test by Shehzad</li>
+                        </ul>
+                        <a href="/book/" class="g-btn contact-btn pkg-btn">Book Master Package</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Merged Repo Section: Meet the Technicians -->
+            <section class="tuning-suite-glass glass-panel" aria-label="Workshop Technicians">
+                <div class="tuning-suite-head">
+                    <div>
+                        <span class="home-section-eyebrow">04. Specialists</span>
+                        <h2 class="home-section-title">Workshop Specialists</h2>
+                        <p class="home-section-sub" style="margin-bottom:0;">Speak directly with the technicians who work on your car — clear quotes before we start.</p>
+                    </div>
+                    <a href="/about/" class="g-btn home-cta-secondary">
+                        <span>About Workshop</span>
+                    </a>
+                </div>
+                <div class="team-grid">
+                    <div class="tech-member-card">
+                        <div class="tech-member-media">
+                            <img src="/imgs/tech1.jpg" alt="Shehzad - Lead Diagnostician" loading="lazy">
+                        </div>
+                        <div class="tech-member-body">
+                            <div class="tech-member-role">Lead Diagnostician</div>
+                            <div class="tech-member-name">Shehzad</div>
+                            <p class="tech-member-bio">Specializing in Japanese JDM &amp; Hybrid EFI systems, ECU communication, fuel trim recovery, and intermittent faults.</p>
+                            <div class="tech-member-actions">
+                                <a href="tel:03059386182" class="g-btn contact-btn tech-call-btn">0305-9386182</a>
+                                <a href="https://wa.me/923059386182" target="_blank" rel="noopener noreferrer" class="g-btn tech-call-btn">WhatsApp</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tech-member-card">
+                        <div class="tech-member-media">
+                            <img src="/imgs/tech2.jpg" alt="Asif - Mechanical Tuner" loading="lazy">
+                        </div>
+                        <div class="tech-member-body">
+                            <div class="tech-member-role">Mechanical Tuner</div>
+                            <div class="tech-member-name">Asif</div>
+                            <p class="tech-member-bio">Specialist in throttle assemblies, intake manifold cleaning, spark plug gap setting, and valve tuning.</p>
+                            <div class="tech-member-actions">
+                                <a href="tel:03459387412" class="g-btn contact-btn tech-call-btn">0345-9387412</a>
+                                <a href="https://wa.me/923459387412" target="_blank" rel="noopener noreferrer" class="g-btn tech-call-btn">WhatsApp</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Merged Repo Section: Workshop Gallery Preview -->
+            <section class="tuning-suite-glass glass-panel" aria-label="Workshop Gallery Preview">
+                <div class="tuning-suite-head">
+                    <div>
+                        <span class="home-section-eyebrow">05. Gallery</span>
+                        <h2 class="home-section-title">Inside the Workshop</h2>
+                        <p class="home-section-sub" style="margin-bottom:0;">Photos from our tuning bay in Hayatabad, Peshawar.</p>
+                    </div>
+                    <a href="/work/" class="g-btn home-cta-secondary">
+                        <span>View Full Gallery</span>
+                    </a>
+                </div>
+                <div class="repo-gallery-grid">
+                    <a href="/work/" class="repo-gallery-card"><img src="/imgs/car.jpg" alt="Workshop vehicle" loading="lazy"></a>
+                    <a href="/work/" class="repo-gallery-card"><img src="/imgs/hero.jpg" alt="Shehzad Auto Tuning bay" loading="lazy"></a>
+                    <a href="/work/" class="repo-gallery-card"><img src="/imgs/tech1.jpg" alt="Diagnostic specialist Shehzad" loading="lazy"></a>
+                    <a href="/work/" class="repo-gallery-card"><img src="/imgs/tech2.jpg" alt="Mechanical tuner Asif" loading="lazy"></a>
+                </div>
+            </section>
+
+            <!-- Testimonials (Inside Landing Page — not in top menu) -->
+            <section class="tuning-suite-glass glass-panel" id="home-testimonials" aria-label="Customer Testimonials">
+                <div class="tuning-suite-head">
+                    <div>
+                        <span class="home-section-eyebrow">06. Testimonials</span>
+                        <h2 class="home-section-title">What Drivers Say</h2>
+                        <p class="home-section-sub" style="margin-bottom:0;">Feedback from drivers who brought their cars to our Peshawar bay.</p>
+                    </div>
+                    <a href="https://maps.app.goo.gl/RnmqTyRBX7smSXh58" target="_blank" rel="noopener noreferrer" class="g-btn home-cta-secondary">
+                        <span>Read on Google Maps ↗</span>
+                    </a>
+                </div>
+                <div id="satw-testimonials-orbit" aria-label="Orbiting customer testimonials spotlight"></div>
+            </section>
+
+            <!-- 07. Location, Live Smooth 3D Map & Direct Contact -->
+            <section class="tuning-suite-glass glass-panel" id="home-location" aria-label="Workshop Location and Contact">
+                <div class="tuning-suite-head">
+                    <div>
+                        <span class="home-section-eyebrow">07. Location &amp; Contact</span>
+                        <h2 class="home-section-title">Visit the Workshop</h2>
+                        <p class="home-section-sub" style="margin-bottom:0;">Find our tuning bay in Hayatabad, Peshawar — drag to explore or tap for directions.</p>
+                    </div>
+                    <div class="home-section-actions">
+                        <a href="/contact/" class="g-btn home-cta-secondary"><span>Contact Page</span></a>
+                        <a href="/book/" class="g-btn contact-btn"><span>Book Appointment</span></a>
+                    </div>
+                </div>
+                <div class="home-location-grid">
+                    <div class="home-loc-info">
+                        <div>
+                            <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
+                                <img src="/logo-3d-nav.png" alt="Shehzad Auto Tuning Workshop 3D emblem" style="width:58px;height:auto;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(18,19,22,0.22));">
+                                <div>
+                                    <div style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:1.18rem;color:#121316;">Shehzad Auto Tuning Workshop</div>
+                                    <div style="font-size:0.84rem;color:#666870;">Hayatabad · Peshawar</div>
+                                </div>
+                            </div>
+                            <div class="home-loc-rows">
+                                <div class="home-loc-row">
+                                    <span class="home-loc-label">Address</span>
+                                    <span class="home-loc-val">Tool Plaza, Peshawar Ring Rd., near Al Haj Sher Tower, Hayatabad, Peshawar</span>
+                                </div>
+                                <div class="home-loc-row">
+                                    <span class="home-loc-label">Hours</span>
+                                    <span class="home-loc-val">Daily · 9:30 AM – 7:00 PM</span>
+                                </div>
+                                <div class="home-loc-row">
+                                    <span class="home-loc-label">Direct Technicians</span>
+                                    <span class="home-loc-val">
+                                        <a href="tel:03059386182" style="color:inherit;text-decoration:none;">Shehzad: 0305-9386182</a>
+                                        &nbsp;·&nbsp;
+                                        <a href="tel:03459387412" style="color:inherit;text-decoration:none;">Asif: 0345-9387412</a>
+                                    </span>
+                                </div>
+                                <div class="home-loc-row">
+                                    <span class="home-loc-label">Email</span>
+                                    <a href="mailto:shehzadautotuningworkshop@gmail.com" class="home-loc-val">shehzadautotuningworkshop@gmail.com</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="home-loc-actions">
+                            <a href="https://maps.app.goo.gl/RnmqTyRBX7smSXh58" target="_blank" rel="noopener noreferrer" class="g-btn contact-btn">Open Google Maps ↗</a>
+                            <a href="https://wa.me/923059386182" target="_blank" rel="noopener noreferrer" class="g-btn home-cta-secondary">WhatsApp Shehzad</a>
+                            <a href="tel:03059386182" class="g-btn home-cta-secondary">Call Now</a>
+                        </div>
+                    </div>
+                    <div class="satw-map-frame" data-satw-3d-map aria-label="Interactive 3D map of Shehzad Auto Tuning Workshop"></div>
+                </div>
+            </section>
+
+            <!-- Merged Full Footer -->
+            <footer class="footer-glass glass-panel">
+                <div>
+                    <div class="footer-brand">Shehzad Auto Tuning Workshop</div>
+                    <div class="footer-note">Tool Plaza, Peshawar Ring Rd., near Al Haj Sher Tower, Hayatabad, Peshawar · Daily 9:30 AM–7:00 PM</div>
+                    <div class="footer-note" style="margin-top:0.25rem;">Shehzad: 0305-9386182 · Asif: 0345-9387412 · shehzadautotuningworkshop@gmail.com</div>
+                    <div class="footer-links-row">
+                        <a href="/about/">About</a>
+                        <a href="/services/">Services</a>
+                        <a href="/technology/">Technology</a>
+                        <a href="/pricing/">Pricing</a>
+                        <a href="/work/">Gallery</a>
+                        <a href="/faq/">FAQ</a>
+                        <a href="/contact/">Contact</a>
+                        <a href="/book/">Book Appointment</a>
+                        <a href="https://maps.app.goo.gl/RnmqTyRBX7smSXh58" target="_blank" rel="noopener noreferrer">Google Maps</a>
+                        <a href="/privacy/">Privacy</a>
+                        <a href="/terms/">Terms</a>
+                        <a href="/admin.html">Admin</a>
+                    </div>
+                </div>
+                <button type="button" class="g-btn back-top" data-go-page="tech">
+                    <span>Open Technology</span>
+                    <svg class="btn-arrow-up" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M7 17L17 7M7 7h10v10"/>
+                    </svg>
+                </button>
+            </footer>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         PAGE 2: INTERACTIVE 3D TECHNOLOGIES SHOWCASE (Preserved!)
+    ========================================================= -->
+    <div class="page-view" id="page-tech">
     <!-- HERO 3D STAGE (Pure, frameless, unobstructed!) -->
     <section class="hero-section" id="top" aria-label="Interactive 3D Technology Showcase">
         <div id="bubbles-container"></div>
@@ -1391,8 +3838,16 @@
         <!-- Glass Footer -->
         <footer class="footer-glass glass-panel">
             <div>
-                <div class="footer-brand">Shehzad Auto Tuning</div>
-                <div class="footer-note">Injector &amp; Spark Plug Cleaning Machine · Automotive Diagnostic Scanner</div>
+                <div class="footer-brand">Shehzad Auto Tuning Workshop</div>
+                <div class="footer-note">Injector &amp; Spark Plug Cleaning Machine · Automotive Diagnostic Scanner · Tuning Today — Better Tomorrow</div>
+                <div class="footer-links-row">
+                    <a href="#home" data-go-page="home">Home</a>
+                    <a href="/services/">Services</a>
+                    <a href="/pricing/">Pricing</a>
+                    <a href="/work/">Gallery</a>
+                    <a href="/contact/">Contact</a>
+                    <a href="/book/">Book Appointment</a>
+                </div>
             </div>
             <a href="#top" class="g-btn back-top magnetic">
                 <span>Back to 3D Stage</span>
@@ -1402,26 +3857,33 @@
             </a>
         </footer>
     </main>
+    </div>
 
     <!-- Crystal Glass Modal -->
     <div class="info-modal-backdrop" id="info-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <div class="info-modal">
             <div class="modal-header">
                 <div>
-                    <h3 class="modal-title" id="modal-title">Interactive 3D Equipment Guide</h3>
+                    <h3 class="modal-title" id="modal-title">Shehzad Auto Tuning Workshop</h3>
                 </div>
                 <button class="g-btn modal-close magnetic" id="modal-close-btn" type="button" aria-label="Close modal">
                     <span>×</span>
                 </button>
             </div>
             <p class="modal-body">
-                This showcase features the two real technologies used at Shehzad Auto Tuning Workshop: our benchtop Injector &amp; Spark Plug Cleaning and Testing Machine and our professional tablet Automotive Diagnostic Scanner.
+                Tool Plaza, Peshawar Ring Rd., near Al Haj Sher Tower, Hayatabad, Peshawar. Open daily 9:30 AM–7:00 PM.
             </p>
             <ul class="modal-list">
-                <li>Drag, throw, and drop the machine, scanner, or any floating fuel injector and spark plug anywhere on the 3D stage.</li>
-                <li>Switch between Move and 360° mode in the bottom bar (or tap ‹ / › anytime) to view every angle.</li>
-                <li>Pinch or Ctrl+scroll zooms in on real hardware details; double-tap or tap Reset to recenter.</li>
+                <li>Shehzad (Lead Diagnostician): 0305-9386182</li>
+                <li>Asif (Mechanical Tuner): 0345-9387412</li>
+                <li>Email: shehzadautotuningworkshop@gmail.com</li>
             </ul>
+            <div class="modal-links-grid">
+                <a href="/book/" class="g-btn contact-btn">Book Appointment</a>
+                <a href="https://maps.app.goo.gl/RnmqTyRBX7smSXh58" target="_blank" rel="noopener noreferrer" class="g-btn">Open Google Maps</a>
+                <a href="/services/" class="g-btn">Services</a>
+                <a href="/pricing/" class="g-btn">Pricing</a>
+            </div>
         </div>
     </div>
 
@@ -1502,11 +3964,264 @@
         let lastScrollY = window.scrollY;
         let skewResetTimer = null;
 
+        // ---------- Multi-Page Navigation (Home <-> 3D Technologies) ----------
+        const pageHome = document.getElementById('page-home');
+        const pageTech = document.getElementById('page-tech');
+        let currentPage = 'home';
+
+        function setPage(page, opts = {}) {
+            currentPage = page === 'tech' ? 'tech' : 'home';
+            pageHome.classList.toggle('active-page', currentPage === 'home');
+            pageTech.classList.toggle('active-page', currentPage === 'tech');
+
+            document.querySelectorAll('.mobile-page-btn').forEach((btn) => {
+                btn.classList.toggle('active', btn.dataset.goPage === currentPage);
+            });
+
+            if (currentPage === 'tech') {
+                if (opts.scrollTo) {
+                    const el = document.getElementById(opts.scrollTo);
+                    if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 40);
+                } else {
+                    window.scrollTo({ top: 0, behavior: 'auto' });
+                }
+                setTimeout(() => {
+                    applyResponsiveSizes();
+                    if (opts.machine && opts.machine !== currentFlavor) switchFlavor(opts.machine);
+                }, 40);
+                if (location.hash !== '#technologies' && !opts.scrollTo) history.replaceState(null, '', '#technologies');
+            } else {
+                window.scrollTo({ top: 0, behavior: 'auto' });
+                if (location.hash !== '#home') history.replaceState(null, '', '#home');
+            }
+            updateScrollUI();
+        }
+
+        document.addEventListener('click', (e) => {
+            const el = e.target.closest ? e.target.closest('[data-go-page]') : null;
+            if (!el) return;
+            e.preventDefault();
+            setPage(el.dataset.goPage, { scrollTo: el.dataset.scrollTo || null });
+        });
+
+        document.querySelectorAll('[data-open-machine]').forEach((card) => {
+            card.addEventListener('click', () => {
+                setPage('tech', { machine: card.dataset.openMachine });
+            });
+        });
+
+        // ---------- Showroom Hero Slider Choreography (Video Reference) ----------
+        const showroomHero = document.getElementById('home-showroom');
+        const showroomSlides = showroomHero ? Array.from(showroomHero.querySelectorAll('.showroom-slide')) : [];
+        const showroomDots = showroomHero ? Array.from(showroomHero.querySelectorAll('.showroom-dot')) : [];
+        const showroomPrevBtn = document.getElementById('showroom-prev');
+        const showroomNextBtn = document.getElementById('showroom-next');
+        let activeSlideIdx = 0;
+        let isSlideAnimating = false;
+        let showroomAutoTimer = null;
+        let showroomHoverPaused = false;
+
+        function syncHeaderContrast() {
+            const activeSlide = showroomSlides[activeSlideIdx];
+            const isDarkSlide = activeSlide && activeSlide.dataset.theme === 'dark';
+            const onDarkHero = currentPage === 'home' && isDarkSlide && window.scrollY < (window.innerHeight * 0.72);
+            if (showroomHero) showroomHero.classList.toggle('is-dark-active', Boolean(isDarkSlide));
+            if (siteHeader) siteHeader.classList.toggle('on-dark', Boolean(onDarkHero));
+        }
+
+        function resetShowroomAuto() {
+            if (showroomAutoTimer) clearInterval(showroomAutoTimer);
+            showroomAutoTimer = setInterval(() => {
+                if (currentPage === 'home' && !showroomHoverPaused && !document.hidden) {
+                    goToShowroomSlide((activeSlideIdx + 1) % showroomSlides.length, 1);
+                }
+            }, 6400);
+        }
+
+        function goToShowroomSlide(nextIdx, forcedDir) {
+            if (!showroomSlides.length || nextIdx === activeSlideIdx || isSlideAnimating) return;
+            isSlideAnimating = true;
+            const prevSlide = showroomSlides[activeSlideIdx];
+            const nextSlide = showroomSlides[nextIdx];
+            const dir = forcedDir !== undefined ? forcedDir : (nextIdx > activeSlideIdx ? 1 : -1);
+
+            prevSlide.classList.remove('enter-initial', 'enter-from-right', 'enter-from-left', 'reveal-ready', 'is-active');
+            prevSlide.classList.add(dir > 0 ? 'is-leaving-left' : 'is-leaving-right');
+            prevSlide.setAttribute('aria-hidden', 'true');
+
+            nextSlide.classList.remove('is-leaving-left', 'is-leaving-right', 'enter-initial', 'enter-from-right', 'enter-from-left', 'reveal-ready');
+            // Force reflow so the staggered CSS entrance keyframes replay cleanly every switch
+            void nextSlide.offsetWidth;
+            nextSlide.classList.add('is-active', dir > 0 ? 'enter-from-right' : 'enter-from-left', 'reveal-ready');
+            nextSlide.setAttribute('aria-hidden', 'false');
+
+            activeSlideIdx = nextIdx;
+            showroomDots.forEach((dot, i) => {
+                const active = i === activeSlideIdx;
+                dot.classList.toggle('is-active', active);
+                dot.setAttribute('aria-selected', String(active));
+            });
+
+            syncHeaderContrast();
+
+            setTimeout(() => {
+                prevSlide.classList.remove('is-leaving-left', 'is-leaving-right');
+                isSlideAnimating = false;
+            }, 880);
+
+            resetShowroomAuto();
+        }
+
+        if (showroomPrevBtn) {
+            showroomPrevBtn.addEventListener('click', () => {
+                goToShowroomSlide((activeSlideIdx - 1 + showroomSlides.length) % showroomSlides.length, -1);
+            });
+        }
+        if (showroomNextBtn) {
+            showroomNextBtn.addEventListener('click', () => {
+                goToShowroomSlide((activeSlideIdx + 1) % showroomSlides.length, 1);
+            });
+        }
+        showroomDots.forEach((dot) => {
+            dot.addEventListener('click', () => {
+                const idx = Number(dot.dataset.slideTo);
+                goToShowroomSlide(idx, idx > activeSlideIdx ? 1 : -1);
+            });
+        });
+
+        // Subtle pointer depth parallax between background giant text and foreground cutout
+        if (showroomHero && window.matchMedia('(pointer: fine)').matches) {
+            let targetPx = 0, targetPy = 0, curPx = 0, curPy = 0, rafParallax = null;
+            function stepParallax() {
+                curPx += (targetPx - curPx) * 0.08;
+                curPy += (targetPy - curPy) * 0.08;
+                showroomHero.style.setProperty('--sr-px-bg', `${(-curPx * 14).toFixed(2)}px`);
+                showroomHero.style.setProperty('--sr-py-bg', `${(-curPy * 8).toFixed(2)}px`);
+                showroomHero.style.setProperty('--sr-px-fg', `${(curPx * 18).toFixed(2)}px`);
+                showroomHero.style.setProperty('--sr-py-fg', `${(curPy * 9).toFixed(2)}px`);
+                if (Math.abs(targetPx - curPx) > 0.002 || Math.abs(targetPy - curPy) > 0.002) {
+                    rafParallax = requestAnimationFrame(stepParallax);
+                } else {
+                    rafParallax = null;
+                }
+            }
+            showroomHero.addEventListener('pointermove', (e) => {
+                const r = showroomHero.getBoundingClientRect();
+                targetPx = ((e.clientX - r.left) / r.width) * 2 - 1;
+                targetPy = ((e.clientY - r.top) / r.height) * 2 - 1;
+                if (!rafParallax) rafParallax = requestAnimationFrame(stepParallax);
+            });
+            showroomHero.addEventListener('pointerenter', () => { showroomHoverPaused = true; });
+            showroomHero.addEventListener('pointerleave', () => {
+                showroomHoverPaused = false;
+                targetPx = 0; targetPy = 0;
+                if (!rafParallax) rafParallax = requestAnimationFrame(stepParallax);
+            });
+        }
+
+        // Touch swipe support on mobile
+        if (showroomHero) {
+            let swipeStartX = null;
+            let swipeStartY = null;
+            showroomHero.addEventListener('touchstart', (e) => {
+                if (e.touches.length !== 1) return;
+                swipeStartX = e.touches[0].clientX;
+                swipeStartY = e.touches[0].clientY;
+                showroomHoverPaused = true;
+            }, { passive: true });
+            showroomHero.addEventListener('touchend', (e) => {
+                showroomHoverPaused = false;
+                if (swipeStartX === null) return;
+                const dx = e.changedTouches[0].clientX - swipeStartX;
+                const dy = e.changedTouches[0].clientY - swipeStartY;
+                swipeStartX = null;
+                swipeStartY = null;
+                if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+                    if (dx < 0) goToShowroomSlide((activeSlideIdx + 1) % showroomSlides.length, 1);
+                    else goToShowroomSlide((activeSlideIdx - 1 + showroomSlides.length) % showroomSlides.length, -1);
+                }
+            }, { passive: true });
+        }
+
+        // Keyboard arrow navigation when on Home page
+        window.addEventListener('keydown', (e) => {
+            if (currentPage !== 'home') return;
+            const tag = document.activeElement && document.activeElement.tagName;
+            if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+            if (e.key === 'ArrowRight') goToShowroomSlide((activeSlideIdx + 1) % showroomSlides.length, 1);
+            if (e.key === 'ArrowLeft') goToShowroomSlide((activeSlideIdx - 1 + showroomSlides.length) % showroomSlides.length, -1);
+        });
+
+        resetShowroomAuto();
+
+        // Respect direct hash links on load
+        if (['#technologies', '#injector-details', '#scanner-details', '#compare', '#top'].includes(location.hash)) {
+            const targetId = location.hash.slice(1);
+            setPage('tech', targetId === 'technologies' || targetId === 'top' ? {} : { scrollTo: targetId });
+        }
+
+        // Validated Client-Side Service Note Form
+        const inqForm = document.getElementById('service-inquiry-form');
+        const inqError = document.getElementById('inq-error');
+        const inqResult = document.getElementById('inq-result');
+        const inqSummaryText = document.getElementById('inq-summary-text');
+        const copySummaryBtn = document.getElementById('copy-summary-btn');
+        const copySummaryLabel = document.getElementById('copy-summary-label');
+
+        if (inqForm) {
+            inqForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('inq-name').value.trim();
+                const vehicle = document.getElementById('inq-vehicle').value.trim();
+                const service = document.getElementById('inq-service').value;
+                const notes = document.getElementById('inq-notes').value.trim();
+
+                if (!name || !vehicle) {
+                    inqError.classList.add('show');
+                    inqResult.classList.remove('show');
+                    return;
+                }
+                inqError.classList.remove('show');
+                const summary = [
+                    'Shehzad Auto Tuning Workshop - Service Visit Note',
+                    `Name: ${name}`,
+                    `Vehicle: ${vehicle}`,
+                    `Service: ${service}`,
+                    notes ? `Notes: ${notes}` : null
+                ].filter(Boolean).join('\n');
+                inqSummaryText.textContent = summary;
+                inqResult.classList.add('show');
+                copySummaryLabel.textContent = 'Copy Summary';
+            });
+        }
+
+        if (copySummaryBtn) {
+            copySummaryBtn.addEventListener('click', () => {
+                const text = inqSummaryText.textContent;
+                if (!text) return;
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(() => {
+                        copySummaryLabel.textContent = 'Copied!';
+                        setTimeout(() => { copySummaryLabel.textContent = 'Copy Summary'; }, 1800);
+                    }).catch(() => { copySummaryLabel.textContent = 'Select & Copy'; });
+                } else {
+                    copySummaryLabel.textContent = 'Select & Copy';
+                }
+            });
+        }
+
         function updateScrollUI() {
             const scrollTop = window.scrollY;
             const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
             scrollProgress.style.width = `${Math.min(100, (scrollTop / docHeight) * 100).toFixed(2)}%`;
             siteHeader.classList.toggle('scrolled', scrollTop > 40);
+            if (typeof syncHeaderContrast === 'function') syncHeaderContrast();
+
+            const navLinks = document.querySelectorAll('.nav-item');
+            if (currentPage === 'home') {
+                navLinks.forEach((a) => a.classList.toggle('active', a.dataset.nav === 'home'));
+                return;
+            }
 
             // Dynamic scroll velocity skew on typography marquee
             if (!prefersReduced && marqueeSkew) {
@@ -1518,7 +4233,6 @@
             }
             lastScrollY = scrollTop;
 
-            const navLinks = document.querySelectorAll('.nav-item');
             const injTop = document.getElementById('injector-details').offsetTop - 240;
             const scanTop = document.getElementById('scanner-details').offsetTop - 240;
             const cmpTop = document.getElementById('compare').offsetTop - 280;
@@ -1886,10 +4600,12 @@
 
         // ---------- Modal Handlers ----------
         const backdrop = document.getElementById('info-modal-backdrop');
-        document.getElementById('open-workshop-btn').addEventListener('click', () => backdrop.classList.add('open'));
-        document.getElementById('modal-close-btn').addEventListener('click', () => backdrop.classList.remove('open'));
-        backdrop.addEventListener('click', (e) => { if (e.target === backdrop) backdrop.classList.remove('open'); });
-        window.addEventListener('keydown', (e) => { if (e.key === 'Escape') backdrop.classList.remove('open'); });
+        const openWorkshopBtn = document.getElementById('open-workshop-btn');
+        const modalCloseBtn = document.getElementById('modal-close-btn');
+        if (openWorkshopBtn && backdrop) openWorkshopBtn.addEventListener('click', () => backdrop.classList.add('open'));
+        if (modalCloseBtn && backdrop) modalCloseBtn.addEventListener('click', () => backdrop.classList.remove('open'));
+        if (backdrop) backdrop.addEventListener('click', (e) => { if (e.target === backdrop) backdrop.classList.remove('open'); });
+        window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && backdrop) backdrop.classList.remove('open'); });
 
         // ---------- 60fps Volumetric 3D Physics Loop ----------
         setHeroFrame(ASSETS.injector.defaultIndex, 0);
@@ -1897,6 +4613,7 @@
 
         function animate() {
             requestAnimationFrame(animate);
+            if (currentPage !== 'tech') return;
             const elapsed = (performance.now() - startMs) * 0.001;
             const { w, h } = getStageSize();
             const halfW = w * 0.5;
@@ -2039,6 +4756,41 @@
             setTimeout(() => b.remove(), duration * 1000);
         }
         setInterval(createBubble, 450);
+
+        // ---------- Home Slide-Over Navigation Drawer ----------
+        (function initHomeDrawer() {
+            const openBtn = document.getElementById('home-menu-open');
+            const closeBtn = document.getElementById('home-menu-close');
+            const drawer = document.getElementById('home-drawer');
+            const overlay = document.getElementById('home-drawer-overlay');
+            if (!openBtn || !drawer || !overlay) return;
+            function openDrawer() {
+                drawer.classList.add('is-open');
+                overlay.classList.add('is-open');
+                drawer.setAttribute('aria-hidden', 'false');
+                openBtn.setAttribute('aria-expanded', 'true');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeDrawer() {
+                drawer.classList.remove('is-open');
+                overlay.classList.remove('is-open');
+                drawer.setAttribute('aria-hidden', 'true');
+                openBtn.setAttribute('aria-expanded', 'false');
+                document.body.style.overflow = '';
+            }
+            openBtn.addEventListener('click', openDrawer);
+            if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+            overlay.addEventListener('click', closeDrawer);
+            drawer.querySelectorAll('[data-drawer-close]').forEach(el => {
+                el.addEventListener('click', closeDrawer);
+            });
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape' && drawer.classList.contains('is-open')) closeDrawer();
+            });
+        })();
     </script>
+    <script src="/gmp-config.js"></script>
+    <script src="/site/workshop-map.js?v=1" defer></script>
+    <script src="/site/notch-shell.js?v=8" defer></script>
 </body>
 </html>

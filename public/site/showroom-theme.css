@@ -1,0 +1,1998 @@
+/* ==========================================================================
+   Shehzad Auto Tuning Workshop — Unified Pearl & Champagne Showroom Theme
+   Matches the Home page optical glass design system across every route.
+   NOTE: Pricing page .uiverse-wallet & [data-uiverse-receipt] are intentionally
+         left untouched so their original animations and colors stay intact.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+  --sh-bg-inner: #f4f2ee;
+  --sh-bg-mid: #f4f2ee;
+  --sh-bg-outer: #ebe7df;
+  --sh-surface: #ffffff;
+  --sh-surface-strong: #ffffff;
+  --sh-surface-warm: #ebe7df;
+  --sh-ink: #121316;
+  --sh-ink-soft: #3a3c42;
+  --sh-ink-muted: #666870;
+  --sh-hairline: #dedad2;
+  --sh-hairline-strong: #c7c1b6;
+  --sh-glass-border: #dedad2;
+  --sh-accent: #121316;
+  --sh-accent-hover: #26282e;
+  --sh-bronze: #8c6c46;
+  --sh-coral: #d9381e;
+  --sh-shadow:
+    0 12px 30px -18px rgba(18, 19, 22, 0.14),
+    0 1px 2px rgba(18, 19, 22, 0.04);
+  --sh-shadow-hover:
+    0 18px 38px -18px rgba(18, 19, 22, 0.2),
+    0 2px 6px rgba(18, 19, 22, 0.06);
+  --sh-font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+  --sh-font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --sh-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  /* Bridge legacy variables used across old stylesheets */
+  --paper: #f4f2ee;
+  --bone: #ebe7df;
+  --fog: #e2ddd4;
+  --steel: #e9eaed;
+  --ink: var(--sh-ink);
+  --copy: var(--sh-ink-soft);
+  --muted: var(--sh-ink-muted);
+  --hairline: var(--sh-hairline);
+  --dark: var(--sh-ink);
+  --lime: var(--sh-coral);
+  --lime-soft: #f9ebe7;
+  --background: #f4f2ee;
+  --foreground: var(--sh-ink);
+  --primary: var(--sh-coral);
+  --primary-foreground: #ffffff;
+  --ring: var(--sh-coral);
+  --border: var(--sh-hairline);
+  --input: #ffffff;
+  --muted-foreground: var(--sh-ink-muted);
+  --bg: #f4f2ee;
+  --bg2: #ebe7df;
+  --card: #ffffff;
+  --card2: #f7f5f1;
+  --line: var(--sh-hairline);
+  --line2: #e7e3dc;
+  --red: var(--sh-coral);
+  --red2: #b92d17;
+  --red-soft: #f9ebe7;
+  --red-line: rgba(217, 56, 30, 0.32);
+  --txt: var(--sh-ink);
+  --faint: var(--sh-ink-muted);
+  --disp: var(--sh-font-display);
+  --body: var(--sh-font-body);
+}
+
+/* Global canvas & typography — clean tactile concrete paper, zero AI pastel haze */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 92px;
+  background: #f4f2ee !important;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: #f4f2ee !important;
+  background-attachment: scroll !important;
+  color: var(--sh-ink-soft) !important;
+  font-family: var(--sh-font-body) !important;
+  font-size: 15px;
+  line-height: 1.65;
+  overflow-x: clip;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+}
+
+body :is(h1, h2, h3, h4, h5, h6):not(.uiverse-wallet *):not([data-uiverse-receipt] *):not(.satw-ag-wordmark) {
+  font-family: var(--sh-font-display) !important;
+  color: var(--sh-ink) !important;
+  letter-spacing: -0.035em !important;
+  text-wrap: balance;
+}
+
+body :is(p, li, label, dd, button, input, select, textarea):not(.uiverse-wallet *):not([data-uiverse-receipt] *) {
+  font-family: var(--sh-font-body) !important;
+}
+
+body :is(.vis-title-name):not(.satw-ag-wordmark) {
+  font-family: var(--sh-font-display) !important;
+}
+
+body :is(.vis-title-sub, .eyebrow, .section-number, .kicker, .mono, .pill-label):not(.uiverse-wallet *):not([data-uiverse-receipt] *) {
+  font-family: var(--sh-font-mono) !important;
+}
+
+body ::selection {
+  background: var(--sh-ink);
+  color: #ffffff;
+}
+
+/* Hide legacy clutter elements across unified sub-pages */
+.topbar,
+.site-theme-wrap.nav-theme,
+.drawer-theme,
+.uiverse-play-wrap,
+.premium-cursor {
+  display: none !important;
+}
+
+/* Scroll Progress Hairline */
+.scroll-progress {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  height: 2.5px !important;
+  background: var(--sh-ink) !important;
+  box-shadow: none !important;
+  z-index: 300 !important;
+}
+
+/* Disable grayscale filter forcing so showroom visuals & workshop photography stay rich & natural */
+html body :is(.about-story-media img, .tech-route > img, .detail-hero > img, .gallery img, .project-detail img, .master .photo img, .home-banner-slide) {
+  filter: none !important;
+}
+
+/* Clean focus rings */
+:focus-visible {
+  outline: 2px solid var(--sh-ink) !important;
+  outline-offset: 3px !important;
+}
+
+/* ==========================================================================
+   UNIFIED CRYSTAL GLASS HEADER (Matches Home page #site-header)
+   ========================================================================== */
+html body nav.nav {
+  position: sticky !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 200 !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: rgba(252, 250, 246, 0.8) !important;
+  backdrop-filter: blur(24px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(165%) !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--sh-hairline) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 8px 26px -18px rgba(23, 20, 18, 0.14) !important;
+}
+
+html body nav.nav .container {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: clamp(14px, 2vw, 32px) !important;
+  width: min(100%, 1440px) !important;
+  max-width: 1440px !important;
+  min-height: 74px !important;
+  height: auto !important;
+  margin: 0 auto !important;
+  padding: 0 clamp(18px, 4vw, 48px) !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  overflow: visible !important;
+}
+
+html body nav.nav .container::before,
+html body nav.nav .container::after {
+  display: none !important;
+}
+
+/* Zone 1: Brand Logo */
+html body nav.nav a.brand {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.65rem !important;
+  text-decoration: none !important;
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
+  color: var(--sh-ink) !important;
+  font-family: var(--sh-font-display) !important;
+  font-weight: 700 !important;
+  font-size: 1.05rem !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1 !important;
+  padding: 4px 0 !important;
+}
+
+html body nav.nav a.brand img {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  display: block !important;
+  border: 1px solid rgba(23, 20, 18, 0.14) !important;
+  background: #ffffff !important;
+  box-shadow: 0 4px 12px -4px rgba(23, 20, 18, 0.18) !important;
+  filter: none !important;
+  flex-shrink: 0 !important;
+}
+
+html body nav.nav a.brand .bt {
+  color: var(--sh-ink) !important;
+  font-family: var(--sh-font-display) !important;
+  font-weight: 700 !important;
+  font-size: 1.02rem !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1 !important;
+}
+
+html body nav.nav a.brand .bs {
+  display: none !important;
+}
+
+html body nav.nav a.brand br {
+  display: none !important;
+}
+
+/* Zone 2: Primary Navigation Links */
+html body nav.nav .navlinks {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: clamp(12px, 1.5vw, 24px) !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+html body nav.nav .navlinks a {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  min-height: 40px !important;
+  padding: 0 2px !important;
+  color: var(--sh-ink-muted) !important;
+  font-family: var(--sh-font-body) !important;
+  font-size: 0.86rem !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.005em !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  transition: color 0.18s ease !important;
+}
+
+html body nav.nav .navlinks a:hover,
+html body nav.nav .navlinks a.on,
+html body nav.nav .navlinks a[aria-current="page"] {
+  color: var(--sh-ink) !important;
+  font-weight: 600 !important;
+}
+
+html body nav.nav .navlinks a::after {
+  content: '' !important;
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 4px !important;
+  height: 1.5px !important;
+  background: var(--sh-ink) !important;
+  transform: scaleX(0) !important;
+  transform-origin: center !important;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+html body nav.nav .navlinks a:hover::after,
+html body nav.nav .navlinks a.on::after,
+html body nav.nav .navlinks a[aria-current="page"]::after {
+  transform: scaleX(1) !important;
+}
+
+/* Zone 3: CTA & Mobile Menu Toggle */
+html body nav.nav .cta {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  flex-shrink: 0 !important;
+}
+
+html body nav.nav .cta > .nav-appointment,
+html body nav.nav .cta > a.btn {
+  min-height: 40px !important;
+  height: 40px !important;
+  padding: 0 18px !important;
+  border-radius: 11px !important;
+  background: var(--sh-ink) !important;
+  border: 1px solid var(--sh-ink) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-family: var(--sh-font-body) !important;
+  font-size: 0.82rem !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+  white-space: nowrap !important;
+  box-shadow: 0 8px 20px -10px rgba(23, 20, 18, 0.42) !important;
+}
+
+html body nav.nav .cta > .nav-appointment:hover,
+html body nav.nav .cta > a.btn:hover {
+  background: var(--sh-accent-hover) !important;
+  border-color: var(--sh-accent-hover) !important;
+  transform: translateY(-1px) !important;
+}
+
+html body nav.nav .cta > .nav-appointment svg,
+html body nav.nav .cta > a.btn svg {
+  display: none !important;
+}
+
+html body nav.nav .burger {
+  display: none !important;
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 11px !important;
+  border: 1px solid var(--sh-hairline-strong) !important;
+  background: rgba(255, 255, 255, 0.82) !important;
+  color: var(--sh-ink) !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  filter: none !important;
+  flex-shrink: 0 !important;
+  padding: 0 !important;
+}
+
+html body nav.nav .burger span {
+  background: var(--sh-ink) !important;
+}
+
+html body nav.nav .burger svg {
+  width: 20px !important;
+  height: 20px !important;
+  stroke: var(--sh-ink) !important;
+}
+
+/* ==========================================================================
+   UNIFIED MOBILE / TABLET SLIDE-OVER DRAWER
+   ========================================================================== */
+html body .overlay {
+  background: rgba(23, 20, 18, 0.32) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  z-index: 400 !important;
+}
+
+html body aside.drawer {
+  background: rgba(252, 250, 246, 0.96) !important;
+  backdrop-filter: blur(28px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(165%) !important;
+  border-left: 1px solid var(--sh-hairline) !important;
+  color: var(--sh-ink) !important;
+  z-index: 450 !important;
+  padding: 20px 22px 28px !important;
+  box-shadow: -20px 0 60px -24px rgba(23, 20, 18, 0.25) !important;
+  width: min(360px, 88vw) !important;
+}
+
+html body .drawer .d-top {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding-bottom: 16px !important;
+  margin-bottom: 12px !important;
+  border-bottom: 1px solid var(--sh-hairline) !important;
+}
+
+html body .drawer .d-brand {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  font-family: var(--sh-font-display) !important;
+  font-weight: 700 !important;
+  font-size: 1.05rem !important;
+  color: var(--sh-ink) !important;
+}
+
+html body .drawer .d-brand img {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 50% !important;
+  border: 1px solid var(--sh-hairline-strong) !important;
+  background: #ffffff !important;
+}
+
+html body .drawer .d-close {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 10px !important;
+  border: 1px solid var(--sh-hairline-strong) !important;
+  background: #ffffff !important;
+  color: var(--sh-ink) !important;
+  display: grid !important;
+  place-items: center !important;
+  filter: none !important;
+}
+
+html body .drawer .d-sec {
+  font-family: var(--sh-font-mono) !important;
+  font-size: 0.68rem !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  color: var(--sh-ink-muted) !important;
+  margin: 18px 0 8px !important;
+  padding: 0 4px !important;
+}
+
+html body .drawer .dlink {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 11px 10px !important;
+  border-radius: 10px !important;
+  border-bottom: 1px solid rgba(23, 20, 18, 0.05) !important;
+  color: var(--sh-ink-soft) !important;
+  font-family: var(--sh-font-body) !important;
+  font-size: 0.96rem !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+  min-height: 44px !important;
+}
+
+html body .drawer .dlink:hover,
+html body .drawer .dlink.on {
+  background: rgba(23, 20, 18, 0.05) !important;
+  color: var(--sh-ink) !important;
+  font-weight: 600 !important;
+}
+
+html body .drawer .drawer-booking,
+html body .drawer a.btn {
+  margin: 18px 0 10px !important;
+  width: 100% !important;
+}
+
+html body .drawer .d-admin {
+  color: var(--sh-ink-muted) !important;
+  font-size: 0.82rem !important;
+  padding: 10px 4px !important;
+  border: 0 !important;
+}
+
+html body .drawer .d-foot {
+  color: var(--sh-ink-muted) !important;
+  font-size: 0.78rem !important;
+  line-height: 1.55 !important;
+  margin-top: 16px !important;
+  padding-top: 14px !important;
+  border-top: 1px solid var(--sh-hairline) !important;
+}
+
+/* ==========================================================================
+   BUTTONS — Deep Optical Smoked Glass Primary & Frosted Pearl Secondary
+   ========================================================================== */
+html body :is(a.btn, button.btn, .hero-button, .drawer-booking, .pwa-install, .hero-cta > a, .srv-card-book, .srv-filter-btn):not(.uiverse-wallet *):not([data-uiverse-receipt] *):not(.uiverse-send-button) {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  box-sizing: border-box !important;
+  max-width: 100% !important;
+  min-height: 44px !important;
+  height: auto !important;
+  padding: 10px 22px !important;
+  border-radius: 14px !important;
+  background: linear-gradient(155deg, rgba(30, 33, 40, 0.8) 0%, rgba(12, 13, 17, 0.72) 100%) !important;
+  backdrop-filter: blur(26px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(185%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-family: var(--sh-font-body) !important;
+  font-size: 0.88rem !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.01em !important;
+  text-decoration: none !important;
+  text-align: center !important;
+  box-shadow:
+    0 16px 34px -14px rgba(10, 12, 16, 0.5),
+    0 4px 12px -6px rgba(10, 12, 16, 0.28),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.4) !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background 0.22s ease, border-color 0.22s ease, box-shadow 0.24s ease !important;
+}
+
+html body :is(a.btn.btn-red, button.btn.btn-red, .nav-appointment, .drawer-booking):not(.uiverse-wallet *):not([data-uiverse-receipt] *) {
+  background: linear-gradient(155deg, rgba(229, 52, 30, 0.86) 0%, rgba(180, 30, 16, 0.78) 100%) !important;
+  border: 1px solid rgba(255, 220, 210, 0.42) !important;
+  box-shadow:
+    0 16px 34px -12px rgba(217, 56, 30, 0.52),
+    0 4px 12px -4px rgba(180, 30, 16, 0.28),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0 rgba(120, 15, 8, 0.45) !important;
+}
+
+html body :is(a.btn.btn-outline, button.btn.btn-outline, .srv-filter-btn:not(.is-active), .srv-card-link):not(.uiverse-wallet *):not([data-uiverse-receipt] *) {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.36) 100%) !important;
+  backdrop-filter: blur(26px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(190%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.82) !important;
+  color: var(--sh-ink) !important;
+  -webkit-text-fill-color: var(--sh-ink) !important;
+  box-shadow:
+    0 12px 26px -12px rgba(18, 19, 22, 0.18),
+    0 0 0 1px rgba(18, 19, 22, 0.08),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(18, 19, 22, 0.06) !important;
+}
+
+@media (max-width: 520px) {
+  html body :is(a.btn, button.btn, .hero-button, .drawer-booking, .pwa-install, .hero-cta > a, .srv-card-book):not(.uiverse-wallet *):not([data-uiverse-receipt] *):not(.uiverse-send-button) {
+    white-space: normal !important;
+    padding: 10px 18px !important;
+    font-size: 0.84rem !important;
+  }
+}
+
+html body :is(a.btn, button.btn, .hero-button, .drawer-booking, .pwa-install, .hero-cta > a, .srv-card-book, .srv-filter-btn):not(.uiverse-wallet *):not([data-uiverse-receipt] *):not(.uiverse-send-button):hover {
+  transform: translateY(-2px) !important;
+  box-shadow:
+    0 20px 38px -12px rgba(10, 12, 16, 0.52),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.44) !important;
+}
+
+html body :is(a.btn.btn-red, button.btn.btn-red, .nav-appointment, .drawer-booking):not(.uiverse-wallet *):not([data-uiverse-receipt] *):hover {
+  background: linear-gradient(155deg, rgba(238, 62, 38, 0.92) 0%, rgba(196, 36, 20, 0.86) 100%) !important;
+  box-shadow:
+    0 20px 38px -12px rgba(217, 56, 30, 0.6),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.52) !important;
+}
+
+html body :is(a.btn.btn-outline, button.btn.btn-outline, .srv-filter-btn:not(.is-active), .srv-card-link):not(.uiverse-wallet *):not([data-uiverse-receipt] *):hover {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.54) 100%) !important;
+  box-shadow:
+    0 16px 32px -12px rgba(18, 19, 22, 0.24),
+    0 0 0 1px rgba(18, 19, 22, 0.14),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1) !important;
+}
+
+html body :is(a.btn-outline, a.btn-line, a.btn-ghost, button.btn-outline, button.btn-line, button.btn-ghost):not(.uiverse-wallet *):not([data-uiverse-receipt] *) {
+  background: rgba(255, 255, 255, 0.78) !important;
+  border: 1px solid var(--sh-hairline-strong) !important;
+  color: var(--sh-ink) !important;
+  -webkit-text-fill-color: var(--sh-ink) !important;
+  box-shadow: 0 6px 18px -10px rgba(23, 20, 18, 0.14), inset 0 1px 0 #ffffff !important;
+  backdrop-filter: blur(18px) !important;
+}
+
+html body :is(a.btn-outline, a.btn-line, a.btn-ghost, button.btn-outline, button.btn-line, button.btn-ghost):not(.uiverse-wallet *):not([data-uiverse-receipt] *):hover {
+  background: #ffffff !important;
+  border-color: rgba(23, 20, 18, 0.28) !important;
+  color: var(--sh-ink) !important;
+  -webkit-text-fill-color: var(--sh-ink) !important;
+}
+
+/* Text links & eyebrow metadata */
+html body .section-number,
+html body .eyebrow,
+html body .kicker {
+  font-family: var(--sh-font-mono) !important;
+  font-size: 0.72rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  color: var(--sh-bronze) !important;
+}
+
+html body .red,
+html body .accent,
+html body .text-accent {
+  color: var(--sh-bronze) !important;
+}
+
+html body .text-link {
+  color: var(--sh-ink) !important;
+  font-family: var(--sh-font-body) !important;
+  font-size: 0.86rem !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  border-bottom: 1px solid rgba(23, 20, 18, 0.25) !important;
+  padding-bottom: 2px !important;
+}
+
+html body .text-link:hover {
+  border-bottom-color: var(--sh-ink) !important;
+}
+
+/* ==========================================================================
+   UNIFIED PAGE HEROES (Pearl & Champagne Architectural Header — No harsh black!)
+   ========================================================================== */
+html body .page-hero {
+  position: relative !important;
+  isolation: isolate !important;
+  min-height: clamp(250px, 32vw, 380px) !important;
+  display: flex !important;
+  align-items: flex-end !important;
+  padding: clamp(52px, 7vw, 96px) 0 clamp(38px, 5vw, 64px) !important;
+  background:
+    radial-gradient(ellipse 75% 90% at 86% 20%, rgba(234, 221, 203, 0.65) 0%, rgba(252, 250, 246, 0) 65%),
+    linear-gradient(180deg, #ffffff 0%, #f8f3eb 100%) !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--sh-hairline) !important;
+  border-radius: 0 !important;
+  color: var(--sh-ink) !important;
+  overflow: hidden !important;
+}
+
+html body .page-hero::before {
+  content: '' !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: -1 !important;
+  background-image:
+    linear-gradient(90deg, rgba(23, 20, 18, 0.025) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(23, 20, 18, 0.025) 1px, transparent 1px) !important;
+  background-size: 72px 72px !important;
+  mask-image: radial-gradient(ellipse 80% 90% at 70% 40%, #000 0%, transparent 78%) !important;
+  opacity: 0.7 !important;
+}
+
+html body .page-hero::after {
+  display: none !important;
+}
+
+html body .page-hero .container {
+  width: min(100% - clamp(32px, 6vw, 88px), 1320px) !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+}
+
+html body .page-hero h1 {
+  margin: 0 !important;
+  max-width: 18ch !important;
+  color: var(--sh-ink) !important;
+  font-family: var(--sh-font-display) !important;
+  font-size: clamp(2.4rem, 5.4vw, 4.6rem) !important;
+  font-weight: 700 !important;
+  line-height: 0.96 !important;
+  letter-spacing: -0.045em !important;
+}
+
+html body .page-hero h1 .red {
+  color: var(--sh-bronze) !important;
+}
+
+html body .page-hero .lead {
+  max-width: 60ch !important;
+  margin-top: 16px !important;
+  color: var(--sh-ink-soft) !important;
+  font-size: clamp(0.96rem, 1.3vw, 1.1rem) !important;
+  line-height: 1.65 !important;
+}
+
+/* ==========================================================================
+   SECTIONS, CONTAINERS, CARDS & FORMS (Architectural Optical Glass)
+   ========================================================================== */
+html body :is(.sec, .section, .inner-route, .tech-route, .work-media-wrap, .customer-reviews-page) {
+  background: transparent !important;
+}
+
+html body .sec {
+  padding: clamp(52px, 7vw, 96px) 0 !important;
+}
+
+html body .sec .container,
+html body .inner-experience-page,
+html body .customer-reviews-heading,
+html body .customer-reviews-content {
+  width: min(100% - clamp(32px, 6vw, 88px), 1320px) !important;
+  max-width: 1320px !important;
+  margin-inline: auto !important;
+}
+
+html body .inner-experience-page {
+  padding-inline: 0 !important;
+}
+
+html body :is(
+  .svc,
+  .service-card,
+  .hcell,
+  .loc-card,
+  .loc-it,
+  .loc-vitem,
+  .form-card,
+  .master,
+  .feature-card,
+  .review-card,
+  .technology-panels article,
+  .faq-list details,
+  .project-card,
+  .uiverse-package-detail,
+  .price-grid > *
+):not(.uiverse-wallet *):not([data-uiverse-receipt] *) {
+  background: var(--sh-surface) !important;
+  backdrop-filter: blur(22px) saturate(155%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(155%) !important;
+  border: 1px solid var(--sh-hairline) !important;
+  border-radius: 20px !important;
+  color: var(--sh-ink-soft) !important;
+  box-shadow: var(--sh-shadow) !important;
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s ease, border-color 0.24s ease !important;
+}
+
+html body :is(.svc, .hcell, .master, .review-card, .technology-panels article, .uiverse-package-detail):not(.uiverse-wallet *):hover {
+  border-color: var(--sh-hairline-strong) !important;
+  box-shadow: var(--sh-shadow-hover) !important;
+  transform: translateY(-3px) !important;
+}
+
+html body .loc-map.map-search-panel {
+  background:
+    radial-gradient(ellipse 80% 80% at 88% 12%, rgba(232, 218, 198, 0.72), transparent 65%),
+    rgba(255, 255, 255, 0.82) !important;
+  border: 1px solid var(--sh-hairline) !important;
+  border-radius: 22px !important;
+  color: var(--sh-ink-soft) !important;
+  box-shadow: var(--sh-shadow) !important;
+}
+
+html body .loc-items {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+  margin-top: 28px !important;
+}
+
+html body:has(.page-hero) .loc-items .loc-it,
+html body:has(.page-hero) .loc-items .loc-it:nth-child(even),
+html body:has(.page-hero) .loc-items .loc-it:nth-child(odd),
+html body:has(.loc-grid) .loc-items .loc-it,
+html body:has(.loc-grid) .loc-items .loc-it:nth-child(even),
+html body:has(.loc-grid) .loc-items .loc-it:nth-child(odd),
+html body .loc-items .loc-it {
+  box-sizing: border-box !important;
+  padding: 20px 22px !important;
+  border-left: 1px solid var(--sh-hairline) !important;
+  border-right: 1px solid var(--sh-hairline) !important;
+  background: rgba(255, 255, 255, 0.78) !important;
+  backdrop-filter: blur(22px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(165%) !important;
+  text-align: left !important;
+  overflow: hidden !important;
+}
+
+html body .loc-items .loc-it .l1 {
+  font-family: var(--sh-font-mono) !important;
+  font-size: 0.7rem !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  color: var(--sh-coral) !important;
+  margin-bottom: 8px !important;
+}
+
+html body .loc-items .loc-it .l2 {
+  color: var(--sh-ink) !important;
+  font-size: 0.92rem !important;
+  line-height: 1.55 !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+}
+
+html body .loc-items .loc-it .l2 a {
+  color: var(--sh-ink) !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+  text-decoration: none !important;
+}
+
+/* Red animated paper-plane Send button — deep glassmorphism & hide demo caption */
+html body .paper-plane-widget {
+  margin-top: 6px !important;
+}
+html body .paper-plane-caption {
+  display: none !important;
+}
+html body .paper-plane-stage {
+  height: 92px !important;
+  padding-bottom: 6px !important;
+}
+html body .paper-plane-button {
+  width: 158px !important;
+  height: 48px !important;
+  justify-content: center !important;
+  padding: 0 22px !important;
+  border-radius: 999px !important;
+}
+html body .paper-plane-button-bg {
+  background: linear-gradient(155deg, rgba(232, 48, 30, 0.88) 0%, rgba(182, 26, 16, 0.8) 100%) !important;
+  backdrop-filter: blur(26px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(190%) !important;
+  border: 1px solid rgba(255, 224, 214, 0.48) !important;
+  box-shadow:
+    0 16px 34px -10px rgba(217, 56, 30, 0.56),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.46),
+    inset 0 -1px 0 rgba(110, 12, 6, 0.45) !important;
+}
+
+/* Form inputs */
+html body :is(input, select, textarea):not(.uiverse-wallet *):not([data-uiverse-receipt] *) {
+  background: rgba(255, 255, 255, 0.92) !important;
+  color: var(--sh-ink) !important;
+  border: 1px solid var(--sh-hairline-strong) !important;
+  border-radius: 12px !important;
+  font-family: var(--sh-font-body) !important;
+  font-size: 0.92rem !important;
+  padding: 12px 14px !important;
+  min-height: 46px !important;
+  box-shadow: none !important;
+}
+
+html body :is(input, select, textarea)::placeholder {
+  color: rgba(23, 20, 18, 0.42) !important;
+}
+
+html body :is(input, select, textarea):focus {
+  border-color: var(--sh-ink) !important;
+  outline: 3px solid rgba(23, 20, 18, 0.08) !important;
+  outline-offset: 0 !important;
+}
+
+html body .field label {
+  color: var(--sh-ink) !important;
+  font-weight: 600 !important;
+  font-size: 0.82rem !important;
+  margin-bottom: 6px !important;
+}
+
+/* Contact Send Button — crisp frame, zero icon/text collision */
+html body form[data-form="contact"] .uiverse-send-slot {
+  min-height: auto !important;
+}
+html body form[data-form="contact"] button.uiverse-send-button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  box-sizing: border-box !important;
+  width: auto !important;
+  min-width: 196px !important;
+  max-width: 100% !important;
+  min-height: 48px !important;
+  height: auto !important;
+  padding: 12px 26px !important;
+  overflow: hidden !important;
+  background: var(--sh-ink) !important;
+  border: 1px solid var(--sh-ink) !important;
+  border-radius: 12px !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-family: var(--sh-font-body) !important;
+  font-size: 0.9rem !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  text-shadow: none !important;
+  box-shadow: 0 10px 24px -12px rgba(18, 19, 22, 0.45) !important;
+  transform: none !important;
+}
+html body form[data-form="contact"] button.uiverse-send-button:hover {
+  background: var(--sh-coral) !important;
+  border-color: var(--sh-coral) !important;
+  transform: translateY(-1px) !important;
+}
+html body form[data-form="contact"] button.uiverse-send-button::before,
+html body form[data-form="contact"] button.uiverse-send-button::after,
+html body form[data-form="contact"] .uiverse-send-outline {
+  display: none !important;
+  content: none !important;
+}
+html body form[data-form="contact"] .uiverse-send-state {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  padding: 0 !important;
+  color: #ffffff !important;
+}
+html body form[data-form="contact"] .uiverse-send-state--sent {
+  display: none !important;
+}
+html body form[data-form="contact"] button.uiverse-send-button.is-sending .uiverse-send-state--default {
+  display: none !important;
+}
+html body form[data-form="contact"] button.uiverse-send-button.is-sending .uiverse-send-state--sent {
+  display: inline-flex !important;
+}
+html body form[data-form="contact"] .uiverse-send-state .uiverse-send-icon {
+  position: static !important;
+  transform: none !important;
+  margin: 0 !important;
+  width: 17px !important;
+  height: 17px !important;
+  flex: 0 0 17px !important;
+  color: #ffffff !important;
+}
+html body form[data-form="contact"] .uiverse-send-state .uiverse-send-icon svg {
+  width: 17px !important;
+  height: 17px !important;
+  animation: none !important;
+}
+html body form[data-form="contact"] .uiverse-send-state p {
+  display: inline-flex !important;
+  align-items: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  white-space: nowrap !important;
+}
+html body form[data-form="contact"] .uiverse-send-state p span {
+  display: inline !important;
+  opacity: 1 !important;
+  animation: none !important;
+  transform: none !important;
+  filter: none !important;
+  margin: 0 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Team cards (About page) */
+html body .uiverse-team-card,
+html body .master {
+  padding: 28px !important;
+  background: var(--sh-surface-strong) !important;
+}
+
+html body .uiverse-person-role {
+  color: var(--sh-bronze) !important;
+  font-family: var(--sh-font-mono) !important;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+}
+
+html body .uiverse-person-spec {
+  color: var(--sh-ink-muted) !important;
+}
+
+html body .uiverse-team-action {
+  background: var(--sh-surface-warm) !important;
+  border: 1px solid var(--sh-hairline) !important;
+  color: var(--sh-ink) !important;
+}
+
+html body .uiverse-team-action:hover {
+  background: var(--sh-ink) !important;
+  color: #ffffff !important;
+}
+
+/* About story split */
+html body .about-story-grid {
+  display: grid !important;
+  grid-template-columns: 1.05fr 0.95fr !important;
+  gap: clamp(28px, 5vw, 68px) !important;
+  align-items: center !important;
+}
+
+html body .about-story-media {
+  border-radius: 24px !important;
+  overflow: hidden !important;
+  border: 1px solid var(--sh-hairline) !important;
+  box-shadow: var(--sh-shadow) !important;
+}
+
+html body .about-story-media img {
+  width: 100% !important;
+  height: auto !important;
+  display: block !important;
+  object-fit: cover !important;
+}
+
+/* Technology route */
+html body .technology-panels {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 18px !important;
+  border: 0 !important;
+  background: transparent !important;
+  margin-top: 32px !important;
+}
+
+html body .technology-panels article {
+  padding: 28px !important;
+}
+
+html body .technology-panels article > span {
+  font-family: var(--sh-font-mono) !important;
+  font-size: 0.7rem !important;
+  letter-spacing: 0.14em !important;
+  color: var(--sh-bronze) !important;
+}
+
+html body .tech-route > img {
+  margin-top: 28px !important;
+  width: 100% !important;
+  max-height: 460px !important;
+  border-radius: 24px !important;
+  border: 1px solid var(--sh-hairline) !important;
+  box-shadow: var(--sh-shadow) !important;
+  object-fit: cover !important;
+}
+
+/* Service detail sub-pages */
+html body .detail-hero {
+  position: relative !important;
+  isolation: isolate !important;
+  min-height: clamp(320px, 40vw, 460px) !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr) !important;
+  gap: clamp(24px, 4vw, 56px) !important;
+  align-items: center !important;
+  padding: clamp(44px, 6vw, 84px) 0 !important;
+}
+
+html body .detail-hero > img {
+  position: relative !important;
+  right: auto !important;
+  top: auto !important;
+  width: 100% !important;
+  height: clamp(240px, 28vw, 380px) !important;
+  object-fit: cover !important;
+  border-radius: 24px !important;
+  border: 1px solid var(--sh-hairline) !important;
+  opacity: 1 !important;
+  mask-image: none !important;
+  box-shadow: var(--sh-shadow) !important;
+}
+
+/* FAQ list */
+html body .faq-list {
+  max-width: 860px !important;
+  margin: 0 auto !important;
+  padding: clamp(44px, 6vw, 84px) 0 !important;
+  display: grid !important;
+  gap: 12px !important;
+}
+
+html body .faq-list details {
+  padding: 20px 24px !important;
+}
+
+html body .faq-list summary {
+  color: var(--sh-ink) !important;
+  font-family: var(--sh-font-display) !important;
+  font-size: 1.08rem !important;
+  font-weight: 600 !important;
+}
+
+html body .faq-list details p {
+  margin-top: 10px !important;
+  color: var(--sh-ink-soft) !important;
+}
+
+/* Booking route */
+html body .booking-route {
+  display: grid !important;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr) !important;
+  gap: clamp(24px, 5vw, 60px) !important;
+  align-items: start !important;
+  padding: clamp(44px, 6vw, 80px) 0 !important;
+  background: transparent !important;
+}
+
+html body .booking-intro {
+  background: transparent !important;
+  position: sticky !important;
+  top: 98px !important;
+}
+
+html body .booking-route .form-card {
+  padding: clamp(24px, 3.6vw, 42px) !important;
+}
+
+/* Reviews page */
+html body .customer-reviews-heading {
+  padding-top: clamp(52px, 7vw, 92px) !important;
+  padding-bottom: 24px !important;
+}
+
+html body .customer-reviews-heading h1 {
+  font-size: clamp(2.4rem, 5.2vw, 4.4rem) !important;
+  line-height: 0.96 !important;
+  margin: 12px 0 14px !important;
+}
+
+html body .customer-reviews-heading em {
+  font-style: normal !important;
+  color: var(--sh-bronze) !important;
+}
+
+html body .customer-reviews-content {
+  padding-bottom: clamp(56px, 8vw, 100px) !important;
+}
+
+/* Pricing page — outer shell aligned, WALLET & RECEIPT PRINTER UNTOUCHED */
+html body .uiverse-pricing-section {
+  background: transparent !important;
+  color: var(--sh-ink) !important;
+  --uv-ink: #171412;
+  --uv-muted: rgba(23, 20, 18, 0.62);
+}
+
+html body .uiverse-pricing-heading .section-number {
+  color: var(--sh-bronze) !important;
+}
+
+html body .uiverse-pricing-heading h2 {
+  color: var(--sh-ink) !important;
+}
+
+html body .uiverse-pricing-heading h2 em {
+  color: var(--sh-bronze) !important;
+}
+
+html body .uiverse-pricing-heading p {
+  color: var(--sh-ink-soft) !important;
+}
+
+html body .uiverse-package-detail .uiverse-package-index {
+  font-family: var(--sh-font-mono) !important;
+  color: var(--sh-bronze) !important;
+}
+
+html body .uiverse-package-detail h3,
+html body .uiverse-package-amount {
+  color: var(--sh-ink) !important;
+}
+
+html body .uiverse-package-amount {
+  font-family: var(--sh-font-display) !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+html body .uiverse-package-detail ul {
+  border-top-color: var(--sh-hairline) !important;
+}
+
+html body .uiverse-package-detail li {
+  color: var(--sh-ink-soft) !important;
+}
+
+html body .uiverse-package-detail li::before {
+  color: var(--sh-bronze) !important;
+}
+
+html body .uiverse-package-link {
+  color: var(--sh-ink) !important;
+}
+
+html body .uiverse-pricing-note {
+  background: var(--sh-surface) !important;
+  border: 1px solid var(--sh-hairline) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--sh-shadow) !important;
+}
+
+html body .uiverse-receipt-caption {
+  color: var(--sh-ink-muted) !important;
+}
+
+/* Note: .uiverse-wallet, .uiverse-plan-card, .uiverse-pocket, [data-uiverse-receipt]
+   are deliberately NOT overridden so their exact design, colors, and animations remain preserved. */
+
+/* ==========================================================================
+   SERVICES PAGE — Editorial Showroom Hero, Category Filters & Distinct Cards
+   ========================================================================== */
+.srv-hero {
+  position: relative;
+  width: 100%;
+  padding: clamp(44px, 6.5vw, 86px) clamp(18px, 4vw, 48px) clamp(36px, 5vw, 64px);
+  border-bottom: 1px solid var(--sh-hairline);
+  background:
+    radial-gradient(ellipse 68% 85% at 82% 28%, rgba(235, 221, 200, 0.62) 0%, rgba(255, 255, 255, 0) 64%),
+    radial-gradient(ellipse 55% 65% at 12% 85%, rgba(214, 224, 232, 0.42) 0%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(180deg, #ffffff 0%, #f8f3eb 100%);
+  overflow: hidden;
+}
+
+.srv-hero-inner {
+  width: min(100%, 1320px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(28px, 5vw, 68px);
+  align-items: center;
+}
+
+.srv-hero-kicker {
+  display: inline-block;
+  font-family: var(--sh-font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sh-bronze);
+  margin-bottom: 14px;
+}
+
+.srv-hero-title {
+  margin: 0;
+  font-family: var(--sh-font-display);
+  font-size: clamp(2.45rem, 5.2vw, 4.7rem);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+  color: var(--sh-ink);
+  max-width: 13ch;
+  text-wrap: balance;
+}
+
+.srv-hero-title em {
+  font-style: normal;
+  color: var(--sh-bronze);
+}
+
+.srv-hero-lead {
+  margin: 20px 0 28px;
+  max-width: 52ch;
+  font-size: clamp(0.96rem, 1.25vw, 1.1rem);
+  line-height: 1.65;
+  color: var(--sh-ink-soft);
+}
+
+.srv-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.srv-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--sh-hairline);
+  font-size: 0.82rem;
+  color: var(--sh-ink-muted);
+}
+
+.srv-hero-meta strong {
+  color: var(--sh-ink);
+  font-weight: 600;
+}
+
+.srv-hero-visual {
+  position: relative;
+  border-radius: 28px;
+  padding: clamp(24px, 3vw, 42px);
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.96) 0%, rgba(242, 234, 222, 0.72) 100%);
+  border: 1px solid var(--sh-glass-border);
+  outline: 1px solid var(--sh-hairline);
+  box-shadow: var(--sh-shadow);
+  display: grid;
+  place-items: center;
+  min-height: clamp(290px, 32vw, 420px);
+  overflow: hidden;
+}
+
+.srv-hero-visual::after {
+  content: '';
+  position: absolute;
+  bottom: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 68%;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(23, 20, 18, 0.24) 0%, rgba(23, 20, 18, 0) 72%);
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+.srv-hero-visual img {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 460px);
+  height: auto;
+  max-height: 330px;
+  object-fit: contain;
+  filter: drop-shadow(0 26px 32px rgba(23, 20, 18, 0.16));
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.srv-hero-visual:hover img {
+  transform: translateY(-6px) scale(1.025);
+}
+
+.srv-hero-visual-caption {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--sh-font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sh-ink-muted);
+  z-index: 2;
+}
+
+/* Services Filter Toolbar */
+.srv-catalog {
+  width: min(100% - clamp(32px, 6vw, 88px), 1320px);
+  margin: 0 auto;
+  padding: clamp(48px, 6vw, 84px) 0;
+}
+
+.srv-catalog-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: clamp(28px, 4vw, 44px);
+}
+
+.srv-catalog-head h2 {
+  margin: 8px 0 0;
+  font-size: clamp(1.9rem, 3.6vw, 3.1rem);
+  font-weight: 700;
+  line-height: 1.02;
+}
+
+.srv-filter-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid var(--sh-hairline);
+  backdrop-filter: blur(18px);
+}
+
+.srv-filter-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--sh-ink-muted);
+  font-family: var(--sh-font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 9px 15px;
+  border-radius: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  min-height: 38px;
+  transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.srv-filter-btn:hover {
+  color: var(--sh-ink);
+}
+
+.srv-filter-btn.is-active {
+  background: var(--sh-ink);
+  color: #ffffff;
+  box-shadow: 0 6px 16px -8px rgba(23, 20, 18, 0.45);
+}
+
+/* Distinct Architectural Service Cards Grid */
+.srv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.2vw, 24px);
+}
+
+.srv-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 18px;
+  align-items: stretch;
+  padding: clamp(22px, 2.6vw, 30px);
+  background: var(--sh-surface);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid var(--sh-hairline);
+  border-radius: 24px;
+  box-shadow: var(--sh-shadow);
+  overflow: hidden;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.srv-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--sh-hairline-strong);
+  box-shadow: var(--sh-shadow-hover);
+}
+
+.srv-card[hidden] {
+  display: none !important;
+}
+
+.srv-card-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.srv-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--sh-font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sh-bronze);
+  margin-bottom: 10px;
+}
+
+.srv-card-meta .sep {
+  opacity: 0.4;
+}
+
+.srv-card-title {
+  margin: 0 0 8px;
+  font-family: var(--sh-font-display);
+  font-size: clamp(1.24rem, 1.75vw, 1.52rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--sh-ink);
+}
+
+.srv-card-desc {
+  margin: 0 0 14px;
+  font-size: 0.89rem;
+  line-height: 1.55;
+  color: var(--sh-ink-soft);
+}
+
+.srv-card-points {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--sh-hairline);
+  display: grid;
+  gap: 6px;
+}
+
+.srv-card-points li {
+  font-size: 0.82rem;
+  color: var(--sh-ink-muted);
+  padding-left: 14px;
+  position: relative;
+}
+
+.srv-card-points li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 5px;
+  height: 1.5px;
+  background: var(--sh-bronze);
+}
+
+.srv-card-actions {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.srv-card-book {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 16px;
+  border-radius: 10px;
+  background: var(--sh-ink);
+  color: #ffffff !important;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.srv-card-book:hover {
+  background: var(--sh-accent-hover);
+  transform: translateY(-1px);
+}
+
+.srv-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 38px;
+  padding: 0 10px;
+  color: var(--sh-ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.srv-card-link:hover {
+  color: var(--sh-bronze);
+}
+
+.srv-card-media {
+  position: relative;
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 50% 45%, #ffffff 0%, #f1e9dd 100%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  outline: 1px solid rgba(23, 20, 18, 0.06);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  min-height: 190px;
+  overflow: hidden;
+}
+
+.srv-card-media.is-photo {
+  padding: 0;
+}
+
+.srv-card-media img {
+  width: 100%;
+  height: 100%;
+  max-height: 210px;
+  object-fit: contain;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  filter: drop-shadow(0 16px 20px rgba(23, 20, 18, 0.14));
+}
+
+.srv-card-media.is-photo img {
+  max-height: none;
+  object-fit: cover;
+  filter: none;
+}
+
+.srv-card:hover .srv-card-media img {
+  transform: scale(1.05) translateY(-2px);
+}
+
+.srv-card:hover .srv-card-media.is-photo img {
+  transform: scale(1.04);
+}
+
+/* Services Protocol Strip */
+.srv-protocol {
+  width: min(100% - clamp(32px, 6vw, 88px), 1320px);
+  margin: 0 auto;
+  padding: clamp(28px, 4vw, 48px) 0 clamp(56px, 7vw, 88px);
+}
+
+.srv-protocol-head {
+  margin-bottom: 24px;
+}
+
+.srv-protocol-head h2 {
+  margin: 8px 0 0;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 700;
+}
+
+.srv-protocol-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.srv-step {
+  padding: 24px;
+  border-radius: 20px;
+  background: var(--sh-surface);
+  border: 1px solid var(--sh-hairline);
+  box-shadow: var(--sh-shadow);
+}
+
+.srv-step-num {
+  font-family: var(--sh-font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--sh-bronze);
+  margin-bottom: 10px;
+}
+
+.srv-step h3 {
+  margin: 0 0 6px;
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.srv-step p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--sh-ink-soft);
+}
+
+/* Services Bottom CTA */
+.srv-cta {
+  width: min(100% - clamp(32px, 6vw, 88px), 1320px);
+  margin: 0 auto clamp(44px, 6vw, 72px);
+  padding: clamp(28px, 4vw, 48px);
+  border-radius: 26px;
+  background:
+    radial-gradient(ellipse 65% 110% at 90% 50%, rgba(235, 221, 200, 0.75) 0%, rgba(255, 255, 255, 0) 70%),
+    rgba(255, 255, 255, 0.84);
+  border: 1px solid var(--sh-glass-border);
+  outline: 1px solid var(--sh-hairline);
+  box-shadow: var(--sh-shadow);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.srv-cta h2 {
+  margin: 6px 0 8px;
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  font-weight: 700;
+}
+
+.srv-cta p {
+  margin: 0;
+  max-width: 54ch;
+  color: var(--sh-ink-soft);
+}
+
+.srv-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ==========================================================================
+   UNIFIED PEARL GLASS FOOTER (Matches Home page .footer-glass)
+   ========================================================================== */
+html body footer:not(.satw-ag-footer) {
+  width: min(100% - clamp(24px, 4vw, 64px), 1360px) !important;
+  margin: 32px auto 28px !important;
+  padding: clamp(28px, 4vw, 46px) clamp(22px, 4vw, 44px) 24px !important;
+  background: rgba(255, 255, 255, 0.68) !important;
+  backdrop-filter: blur(26px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(160%) !important;
+  border: 1px solid var(--sh-glass-border) !important;
+  outline: 1px solid var(--sh-hairline) !important;
+  border-radius: 26px !important;
+  box-shadow: var(--sh-shadow) !important;
+  color: var(--sh-ink-soft) !important;
+}
+
+html body footer .container {
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 0 !important;
+}
+
+html body footer .foot-grid {
+  display: grid !important;
+  grid-template-columns: 1.25fr 0.85fr 1.15fr 0.85fr !important;
+  gap: clamp(24px, 3vw, 40px) !important;
+}
+
+html body footer .f-brand .f1 {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+
+html body footer .f-brand .f1 img {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 50% !important;
+  border: 1px solid var(--sh-hairline-strong) !important;
+  background: #ffffff !important;
+  filter: none !important;
+}
+
+html body footer .bt {
+  color: var(--sh-ink) !important;
+  font-family: var(--sh-font-display) !important;
+  font-weight: 700 !important;
+  font-size: 1.05rem !important;
+}
+
+html body footer .bs,
+html body footer .tagline {
+  color: var(--sh-ink-muted) !important;
+  font-size: 0.86rem !important;
+}
+
+html body footer .tagline {
+  margin-top: 12px !important;
+}
+
+html body footer .f-col h4 {
+  font-family: var(--sh-font-mono) !important;
+  font-size: 0.72rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  color: var(--sh-ink) !important;
+  margin: 0 0 12px !important;
+}
+
+html body footer .f-col ul {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: grid !important;
+  gap: 7px !important;
+}
+
+html body footer .f-col ul a,
+html body footer .f-ci,
+html body footer .f-ci a {
+  color: var(--sh-ink-soft) !important;
+  font-size: 0.86rem !important;
+  text-decoration: none !important;
+}
+
+html body footer .f-ci {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 8px !important;
+  margin-bottom: 10px !important;
+  word-break: break-word !important;
+}
+
+html body footer .f-ci svg {
+  width: 15px !important;
+  height: 15px !important;
+  flex: 0 0 15px !important;
+  margin-top: 3px !important;
+  color: var(--sh-bronze) !important;
+}
+
+html body footer .f-ci b,
+html body footer .f-ci strong {
+  color: var(--sh-ink) !important;
+}
+
+html body footer a:hover {
+  color: var(--sh-ink) !important;
+}
+
+html body footer .foot-bottom {
+  margin-top: 28px !important;
+  padding-top: 16px !important;
+  border-top: 1px solid var(--sh-hairline) !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: space-between !important;
+  gap: 10px 24px !important;
+  color: var(--sh-ink-muted) !important;
+  font-size: 0.8rem !important;
+}
+
+/* Floating WhatsApp Button — Smoked Obsidian Refined */
+html body a.fab {
+  background: var(--sh-ink) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  box-shadow: 0 14px 32px -12px rgba(23, 20, 18, 0.5) !important;
+  width: 52px !important;
+  height: 52px !important;
+  right: max(18px, env(safe-area-inset-right)) !important;
+  bottom: max(18px, env(safe-area-inset-bottom)) !important;
+}
+
+html body a.fab:hover {
+  background: var(--sh-accent-hover) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* Visionaries Gallery Page (/work/) — keep immersive stage while unifying chrome */
+body:has(.visionaries-page) {
+  background: #0d0b0a !important;
+}
+
+body:has(.visionaries-page) nav.nav {
+  background: rgba(252, 250, 246, 0.92) !important;
+}
+
+body:has(.visionaries-page) .vis-root {
+  height: calc(100svh - 74px) !important;
+  min-height: 560px !important;
+}
+
+/* ==========================================================================
+   FULL MULTI-DEVICE RESPONSIVE SYSTEM
+   Desktop 1440px+ | Mac/Laptop 1024-1399px | Tablet 768-1023px | Mobile <=767px
+   ========================================================================== */
+
+/* Mac / Compact Laptop (1081px - 1260px) */
+@media (max-width: 1260px) and (min-width: 1081px) {
+  html body nav.nav .navlinks {
+    gap: 14px !important;
+  }
+  html body nav.nav .navlinks a {
+    font-size: 0.82rem !important;
+  }
+  html body nav.nav .cta > .nav-appointment {
+    padding: 0 14px !important;
+    font-size: 0.8rem !important;
+  }
+}
+
+/* Tablet Landscape & Smaller Laptops (<= 1080px): Switch to Drawer Nav */
+@media (max-width: 1080px) {
+  html body nav.nav .navlinks {
+    display: none !important;
+  }
+  html body nav.nav .burger {
+    display: inline-flex !important;
+  }
+  html body nav.nav .container {
+    min-height: 66px !important;
+  }
+  html body .loc-items {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .srv-grid {
+    grid-template-columns: 1fr;
+  }
+  .srv-protocol-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  html body footer .foot-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  html body .booking-intro {
+    position: static !important;
+  }
+}
+
+/* Tablet Portrait (<= 900px) */
+@media (max-width: 900px) {
+  .srv-hero-inner {
+    grid-template-columns: 1fr;
+  }
+  .srv-hero-title {
+    max-width: 16ch;
+  }
+  .srv-hero-visual {
+    min-height: 280px;
+  }
+  html body .about-story-grid,
+  html body .detail-hero,
+  html body .booking-route,
+  html body .loc-grid {
+    grid-template-columns: 1fr !important;
+  }
+  html body .technology-panels {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+/* Mobile (<= 720px) */
+@media (max-width: 720px) {
+  html body nav.nav .container {
+    padding: 0 16px !important;
+    min-height: 62px !important;
+  }
+  html body nav.nav .cta > .nav-appointment,
+  html body nav.nav .cta > a.btn {
+    min-height: 38px !important;
+    height: 38px !important;
+    padding: 0 13px !important;
+    font-size: 0.78rem !important;
+  }
+  html body .page-hero {
+    padding: 40px 0 32px !important;
+    min-height: 200px !important;
+  }
+  html body .page-hero h1 {
+    font-size: clamp(2rem, 9vw, 2.9rem) !important;
+  }
+  .srv-hero {
+    padding: 34px 16px 32px;
+  }
+  .srv-hero-title {
+    font-size: clamp(2.1rem, 9.5vw, 3rem);
+  }
+  .srv-hero-visual {
+    padding: 20px 16px 40px;
+    min-height: 230px;
+  }
+  .srv-catalog,
+  .srv-protocol,
+  .srv-cta {
+    width: calc(100% - 32px);
+  }
+  .srv-filter-bar {
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    scrollbar-width: none;
+  }
+  .srv-filter-bar::-webkit-scrollbar {
+    display: none;
+  }
+  .srv-card {
+    grid-template-columns: 1fr;
+    padding: 20px;
+    gap: 16px;
+  }
+  .srv-card-media {
+    order: -1;
+    min-height: 170px;
+  }
+  .srv-protocol-grid,
+  html body .technology-panels,
+  html body .loc-items {
+    grid-template-columns: 1fr !important;
+  }
+  html body footer:not(.satw-ag-footer) {
+    width: calc(100% - 24px) !important;
+    border-radius: 20px !important;
+    padding: 26px 20px 20px !important;
+  }
+  html body footer .foot-grid {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+  }
+  html body .experience-gallery,
+  html body .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+}
+
+/* Small Phones (<= 430px) */
+@media (max-width: 430px) {
+  html body nav.nav a.brand .bt {
+    font-size: 0.94rem !important;
+  }
+  html body nav.nav .cta > .nav-appointment,
+  html body nav.nav .cta > a.btn {
+    padding: 0 10px !important;
+    font-size: 0.74rem !important;
+  }
+  .srv-card-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .srv-card-book,
+  .srv-card-link {
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body *,
+  html body *::before,
+  html body *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
